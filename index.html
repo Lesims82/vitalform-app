@@ -367,22 +367,130 @@
     .weight-table th, .weight-table td { text-align: left; padding: 7px 6px; border-bottom: 1px solid #EEF2F1; }
     .weight-table th { color: var(--text-muted); font-size: 11.5px; text-transform: uppercase; }
 
-    /* Navigation basse flottante (Dock moderne), Modale & Toast */
+    /* Navigation basse flottante (Dock moderne 5 onglets), Modale & Toast */
     .bottom-nav {
       position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
-      width: calc(100% - 20px); max-width: 460px; height: 66px;
+      width: calc(100% - 16px); max-width: 464px; height: 66px;
       background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(203, 213, 225, 0.7); border-radius: 22px;
       box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.05);
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px; z-index: 40;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; padding: 5px; z-index: 40;
     }
     .nav-btn {
       border: none; background: transparent; color: #64748B; font-family: inherit;
-      font-size: 11px; font-weight: 700; display: flex; flex-direction: column;
+      font-size: 10px; font-weight: 700; display: flex; flex-direction: column;
       align-items: center; justify-content: center; gap: 3px; cursor: pointer;
-      border-radius: 16px; position: relative; transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 15px; position: relative; padding: 0 2px; transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .nav-btn svg { transition: transform 0.2s ease; }
+    .nav-btn svg { width: 20px; height: 20px; transition: transform 0.2s ease; }
+
+    /* Onglet Lexique & Auto-complétion avancée */
+    .lex-hero {
+      background: linear-gradient(135deg, #1E293B 0%, #0F766E 60%, #059669 100%);
+      color: #fff; border: none; position: relative; overflow: hidden;
+      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.22);
+    }
+    .lex-hero::after {
+      content: ""; position: absolute; right: -28px; bottom: -36px; width: 130px; height: 130px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.16), transparent 70%); pointer-events: none;
+    }
+    .lex-search-sticky {
+      position: sticky; top: 61px; z-index: 25; background: var(--bg);
+      padding: 6px 0 8px; margin: -4px 0 6px;
+    }
+    .lex-search-shell { position: relative; }
+    .lex-search-box {
+      display: flex; align-items: center; gap: 8px; background: var(--surface);
+      border: 1.5px solid var(--border); border-radius: 15px; padding: 4px 10px 4px 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05); transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    .lex-search-box:focus-within {
+      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14), 0 6px 18px rgba(15, 23, 42, 0.07);
+    }
+    .lex-input-wrap { position: relative; flex: 1; min-width: 0; height: 38px; display: flex; align-items: center; }
+    .lex-ghost {
+      position: absolute; inset: 0; display: flex; align-items: center; pointer-events: none;
+      font-size: 14.5px; font-family: inherit; font-weight: 500; white-space: pre; overflow: hidden;
+      color: #94A3B8; z-index: 1;
+    }
+    .lex-input-wrap input {
+      position: relative; z-index: 2; width: 100%; border: none !important; background: transparent !important;
+      padding: 6px 0 !important; font-size: 14.5px; font-weight: 500; color: var(--text); outline: none;
+    }
+    .lex-input-wrap input::-webkit-search-cancel-button { display: none; }
+    .lex-clear-btn {
+      width: 26px; height: 26px; border-radius: 50%; border: none; background: #E2E8F0; color: #475569;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 13px; font-weight: 800; flex-shrink: 0;
+    }
+    .lex-dropdown {
+      position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 35;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16); max-height: 340px; overflow-y: auto; padding: 6px;
+    }
+    .lex-dd-header {
+      font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--text-muted); padding: 5px 9px 4px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .lex-dd-item {
+      width: 100%; border: none; background: transparent; text-align: left; font-family: inherit;
+      padding: 9px 10px; border-radius: 11px; cursor: pointer; display: block; transition: background 0.12s;
+    }
+    .lex-dd-item:hover, .lex-dd-item.active { background: var(--primary-light); }
+    .lex-dd-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 2px; }
+    .lex-dd-term { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .lex-dd-meta { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: #F1F5F9; color: var(--accent-blue); white-space: nowrap; }
+    .lex-dd-meta.fuzzy { background: #FEF3C7; color: #B45309; }
+    .lex-dd-preview { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lex-mark { background: #FEF08A; color: #0F172A; border-radius: 3px; padding: 0 2px; font-weight: 800; }
+
+    .lex-chips-scroll {
+      display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .lex-chips-scroll::-webkit-scrollbar { display: none; }
+    .lex-chip {
+      border: 1px solid var(--border); background: var(--surface); color: var(--accent-blue);
+      border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 700; font-family: inherit;
+      white-space: nowrap; cursor: pointer; flex-shrink: 0; transition: all 0.15s;
+    }
+    .lex-chip.active {
+      background: linear-gradient(135deg, #059669, #0D9488); color: #fff; border-color: transparent;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.24);
+    }
+    .lex-chip.quick { background: #F8FAFC; font-weight: 600; font-size: 11.5px; padding: 5px 10px; }
+    .lex-chip.recent { background: var(--primary-light); border-color: var(--primary-border); color: #065F46; }
+
+    .lex-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 15px; margin-bottom: 11px; box-shadow: var(--shadow-sm); border-left: 4px solid var(--primary);
+      transition: box-shadow 0.25s, border-color 0.25s, transform 0.2s;
+    }
+    .lex-card.spotlight {
+      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2), 0 10px 26px rgba(5, 150, 105, 0.14);
+      background: #FAFFFD;
+    }
+    .lex-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .lex-cat-tag {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.04em; color: var(--primary); margin-bottom: 3px;
+    }
+    .lex-term-title { font-size: 15.5px; font-weight: 800; color: var(--text); margin: 0; line-height: 1.3; }
+    .lex-fav-btn {
+      width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--border); background: #F8FAFC;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0;
+    }
+    .lex-fav-btn.active { background: #FEF3C7; border-color: #FDE68A; }
+    .lex-def { font-size: 13.5px; color: var(--accent-blue); margin: 0 0 10px; line-height: 1.5; }
+    .lex-example {
+      background: #F4F9F7; border-left: 3px solid #10B981; border-radius: 0 10px 10px 0;
+      padding: 9px 11px; font-size: 12.5px; color: #1E293B; line-height: 1.45; margin-bottom: 8px;
+    }
+    .lex-example strong { color: #065F46; }
+    .lex-related { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 6px; }
+    .lex-rel-btn {
+      border: 1px solid var(--border); background: #F1F5F9; color: var(--accent-blue);
+      border-radius: 8px; padding: 4px 8px; font-size: 11px; font-weight: 700; font-family: inherit; cursor: pointer;
+    }
+    .lex-rel-btn:hover { background: var(--primary-light); color: #065F46; border-color: var(--primary-border); }
     .nav-btn:hover:not(.active) { background: #F1F5F9; color: var(--text); }
     .nav-btn.active {
       color: #fff; background: linear-gradient(135deg, #059669 0%, #0D9488 100%);
@@ -558,24 +666,29 @@
         <section id="tab-nutrition" class="tab-panel hidden"></section>
         <section id="tab-sport" class="tab-panel hidden"></section>
         <section id="tab-shopping" class="tab-panel hidden"></section>
+        <section id="tab-lexique" class="tab-panel hidden"></section>
       </main>
 
       <nav class="bottom-nav" aria-label="Navigation principale">
         <button class="nav-btn active" data-tab="home">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
           <span>Accueil</span>
         </button>
         <button class="nav-btn" data-tab="nutrition">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3v7"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3v7"/></svg>
           <span>Nutrition</span>
         </button>
         <button class="nav-btn" data-tab="sport">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><rect x="2" y="8" width="4" height="8" rx="1"/><rect x="18" y="8" width="4" height="8" rx="1"/><line x1="6" y1="12" x2="18" y2="12"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><rect x="2" y="8" width="4" height="8" rx="1"/><rect x="18" y="8" width="4" height="8" rx="1"/><line x1="6" y1="12" x2="18" y2="12"/></svg>
           <span>Sport</span>
         </button>
         <button class="nav-btn" data-tab="shopping">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
           <span>Courses</span>
+        </button>
+        <button class="nav-btn" data-tab="lexique">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          <span>Lexique</span>
         </button>
       </nav>
     </div>
@@ -627,7 +740,9 @@
       perfLogs: "vf_perf_logs_v1",
       shopChecks: "vf_shop_checks_v1",
       weights: "vf_weight_history_v1",
-      autoTimer: "vf_auto_timer_v1"
+      autoTimer: "vf_auto_timer_v1",
+      lexFavs: "vf_lex_favs_v1",
+      lexRecent: "vf_lex_recent_v1"
     };
 
     const DAYS_SHORT = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
@@ -787,7 +902,9 @@
       activeTab: "home", selectedWeek: 1, selectedDay: getTodayDayIndex(),
       profile: null, mealOverrides: {}, mealChecks: {}, workoutChecks: {},
       exoOverrides: {}, perfLogs: {}, shopChecks: {}, weights: [],
-      openSessionKey: null, tempoHelpOpen: false, autoTimer: true
+      openSessionKey: null, tempoHelpOpen: false, autoTimer: true,
+      lexQuery: "", lexCat: "all", lexFavs: [], lexRecent: [],
+      lexSpotlightId: null, lexActiveIdx: -1, lexDropdownOpen: false
     };
 
     function loadJSON(key, fallback) {
@@ -2150,6 +2267,619 @@
     }
 
     // =========================================================================
+    // BASE LEXIQUE COMPLET (53 TERMES · 7 FAMILLES) & AUTO-COMPLÉTION AVANCÉE
+    // =========================================================================
+    const LEXIQUE_CATS = [
+      { id: "all", label: "Tous", icon: "📚", color: "#059669" },
+      { id: "favs", label: "Favoris", icon: "⭐", color: "#D97706" },
+      { id: "anatomie", label: "Anatomie & physio", icon: "🧬", color: "#059669" },
+      { id: "parametres", label: "Paramètres", icon: "📊", color: "#0284C7" },
+      { id: "methodes", label: "Intensification", icon: "⚡", color: "#7C3AED" },
+      { id: "biomecanique", label: "Biomécanique", icon: "⚙️", color: "#0D9488" },
+      { id: "materiel", label: "Matériel", icon: "🏋️", color: "#475569" },
+      { id: "nutrition", label: "Nutrition & récup", icon: "🥗", color: "#16A34A" },
+      { id: "jargon", label: "Jargon de salle", icon: "💬", color: "#EA580C" }
+    ];
+
+    const LEXIQUE_TERMS = [
+      // 1. Anatomie et physiologie
+      { id: "agoniste", cat: "anatomie", term: "Agoniste / Antagoniste", aliases: ["muscle moteur", "oppose", "biceps triceps"], def: "Le muscle agoniste est le moteur principal d'un mouvement (il se contracte) ; l'antagoniste est son opposé (il s'étire ou contrôle le mouvement).", example: "Sur un curl barre, le biceps est l'agoniste et le triceps est l'antagoniste.", related: ["synergiste", "biset"] },
+      { id: "congestion", cat: "anatomie", term: "Congestion (pump)", aliases: ["pump", "afflux sanguin", "gonflement"], def: "Afflux sanguin massif dans un muscle sollicité de manière intense et continue, provoquant un gonflement temporaire et une sensation de tension interne.", example: "Réaliser 15 à 20 répétitions d'élévations latérales avec peu de repos procure une forte congestion aux deltoïdes.", related: ["stress_metabolique", "hypertrophie"] },
+      { id: "courbatures", cat: "anatomie", term: "Courbatures (DOMS - Delayed Onset Muscle Soreness)", aliases: ["doms", "douleurs musculaires", "microlésions", "lendemain"], def: "Douleurs musculaires retardées apparaissant généralement entre 24 et 48 heures après l'effort, dues à des microlésions des fibres et à la réaction inflammatoire de réparation.", example: "Avoir du mal à descendre les escaliers le lendemain d'une séance jambes axée sur le travail excentrique.", related: ["regimes", "deload"] },
+      { id: "fibre_type_1", cat: "anatomie", term: "Fibre de type I (fibres lentes ou rouges)", aliases: ["fibres lentes", "fibres rouges", "endurance", "mitochondries"], def: "Fibres musculaires très résistantes à la fatigue, riches en mitochondries, mais développant peu de force maximale.", example: "Les mollets et les muscles posturaux du tronc contiennent généralement une forte proportion de fibres de type I.", related: ["fibre_type_2", "hypertrophie"] },
+      { id: "fibre_type_2", cat: "anatomie", term: "Fibre de type II (fibres rapides ou blanches)", aliases: ["fibres rapides", "fibres blanches", "iia", "iix", "puissance"], def: "Fibres développant beaucoup de force et de puissance, avec un fort potentiel d'hypertrophie, mais fatigables rapidement (subdivisées en IIa et IIx).", example: "Sollicitées lors d'un développé couché lourd à 5 répétitions ou d'un sprint.", related: ["fibre_type_1", "tension_mecanique"] },
+      { id: "hyperplasie", cat: "anatomie", term: "Hyperplasie", aliases: ["nombre de fibres", "multiplication fibres"], def: "Augmentation du nombre de fibres musculaires (phénomène démontré chez l'animal, mais encore débattu et probablement minime chez l'humain).", example: "Souvent évoquée par abus de langage à la place de l'hypertrophie pour décrire la prise de volume.", related: ["hypertrophie"] },
+      { id: "hypertrophie", cat: "anatomie", term: "Hypertrophie (myofibrillaire vs sarcoplasmique)", aliases: ["myofibrillaire", "sarcoplasmique", "prise de muscle", "volume musculaire", "grossir"], def: "Augmentation du volume des fibres musculaires existantes. L'hypertrophie myofibrillaire augmente la densité des protéines contractiles (force + volume) ; la sarcoplasmique augmente le volume du fluide et des réserves de glycogène dans la cellule.", example: "Un travail lourd (5-8 répétitions) favorise davantage l'hypertrophie myofibrillaire, tandis qu'un travail modéré à long (10-20 répétitions) accentue le stress métabolique et le volume sarcoplasmique.", related: ["tension_mecanique", "stress_metabolique", "anabolisme"] },
+      { id: "synergiste", cat: "anatomie", term: "Synergiste (muscle)", aliases: ["assistant", "muscle secondaire"], def: "Muscle qui assiste l'agoniste dans la réalisation d'un mouvement.", example: "Sur un développé couché, les pectoraux sont les agonistes principaux, et les triceps ainsi que les deltoïdes antérieurs agissent en synergistes.", related: ["agoniste", "polyarticulaire"] },
+
+      // 2. Paramètres d'entraînement
+      { id: "charge", cat: "parametres", term: "Charge (ou intensité absolue)", aliases: ["poids", "intensite absolue", "kg", "pourcentage 1rm"], def: "Le poids soulevé sur un exercice, exprimé en kilogrammes ou en pourcentage du maximum (1RM).", example: "Travailler à 80 kg au squat représente une charge plus élevée que 60 kg, mais l'intensité relative dépend du maximum de la personne.", related: ["intensite_relative", "rm", "surcharge_progressive"] },
+      { id: "intensite_relative", cat: "parametres", term: "Intensité relative", aliases: ["proximite echec", "effort"], def: "Niveau d'effort fourni par rapport à sa capacité maximale du moment, généralement mesuré via la proximité de l'échec musculaire.", example: "Faire 15 répétitions avec 15 kg jusqu'à ne plus pouvoir bouger la barre correspond à une intensité relative maximale.", related: ["charge", "rir", "rpe", "echec"] },
+      { id: "repetition", cat: "parametres", term: "Répétition (rep)", aliases: ["rep", "reps", "cycle"], def: "Un cycle complet d'un mouvement (phase descendante et phase montante).", example: "Descendre la barre sur les pectoraux puis la remonter jusqu'en haut compte pour une répétition au développé couché.", related: ["serie", "tempo", "amplitude"] },
+      { id: "rir", cat: "parametres", term: "RIR (Reps In Reserve / répétitions en réserve)", aliases: ["reps in reserve", "reserve", "en reserve"], def: "Estimation du nombre de répétitions propres que l'on aurait encore pu effectuer avant d'atteindre l'échec musculaire.", example: "Terminer une série à « RIR 2 » signifie qu'on aurait pu faire deux répétitions supplémentaires avant de bloquer.", related: ["rpe", "echec", "intensite_relative"] },
+      { id: "rm", cat: "parametres", term: "RM (Repetition Maximum / répétition maximale)", aliases: ["1rm", "max", "maximum", "repetition maximale"], def: "La charge la plus lourde qu'un individu peut soulever un nombre précis de fois avec une technique correcte. Le 1RM est la charge maximale pour une seule répétition.", example: "Si ton 1RM au soulevé de terre est de 140 kg, tu ne peux pas lever 145 kg sur une répétition propre.", related: ["charge", "pr"] },
+      { id: "rpe", cat: "parametres", term: "RPE (Rate of Perceived Exertion / échelle de perception de l'effort)", aliases: ["rate of perceived exertion", "perception effort", "echelle 1 a 10"], def: "Échelle subjective de 1 à 10 évaluant la difficulté d'une série (souvent l'inverse du RIR : RPE 10 = échec/RIR 0 ; RPE 8 = RIR 2).", example: "Un programme qui demande « 3×8 à RPE 8 » invite à choisir un poids qui laisse environ deux répétitions en réserve à la fin de chaque série.", related: ["rir", "echec", "intensite_relative"] },
+      { id: "serie", cat: "parametres", term: "Série (set)", aliases: ["set", "sets", "bloc repetitions"], def: "Ensemble de répétitions enchaînées sans temps de repos.", example: "Réaliser 3 fois 10 tractions avec 2 minutes de pause entre chaque bloc correspond à 3 séries de 10 répétitions.", related: ["repetition", "volume"] },
+      { id: "surcharge_progressive", cat: "parametres", term: "Surcharge progressive", aliases: ["progressive overload", "progression", "augmenter charge"], def: "Principe fondamental consistant à augmenter graduellement le stress mécanique imposé aux muscles au fil du temps pour forcer une adaptation.", example: "Passer de 3×10 à 50 kg une semaine à 3×11 à 50 kg la semaine suivante, ou augmenter la charge à 52,5 kg.", related: ["charge", "volume", "tension_mecanique"] },
+      { id: "tempo", cat: "parametres", term: "Tempo", aliases: ["vitesse execution", "cadence", "3-1-1-0", "rythme"], def: "Vitesse d'exécution d'une répétition, généralement codifiée en quatre chiffres (excentrique / pause en bas / concentrique / pause en haut).", example: "Un tempo « 3-1-1-0 » au squat signifie 3 secondes de descente, 1 seconde de pause en bas, 1 seconde de montée dynamique, et 0 seconde de repos en haut.", related: ["regimes", "amplitude"] },
+      { id: "volume", cat: "parametres", term: "Volume (d'entraînement)", aliases: ["tonnage", "series effectives", "quantite travail"], def: "Quantité totale de travail effectuée, souvent mesurée en nombre de séries effectives par muscle et par semaine, ou en tonnage (séries × répétitions × charge).", example: "Faire 14 séries effectives de dos réparties sur deux séances dans la semaine.", related: ["serie", "surcharge_progressive", "deload"] },
+
+      // 3. Méthodes et techniques d'intensification
+      { id: "biset", cat: "methodes", term: "Biset / Superset", aliases: ["superset", "bi-set", "enchainement", "antagoniste"], def: "Enchaînement sans temps de repos de deux exercices. Le superset cible traditionnellement deux muscles antagonistes (ex : biceps/triceps), tandis que le biset cible le même muscle sous deux angles différents.", example: "Enchaîner immédiatement du développé couché (pectoraux) et du rowing barre (dos) avant de prendre son repos.", related: ["agoniste", "degressif"] },
+      { id: "cluster_set", cat: "methodes", term: "Cluster set (série par grappes)", aliases: ["serie par grappes", "grappes", "mini series", "cluster"], def: "Fractionnement d'une série en plusieurs mini-séries séparées par de très courts temps de repos (10 à 20 secondes), permettant de maintenir une charge plus lourde sur un plus grand nombre total de répétitions.", example: "Au lieu de 1×6 à 80 kg, faire 3×2 répétitions à 85 kg avec 15 secondes de pause entre chaque duo.", related: ["rest_pause", "myo_reps"] },
+      { id: "regimes", cat: "methodes", term: "Concentrique / Excentrique / Isométrique", aliases: ["concentrique", "excentrique", "isometrique", "negatif", "statique", "freinage"], def: "Les trois régimes de contraction. Concentrique = le muscle se raccourcit (phase de poussée/tirage). Excentrique = le muscle s'allonge en freinant la charge. Isométrique = contraction statique sans mouvement articulaire.", example: "Sur une traction, monter est concentrique, tenir le menton au-dessus de la barre est isométrique, et redescendre lentement est excentrique.", related: ["tempo", "courbatures"] },
+      { id: "degressif", cat: "methodes", term: "Dégressif (dropset)", aliases: ["dropset", "drop set", "drop-set", "reduire charge"], def: "Poursuite d'une série immédiatement après l'échec en réduisant la charge de 20 à 30% sans temps de repos, pour recruter les dernières fibres disponibles.", example: "Aller à l'échec avec des haltères de 14 kg aux élévations latérales, les reposer et enchaîner directement jusqu'à l'échec avec 10 kg.", related: ["echec", "rest_pause", "stress_metabolique"] },
+      { id: "echec", cat: "methodes", term: "Échec musculaire", aliases: ["failure", "echec technique", "echec concentrique", "bloquer"], def: "Point où il devient impossible de réaliser une répétition supplémentaire avec une technique correcte (échec technique) ou de bouger la charge du tout (échec concentrique absolu).", example: "Rester bloqué à mi-chemin de la montée sur la 10e répétition d'un curl haltère.", related: ["rir", "rpe", "degressif", "spotter"] },
+      { id: "myo_reps", cat: "methodes", term: "Myo-reps", aliases: ["myoreps", "myo reps", "serie activation"], def: "Technique proche du rest-pause où l'on fait une première série proche de l'échec (série d'activation), suivie de plusieurs mini-séries de 3 à 5 répétitions séparées par 10 à 20 secondes de repos.", example: "1×15 au leg extension, 15 s de pause, puis 4 reps, 15 s, 4 reps, 15 s, 3 reps.", related: ["rest_pause", "cluster_set"] },
+      { id: "rest_pause", cat: "methodes", term: "Rest-pause", aliases: ["rest pause", "atp", "pause 15 secondes"], def: "Technique consistant à atteindre l'échec, reposer la charge 15 à 20 secondes pour récupérer un peu d'ATP, puis repartir pour 2 à 4 répétitions supplémentaires avec la même charge.", example: "Aller à l'échec à 8 répétitions au développé incliné, poser la barre 15 secondes, et arracher 3 répétitions de plus.", related: ["myo_reps", "cluster_set", "echec"] },
+
+      // 4. Types d'exercices et biomécanique
+      { id: "amplitude", cat: "biomecanique", term: "Amplitude complète (full ROM - Range of Motion)", aliases: ["full rom", "rom", "range of motion", "etirement maximal"], def: "Exécution d'un mouvement sur toute la course articulaire disponible et contrôlable, permettant un étirement maximal et une contraction complète.", example: "Descendre sous la parallèle au squat plutôt que de faire des quarts de squat.", related: ["tempo", "ego_lifting"] },
+      { id: "isolation", cat: "biomecanique", term: "Isolation (exercice d') / Monoarticulaire", aliases: ["monoarticulaire", "isoler", "un seul muscle", "curl", "leg extension"], def: "Exercice n'impliquant qu'une seule articulation mobile afin de cibler précisément un muscle ou un faisceau musculaire.", example: "Le curl pupitre (coude uniquement) ou le leg extension (genou uniquement).", related: ["polyarticulaire", "recrutement"] },
+      { id: "polyarticulaire", cat: "biomecanique", term: "Polyarticulaire (exercice) / Composé (compound)", aliases: ["compound", "compose", "mouvement de base", "squat", "souleve de terre"], def: "Exercice mobilisant simultanément plusieurs articulations et de grands groupes musculaires, permettant de soulever des charges lourdes.", example: "Le squat, le soulevé de terre, le développé couché, les tractions et le rowing.", related: ["isolation", "synergiste"] },
+      { id: "recrutement", cat: "biomecanique", term: "Recrutement musculaire (et connexion cerveau-muscle)", aliases: ["connexion cerveau muscle", "mind muscle", "mind-muscle", "ressenti", "unites motrices"], def: "Capacité du système nerveux à activer volontairement et efficacement les unités motrices d'un muscle cible pendant l'effort.", example: "Penser à « rapprocher ses coudes » plutôt qu'à « pousser la barre » sur un écarté à la poulie pour mieux sentir les pectoraux.", related: ["isolation", "tension_mecanique"] },
+      { id: "stress_metabolique", cat: "biomecanique", term: "Stress métabolique", aliases: ["brulure", "lactate", "metabolites", "congestion"], def: "Accumulation de métabolites (lactate, ions H+) dans le muscle lors d'efforts prolongés sous tension, déclenchant la sensation de brûlure et contribuant à l'hypertrophie.", example: "Une série de 20 répétitions de leg press sans verrouiller les genoux en haut.", related: ["tension_mecanique", "congestion", "hypertrophie"] },
+      { id: "tension_mecanique", cat: "biomecanique", term: "Tension mécanique", aliases: ["moteur hypertrophie", "resistance", "force fibres"], def: "Force réelle exercée sur les fibres musculaires lorsqu'elles se contractent contre une résistance importante. C'est généralement considéré comme le principal moteur de l'hypertrophie.", example: "Freiner une charge lourde et l'accélérer avec contrôle sur une série de 6 à 10 répétitions.", related: ["stress_metabolique", "hypertrophie", "surcharge_progressive"] },
+      { id: "unilateral", cat: "biomecanique", term: "Unilatéral / Bilatéral", aliases: ["bilateral", "asymetrie", "un cote", "fentes bulgares"], def: "Un exercice unilatéral travaille un seul côté à la fois (utile pour corriger les asymétries et engager le gainage) ; un exercice bilatéral travaille les deux côtés simultanément.", example: "Les fentes bulgares (unilatéral) vs le squat barre (bilatéral).", related: ["halteres", "polyarticulaire"] },
+
+      // 5. Matériel et équipement
+      { id: "barre_olympique", cat: "materiel", term: "Barre olympique", aliases: ["barre 20 kg", "barre 15 kg", "barbell", "50 mm"], def: "Barre en acier standardisée mesurant 2,20 m, pesant généralement 20 kg (15 kg pour la version féminine), dotée de manchons rotatifs de 50 mm de diamètre pour limiter la torsion des poignets.", example: "Utilisée dans la majorité des racks à squat et des bancs de développé couché.", related: ["halteres", "ceinture"] },
+      { id: "ceinture", cat: "materiel", term: "Ceinture de force (ou lombaire)", aliases: ["ceinture lombaire", "bracing", "pression intra-abdominale", "belt"], def: "Ceinture épaisse en cuir ou en nylon portée autour de la taille qui n'est pas un « tuteur passif », mais un appui rigide permettant d'augmenter la pression intra-abdominale (bracing).", example: "Serrer son abdomen contre la ceinture avant d'entamer une série lourde de soulevé de terre.", related: ["barre_olympique", "magnesie", "sangles"] },
+      { id: "halteres", cat: "materiel", term: "Haltères (dumbbells)", aliases: ["dumbbells", "charges libres", "db"], def: "Charges libres tenues individuellement dans chaque main, offrant une grande liberté de mouvement et un travail stabilisateur accru.", example: "Utilisés pour des développés inclinés afin d'avoir un étirement plus profond qu'à la barre.", related: ["unilateral", "barre_olympique"] },
+      { id: "poulie", cat: "materiel", term: "Machine à poulie (cable machine)", aliases: ["cable machine", "cable", "tension constante", "vis-a-vis"], def: "Appareil utilisant des câbles et des contrepoids qui maintiennent une tension constante sur tout l'angle du mouvement, contrairement aux poids libres dépendants de la gravité verticale.", example: "Les écartés vis-à-vis à la poulie offrent une tension même lorsque les mains se rejoignent devant le torse.", related: ["machines_guidees", "isolation"] },
+      { id: "machines_guidees", cat: "materiel", term: "Machines guidées / convergentes", aliases: ["convergente", "trajectoire fixe", "presse a cuisses", "securite"], def: "Appareils à trajectoire fixe qui limitent le besoin de stabilisation, permettant d'isoler facilement un muscle et de pousser près de l'échec en sécurité. Les machines convergentes suivent une courbe naturelle qui se rapproche en fin de mouvement.", example: "La presse à cuisses (guidée) ou la presse à pectoraux convergente à disques.", related: ["poulie", "echec"] },
+      { id: "magnesie", cat: "materiel", term: "Magnésie (chalk)", aliases: ["chalk", "carbonate de magnesium", "grip", "transpiration"], def: "Carbonate de magnésium (en poudre ou liquide) appliqué sur les mains pour absorber la transpiration et sécuriser la prise.", example: "Indispensable pour éviter que la barre ne glisse lors d'un soulevé de terre lourd sans sangles.", related: ["sangles", "ceinture"] },
+      { id: "sangles", cat: "materiel", term: "Sangles de tirage (straps)", aliases: ["straps", "poigne", "avant-bras", "grip", "tirage"], def: "Bandes de tissu ou de cuir enroulées autour des poignets et de la barre pour empêcher la poigne (avant-bras) de lâcher avant les grands muscles du dos.", example: "Utilisées sur les séries longues de rowing haltère ou de soulevé de terre roumain.", related: ["magnesie", "ceinture"] },
+
+      // 6. Nutrition et récupération
+      { id: "anabolisme", cat: "nutrition", term: "Anabolisme", aliases: ["synthese proteique", "construction musculaire", "anabolique"], def: "Ensemble des réactions métaboliques permettant de construire et réparer des tissus (comme la synthèse de nouvelles protéines musculaires).", example: "Favorisé par un apport suffisant en protéines, un bon sommeil et un entraînement adapté.", related: ["catabolisme", "hypertrophie", "macros"] },
+      { id: "catabolisme", cat: "nutrition", term: "Catabolisme", aliases: ["degradation", "perte musculaire", "surentrainement", "catabolique"], def: "Processus inverse de dégradation des tissus pour produire de l'énergie, notamment en cas de jeûne prolongé, de surentraînement ou de déficit calorique trop agressif.", example: "Perdre de la masse musculaire pendant une sèche trop rapide et pauvre en protéines.", related: ["anabolisme", "deficit_surplus", "bulk_cut"] },
+      { id: "deficit_surplus", cat: "nutrition", term: "Déficit calorique / Surplus calorique", aliases: ["deficit", "surplus", "calories", "depense energetique", "dej", "tdee"], def: "Consommer moins de calories que sa dépense énergétique totale journalière (déficit, pour perdre du gras) ou davantage (surplus, pour optimiser la prise de muscle).", example: "Maintenir un léger surplus de 200 à 300 kcal par jour pour construire du muscle tout en limitant la prise de graisse.", related: ["bulk_cut", "recomposition", "macros"] },
+      { id: "deload", cat: "nutrition", term: "Deload (semaine de décharge)", aliases: ["decharge", "semaine legere", "surcompensation", "recuperation", "fatigue"], def: "Période planifiée (souvent une semaine) durant laquelle on réduit volontairement le volume et/ou l'intensité d'entraînement pour dissiper la fatigue accumulée (nerveuse, articulaire, musculaire) et permettre la surcompensation.", example: "Après 8 semaines d'entraînement intense, faire une semaine avec les mêmes exercices mais la moitié des séries et des charges réduites de 20%.", related: ["deload_taper", "volume", "courbatures"] },
+      { id: "macros", cat: "nutrition", term: "Macros (macronutriments)", aliases: ["macronutriments", "proteines", "glucides", "lipides", "kcal"], def: "Les trois grandes familles de nutriments fournissant de l'énergie : protéines (4 kcal/g, construction), glucides (4 kcal/g, énergie) et lipides (9 kcal/g, hormones et santé cellulaire).", example: "Viser 1,6 à 2 g de protéines par kilo de poids de corps par jour pour soutenir la récupération.", related: ["deficit_surplus", "anabolisme"] },
+      { id: "bulk_cut", cat: "nutrition", term: "Prise de masse (bulk) / Sèche (cut)", aliases: ["bulk", "cut", "seche", "prise de masse", "gras"], def: "Phases alimentaires alternées. La prise de masse vise à maximiser le gain musculaire (en surplus calorique) ; la sèche vise à réduire le taux de masse grasse tout en préservant au maximum le muscle acquis (en déficit calorique).", example: "Faire une prise de masse contrôlée pendant l'automne-hiver, puis une sèche progressive au printemps.", related: ["deficit_surplus", "recomposition", "catabolisme"] },
+      { id: "recomposition", cat: "nutrition", term: "Recomposition corporelle", aliases: ["recomp", "maintenance", "perdre gras gagner muscle"], def: "Objectif consistant à perdre de la masse grasse tout en gagnant de la masse musculaire simultanément, généralement autour de la maintenance calorique (plus fréquent chez les débutants ou en reprise d'activité).", example: "Garder le même poids sur la balance pendant 4 mois mais voir son tour de taille diminuer et ses épaules s'élargir.", related: ["bulk_cut", "deficit_surplus"] },
+
+      // 7. Jargon et argot de salle
+      { id: "bro_split", cat: "jargon", term: "Bro-split", aliases: ["brosplit", "lundi pecs", "un muscle par seance", "split"], def: "Organisation de la semaine d'entraînement consistant à ne travailler qu'un seul groupe musculaire par séance et une seule fois par semaine (ex : lundi pectoraux, mardi dos, mercredi jambes, etc.).", example: "Le classique « lundi = pecs » très répandu dans les salles traditionnelles.", related: ["splits", "volume"] },
+      { id: "cheat_rep", cat: "jargon", term: "Cheat rep (répétition trichée)", aliases: ["repetition trichee", "triche", "elan", "balancement"], def: "Utilisation volontaire d'élan (balancement du buste, des jambes) pour réussir à passer une répétition supplémentaire malgré la fatigue ou une charge trop lourde.", example: "Donner un coup de hanche pour faire monter la barre sur les deux dernières répétitions d'un curl debout.", related: ["ego_lifting", "echec"] },
+      { id: "deload_taper", cat: "jargon", term: "Deload / Taper", aliases: ["taper", "affutage", "competition", "test de force", "semaine allegee"], def: "Semaine allégée destinée à dissiper la fatigue accumulée (voir aussi Deload — semaine de décharge). Le terme « taper » (affûtage) est particulièrement utilisé pour désigner une semaine allégée juste avant une compétition ou un test de force.", example: "Réduire son volume de moitié la semaine précédant un test de 1RM pour arriver frais et explosif.", related: ["deload", "rm", "pr"] },
+      { id: "ego_lifting", cat: "jargon", term: "Ego lifting", aliases: ["egolifting", "trop lourd", "impressionner", "mauvaise technique"], def: "Fait de soulever des charges beaucoup trop lourdes pour son niveau au détriment de la technique, de l'amplitude et de la sécurité, uniquement pour impressionner ou flatter son ego.", example: "Charger la presse à cuisses à 300 kg pour ne faire que des répétitions de 5 cm d'amplitude.", related: ["cheat_rep", "amplitude"] },
+      { id: "splits", cat: "jargon", term: "Full body / Half body / PPL (Push Pull Legs)", aliases: ["full body", "fullbody", "half body", "halfbody", "upper lower", "ppl", "push pull legs", "repartition"], def: "Les trois formats de répartition les plus populaires. Full body = tout le corps par séance. Half body = séparation haut du corps / bas du corps. PPL = poussée (pecs/épaules/triceps), tirage (dos/biceps), jambes.", example: "S'entraîner 6 fois par semaine en faisant deux rotations complètes de PPL.", related: ["bro_split", "volume"] },
+      { id: "pr", cat: "jargon", term: "PR (Personal Record / record personnel)", aliases: ["personal record", "record personnel", "pb", "personal best", "meilleure perf"], def: "Meilleure performance jamais réalisée sur un exercice donné (en charge maximale ou en nombre de répétitions à un poids donné).", example: "Valider 100 kg au développé couché pour la première fois est un PR symbolique pour beaucoup de pratiquants.", related: ["rm", "surcharge_progressive"] },
+      { id: "spotter", cat: "jargon", term: "Spotter (assureur / pareur)", aliases: ["assureur", "pareur", "securiser", "partenaire", "spot"], def: "Partenaire d'entraînement qui se tient prêt à aider et sécuriser le pratiquant sur un exercice potentiellement risqué en cas d'échec musculaire.", example: "Demander à un partenaire de nous « spotter » sur la dernière série lourde au développé couché (sans tirer la barre à notre place tant qu'elle monte encore).", related: ["echec", "barre_olympique"] }
+    ];
+
+    const LEX_POPULAR_TERMS = ["RIR", "RPE", "Hypertrophie", "Surcharge progressive", "Dropset", "Deload", "Tempo", "PR", "PPL"];
+
+    function normStr(s) {
+      return String(s || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/['’\-_/().,:;«»!?]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function phoneticFr(s) {
+      return normStr(s)
+        .replace(/\bh/g, "")
+        .replace(/ph/g, "f")
+        .replace(/y/g, "i")
+        .replace(/qu/g, "k")
+        .replace(/ck/g, "k")
+        .replace(/c(?=[aou])/g, "k")
+        .replace(/z/g, "s")
+        .replace(/([a-z])\1+/g, "$1");
+    }
+
+    function editDistance(a, b, maxD = 2) {
+      if (Math.abs(a.length - b.length) > maxD) return maxD + 1;
+      const m = a.length, n = b.length;
+      if (!m) return n;
+      if (!n) return m;
+      let prev = new Array(n + 1);
+      let curr = new Array(n + 1);
+      for (let j = 0; j <= n; j++) prev[j] = j;
+      for (let i = 1; i <= m; i++) {
+        curr[0] = i;
+        let rowMin = i;
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+          if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+            curr[j] = Math.min(curr[j], (prev[j - 2] || 0) + 1);
+          }
+          if (curr[j] < rowMin) rowMin = curr[j];
+        }
+        if (rowMin > maxD) return maxD + 1;
+        const tmp = prev; prev = curr; curr = tmp;
+      }
+      return prev[n];
+    }
+
+    // Pré-indexation ultra-rapide des 53 termes au démarrage
+    const LEX_INDEX = LEXIQUE_TERMS.map((item) => {
+      const nTerm = normStr(item.term);
+      const nAliases = (item.aliases || []).map(normStr);
+      const nDef = normStr(item.def);
+      const nEx = normStr(item.example);
+      const termWords = nTerm.split(" ").filter(Boolean);
+      const aliasWords = nAliases.join(" ").split(" ").filter(Boolean);
+      const allKeyWords = Array.from(new Set([...termWords, ...aliasWords]));
+      return {
+        ...item,
+        nTerm,
+        nTermCompact: nTerm.replace(/\s+/g, ""),
+        nAliases,
+        nDef,
+        nEx,
+        allKeyWords,
+        phoneticKeyWords: allKeyWords.map(phoneticFr),
+        nFull: `${nTerm} ${nAliases.join(" ")} ${nDef} ${nEx}`
+      };
+    });
+
+    function searchLexique(rawQuery, catFilter = "all") {
+      const q = normStr(rawQuery);
+      const qCompact = q.replace(/\s+/g, "");
+      const tokens = q ? q.split(" ").filter(Boolean) : [];
+
+      let pool = LEX_INDEX;
+      if (catFilter === "favs") pool = pool.filter((it) => state.lexFavs.includes(it.id));
+      else if (catFilter !== "all") pool = pool.filter((it) => it.cat === catFilter);
+
+      if (!q) {
+        return pool.map((it) => ({ item: it, score: 1, matchType: "", matchedAlias: "", fuzzy: false }));
+      }
+
+      const scored = [];
+      for (const it of pool) {
+        let score = 0;
+        let matchType = "";
+        let matchedAlias = "";
+        let fuzzy = false;
+
+        // 1. Correspondance exacte / préfixe / sous-chaîne sur le terme principal
+        if (it.nTerm === q || it.nTermCompact === qCompact) {
+          score = 120; matchType = "Terme exact";
+        } else if (it.nTerm.startsWith(q) || it.nTermCompact.startsWith(qCompact)) {
+          score = 100; matchType = "Terme";
+        } else if (it.allKeyWords.some((w) => w === q)) {
+          score = 96; matchType = "Acronyme / mot-clé";
+        } else if (it.nAliases.some((a) => a === q || a.replace(/\s+/g, "") === qCompact)) {
+          score = 95; matchType = "Synonyme";
+          const ai = it.nAliases.findIndex((a) => a === q || a.replace(/\s+/g, "") === qCompact);
+          matchedAlias = (it.aliases || [])[ai] || "";
+        } else if (it.allKeyWords.some((w) => w.startsWith(q))) {
+          score = 86; matchType = "Terme";
+          const ai = it.nAliases.findIndex((a) => a.startsWith(q));
+          if (ai >= 0) { matchType = "Synonyme"; matchedAlias = (it.aliases || [])[ai] || ""; }
+        } else if (it.nTerm.includes(q) || it.nTermCompact.includes(qCompact)) {
+          score = 74; matchType = "Terme";
+        } else if (it.nAliases.some((a) => a.includes(q) || a.replace(/\s+/g, "").includes(qCompact))) {
+          score = 68; matchType = "Synonyme";
+          const ai = it.nAliases.findIndex((a) => a.includes(q) || a.replace(/\s+/g, "").includes(qCompact));
+          matchedAlias = (it.aliases || [])[ai] || "";
+        } else if (tokens.length > 1 && tokens.every((t) => it.nFull.includes(t))) {
+          const inHead = tokens.filter((t) => it.nTerm.includes(t) || it.nAliases.some((a) => a.includes(t))).length;
+          score = 52 + inHead * 10; matchType = inHead ? "Multi-mots" : "Dans la définition";
+        } else if (it.nDef.includes(q)) {
+          score = 46; matchType = "Dans la définition";
+        } else if (it.nEx.includes(q)) {
+          score = 38; matchType = "Dans l'exemple";
+        } else {
+          // 2. Tolérance phonétique & orthographique (Levenshtein)
+          let tokenHits = 0;
+          let bestDist = 9;
+          for (const tk of tokens) {
+            if (tk.length < 3) continue;
+            const pTk = phoneticFr(tk);
+            if (it.nFull.includes(tk)) { tokenHits++; bestDist = Math.min(bestDist, 0); continue; }
+            const maxD = tk.length >= 6 ? 2 : 1;
+            let hit = false;
+            for (let i = 0; i < it.allKeyWords.length; i++) {
+              const kw = it.allKeyWords[i], pKw = it.phoneticKeyWords[i];
+              if (pKw.startsWith(pTk) && pTk.length >= 3) { hit = true; bestDist = Math.min(bestDist, 0); break; }
+              const d = Math.min(editDistance(tk, kw, maxD), editDistance(pTk, pKw, maxD));
+              if (d <= maxD) { hit = true; bestDist = Math.min(bestDist, d); break; }
+            }
+            if (hit) tokenHits++;
+          }
+          if (tokenHits > 0 && tokenHits >= Math.ceil(tokens.filter((t) => t.length >= 3).length * 0.6)) {
+            score = 34 - bestDist * 6 + tokenHits * 4;
+            matchType = "Orthographe proche";
+            fuzzy = true;
+          }
+        }
+
+        if (score > 0) scored.push({ item: it, score, matchType, matchedAlias, fuzzy });
+      }
+
+      scored.sort((a, b) => b.score - a.score || a.item.term.localeCompare(b.item.term, "fr"));
+      return scored;
+    }
+
+    function highlightMatch(text, rawQuery) {
+      const tokens = normStr(rawQuery).split(" ").filter((t) => t.length >= 2);
+      if (!tokens.length) return escapeHtml(text);
+
+      // Correspondance insensible aux accents avec préservation exacte du texte original
+      const chars = Array.from(text);
+      const normChars = [];
+      const mapIdx = [];
+      chars.forEach((ch, idx) => {
+        const cleaned = ch.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+        for (const c of cleaned) { normChars.push(c); mapIdx.push(idx); }
+      });
+      const normFull = normChars.join("");
+      const marks = new Array(chars.length).fill(false);
+
+      tokens.forEach((tk) => {
+        let pos = 0;
+        while ((pos = normFull.indexOf(tk, pos)) !== -1) {
+          for (let k = pos; k < pos + tk.length; k++) marks[mapIdx[k]] = true;
+          pos += tk.length;
+        }
+      });
+
+      let out = "", inMark = false;
+      for (let i = 0; i < chars.length; i++) {
+        if (marks[i] && !inMark) { out += '<mark class="lex-mark">'; inMark = true; }
+        else if (!marks[i] && inMark) { out += "</mark>"; inMark = false; }
+        out += escapeHtml(chars[i]);
+      }
+      if (inMark) out += "</mark>";
+      return out;
+    }
+
+    function computeGhostCompletion(rawQuery, suggestions) {
+      if (!rawQuery || rawQuery.length < 2 || !suggestions.length) return "";
+      const top = suggestions[0].item;
+      const nq = normStr(rawQuery);
+      // 1) Si le terme principal commence par la saisie
+      if (top.nTerm.startsWith(nq) && top.term.length > rawQuery.length) {
+        return rawQuery + top.term.slice(rawQuery.length);
+      }
+      // 2) Si un alias commence par la saisie
+      const aliasHit = (top.aliases || []).find((a) => normStr(a).startsWith(nq) && a.length > rawQuery.length);
+      if (aliasHit) return rawQuery + aliasHit.slice(rawQuery.length);
+      return "";
+    }
+
+    function pushLexRecent(termText) {
+      if (!termText) return;
+      state.lexRecent = [termText, ...state.lexRecent.filter((t) => normStr(t) !== normStr(termText))].slice(0, 6);
+      saveJSON(STORAGE_KEYS.lexRecent, state.lexRecent);
+    }
+
+    // =========================================================================
+    // RENDU ONGLET 5 : LEXIQUE COMPLET & RECHERCHE AUTO-COMPLÉTÉE
+    // =========================================================================
+    function renderLexique() {
+      const el = document.getElementById("tab-lexique");
+      el.innerHTML = `
+        <div class="card lex-hero">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;opacity:0.88;font-weight:700;">Référentiel intégré · 7 familles</div>
+              <div style="font-size:20px;font-weight:800;margin-top:2px;">Lexique musculation</div>
+            </div>
+            <span class="hero-pill" id="lex-total-pill">${LEXIQUE_TERMS.length} termes</span>
+          </div>
+          <div style="font-size:12.5px;opacity:0.92;margin-top:6px;">Vocabulaire technique, acronymes, techniques d'intensification et jargon de salle avec exemples concrets.</div>
+        </div>
+
+        <div class="lex-search-sticky">
+          <div class="lex-search-shell">
+            <div class="lex-search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <div class="lex-input-wrap">
+                <div id="lex-ghost" class="lex-ghost" aria-hidden="true"></div>
+                <input id="lex-search-input" type="search" value="${escapeHtml(state.lexQuery)}" placeholder="Rechercher un terme, acronyme (RIR, DOMS, dropset...)" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="both" aria-expanded="false" aria-controls="lex-dropdown" aria-label="Rechercher dans le lexique" />
+              </div>
+              <button type="button" id="lex-clear-btn" class="lex-clear-btn ${state.lexQuery ? "" : "hidden"}" aria-label="Effacer la recherche">✕</button>
+            </div>
+            <div id="lex-dropdown" class="lex-dropdown hidden" role="listbox" aria-label="Suggestions du lexique"></div>
+          </div>
+        </div>
+
+        <div id="lex-quick-bar" class="lex-chips-scroll"></div>
+        <div id="lex-cats-bar" class="lex-chips-scroll" style="margin-bottom:8px;"></div>
+        <div id="lex-status-row" style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-muted);font-weight:700;margin:0 2px 8px;"></div>
+        <div id="lex-results"></div>
+      `;
+
+      const input = document.getElementById("lex-search-input");
+      const ghostEl = document.getElementById("lex-ghost");
+      const clearBtn = document.getElementById("lex-clear-btn");
+      const ddEl = document.getElementById("lex-dropdown");
+      const quickEl = document.getElementById("lex-quick-bar");
+      const catsEl = document.getElementById("lex-cats-bar");
+      const statusEl = document.getElementById("lex-status-row");
+      const resultsEl = document.getElementById("lex-results");
+
+      let currentSuggestions = [];
+      let currentGhostFull = "";
+
+      function renderQuickAndCats() {
+        const recentHtml = state.lexRecent.map((t) =>
+          `<button type="button" class="lex-chip recent" data-lex-quick="${escapeHtml(t)}">🕘 ${escapeHtml(t)}</button>`
+        ).join("");
+        const popHtml = LEX_POPULAR_TERMS
+          .filter((t) => !state.lexRecent.some((r) => normStr(r) === normStr(t)))
+          .map((t) => `<button type="button" class="lex-chip quick" data-lex-quick="${escapeHtml(t)}">${escapeHtml(t)}</button>`)
+          .join("");
+        quickEl.innerHTML = recentHtml + popHtml;
+
+        catsEl.innerHTML = LEXIQUE_CATS.map((c) => {
+          const count = c.id === "all" ? LEXIQUE_TERMS.length
+            : (c.id === "favs" ? state.lexFavs.length : LEXIQUE_TERMS.filter((t) => t.cat === c.id).length);
+          return `<button type="button" class="lex-chip ${state.lexCat === c.id ? "active" : ""}" data-lex-cat="${c.id}">${c.icon} ${escapeHtml(c.label)} (${count})</button>`;
+        }).join("");
+
+        quickEl.querySelectorAll("[data-lex-quick]").forEach((btn) => {
+          btn.onclick = () => {
+            const val = btn.getAttribute("data-lex-quick");
+            state.lexQuery = val;
+            state.lexCat = "all";
+            state.lexDropdownOpen = false;
+            input.value = val;
+            pushLexRecent(val);
+            updateLexView();
+          };
+        });
+        catsEl.querySelectorAll("[data-lex-cat]").forEach((btn) => {
+          btn.onclick = () => {
+            state.lexCat = btn.getAttribute("data-lex-cat");
+            state.lexSpotlightId = null;
+            updateLexView();
+          };
+        });
+      }
+
+      function selectSuggestion(item) {
+        state.lexQuery = item.term;
+        state.lexCat = "all";
+        state.lexSpotlightId = item.id;
+        state.lexDropdownOpen = false;
+        state.lexActiveIdx = -1;
+        input.value = item.term;
+        pushLexRecent(item.term);
+        updateLexView();
+        setTimeout(() => {
+          const card = document.getElementById(`lex-card-${item.id}`);
+          if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 40);
+      }
+
+      function renderDropdown() {
+        const hasQ = state.lexQuery.trim().length > 0;
+        if (!state.lexDropdownOpen) {
+          ddEl.classList.add("hidden");
+          input.setAttribute("aria-expanded", "false");
+          return;
+        }
+
+        if (!hasQ) {
+          // Suggestions intelligentes au focus quand le champ est vide (récents + populaires)
+          const picks = [];
+          state.lexRecent.forEach((r) => {
+            const found = LEX_INDEX.find((x) => normStr(x.term) === normStr(r) || x.nTerm.startsWith(normStr(r)));
+            if (found && !picks.some((p) => p.item.id === found.id)) picks.push({ item: found, matchType: "Récent", fuzzy: false });
+          });
+          ["rir", "rpe", "hypertrophie", "surcharge_progressive", "degressif", "deload"].forEach((id) => {
+            const found = LEX_INDEX.find((x) => x.id === id);
+            if (found && picks.length < 6 && !picks.some((p) => p.item.id === found.id)) picks.push({ item: found, matchType: "Essentiel", fuzzy: false });
+          });
+          currentSuggestions = picks;
+          ddEl.innerHTML = `
+            <div class="lex-dd-header"><span>Recherches rapides</span><span>↑↓ · Entrée</span></div>
+            ${picks.map((s, idx) => `
+              <button type="button" class="lex-dd-item ${idx === state.lexActiveIdx ? "active" : ""}" role="option" aria-selected="${idx === state.lexActiveIdx}" data-dd-idx="${idx}">
+                <div class="lex-dd-top">
+                  <span class="lex-dd-term">${escapeHtml(s.item.term)}</span>
+                  <span class="lex-dd-meta">${escapeHtml(s.matchType)}</span>
+                </div>
+                <div class="lex-dd-preview">${escapeHtml(s.item.def)}</div>
+              </button>`).join("")}
+          `;
+        } else {
+          currentSuggestions = searchLexique(state.lexQuery, "all").slice(0, 8);
+          if (!currentSuggestions.length) {
+            ddEl.innerHTML = `<div style="padding:12px;font-size:12.5px;color:var(--text-muted);text-align:center;">Aucune suggestion proche pour « ${escapeHtml(state.lexQuery)} ». Essayez un mot-clé (ex : RIR, pump, échec, tempo).</div>`;
+          } else {
+            ddEl.innerHTML = `
+              <div class="lex-dd-header">
+                <span>${currentSuggestions.length} suggestion${currentSuggestions.length > 1 ? "s" : ""}</span>
+                <span>${currentGhostFull ? "Tab pour compléter" : "Entrée pour ouvrir"}</span>
+              </div>
+              ${currentSuggestions.map((s, idx) => {
+                const catObj = LEXIQUE_CATS.find((c) => c.id === s.item.cat);
+                const badgeText = s.fuzzy ? "≈ Orthographe proche" : (s.matchedAlias ? `Alias : ${s.matchedAlias}` : (catObj ? `${catObj.icon} ${catObj.label}` : s.matchType));
+                return `
+                  <button type="button" class="lex-dd-item ${idx === state.lexActiveIdx ? "active" : ""}" role="option" aria-selected="${idx === state.lexActiveIdx}" data-dd-idx="${idx}">
+                    <div class="lex-dd-top">
+                      <span class="lex-dd-term">${highlightMatch(s.item.term, state.lexQuery)}</span>
+                      <span class="lex-dd-meta ${s.fuzzy ? "fuzzy" : ""}">${escapeHtml(badgeText)}</span>
+                    </div>
+                    <div class="lex-dd-preview">${highlightMatch(s.item.def, state.lexQuery)}</div>
+                  </button>`;
+              }).join("")}
+            `;
+          }
+        }
+
+        ddEl.classList.remove("hidden");
+        input.setAttribute("aria-expanded", "true");
+
+        ddEl.querySelectorAll("[data-dd-idx]").forEach((btn) => {
+          btn.onmousedown = (ev) => {
+            ev.preventDefault();
+            const s = currentSuggestions[Number(btn.getAttribute("data-dd-idx"))];
+            if (s) selectSuggestion(s.item);
+          };
+        });
+      }
+
+      function updateGhost() {
+        const suggAll = state.lexQuery.trim().length >= 2 ? searchLexique(state.lexQuery, "all") : [];
+        currentGhostFull = computeGhostCompletion(state.lexQuery, suggAll);
+        if (currentGhostFull && currentGhostFull.length > state.lexQuery.length) {
+          ghostEl.innerHTML = `<span style="visibility:hidden">${escapeHtml(state.lexQuery)}</span><span>${escapeHtml(currentGhostFull.slice(state.lexQuery.length))}</span>`;
+        } else {
+          ghostEl.innerHTML = "";
+        }
+      }
+
+      function updateLexView() {
+        clearBtn.classList.toggle("hidden", !state.lexQuery);
+        renderQuickAndCats();
+        updateGhost();
+        renderDropdown();
+
+        let matches = searchLexique(state.lexQuery, state.lexCat);
+        let fallbackCrossCat = false;
+        if (!matches.length && state.lexQuery.trim() && state.lexCat !== "all") {
+          matches = searchLexique(state.lexQuery, "all");
+          fallbackCrossCat = matches.length > 0;
+        }
+
+        const activeCatObj = LEXIQUE_CATS.find((c) => c.id === state.lexCat) || LEXIQUE_CATS[0];
+        statusEl.innerHTML = `
+          <span>${matches.length} terme${matches.length > 1 ? "s" : ""} affiché${matches.length > 1 ? "s" : ""}${fallbackCrossCat ? " (élargi à toutes les familles)" : (state.lexCat !== "all" ? ` · ${escapeHtml(activeCatObj.label)}` : "")}</span>
+          ${state.lexQuery || state.lexCat !== "all" ? `<button type="button" id="lex-reset-filters" style="border:none;background:none;color:var(--primary);font-weight:700;cursor:pointer;font-size:12px;">Tout voir</button>` : ""}
+        `;
+        const resetBtn = document.getElementById("lex-reset-filters");
+        if (resetBtn) {
+          resetBtn.onclick = () => {
+            state.lexQuery = ""; state.lexCat = "all"; state.lexSpotlightId = null;
+            state.lexDropdownOpen = false; input.value = "";
+            updateLexView();
+          };
+        }
+
+        if (!matches.length) {
+          resultsEl.innerHTML = `
+            <div class="card" style="text-align:center;padding:26px 16px;">
+              <div style="font-size:28px;margin-bottom:6px;">${state.lexCat === "favs" ? "⭐" : "🔎"}</div>
+              <div style="font-weight:800;font-size:15px;margin-bottom:4px;">${state.lexCat === "favs" ? "Aucun terme en favori" : "Aucun terme trouvé"}</div>
+              <div style="font-size:13px;color:var(--text-muted);">${state.lexCat === "favs" ? "Appuyez sur l'étoile d'une fiche pour la retrouver rapidement ici." : "Essayez un synonyme, un acronyme (RIR, RPE, DOMS, PPL) ou effacez le filtre."}</div>
+            </div>`;
+          return;
+        }
+
+        resultsEl.innerHTML = matches.map(({ item, fuzzy, matchedAlias }) => {
+          const catObj = LEXIQUE_CATS.find((c) => c.id === item.cat) || { icon: "📌", label: item.cat, color: "#059669" };
+          const isFav = state.lexFavs.includes(item.id);
+          const isSpot = state.lexSpotlightId === item.id;
+          const relItems = (item.related || []).map((rid) => LEXIQUE_TERMS.find((t) => t.id === rid)).filter(Boolean);
+
+          return `
+            <article class="lex-card ${isSpot ? "spotlight" : ""}" id="lex-card-${item.id}" style="border-left-color:${catObj.color};">
+              <div class="lex-card-top">
+                <div>
+                  <div class="lex-cat-tag" style="color:${catObj.color};">
+                    <span>${catObj.icon} ${escapeHtml(catObj.label)}</span>
+                    ${fuzzy ? `<span class="badge amber" style="text-transform:none;padding:2px 6px;">≈ Orthographe proche</span>` : ""}
+                    ${matchedAlias && !fuzzy ? `<span class="badge sky" style="text-transform:none;padding:2px 6px;">${escapeHtml(matchedAlias)}</span>` : ""}
+                  </div>
+                  <h3 class="lex-term-title">${highlightMatch(item.term, state.lexQuery)}</h3>
+                </div>
+                <button type="button" class="lex-fav-btn ${isFav ? "active" : ""}" data-lex-fav="${item.id}" aria-label="${isFav ? "Retirer des favoris" : "Ajouter aux favoris"}" title="Favori">${isFav ? "⭐" : "☆"}</button>
+              </div>
+              <p class="lex-def">${highlightMatch(item.def, state.lexQuery)}</p>
+              <div class="lex-example"><strong>Exemple :</strong> ${highlightMatch(item.example, state.lexQuery)}</div>
+              ${relItems.length ? `
+                <div class="lex-related">
+                  <span style="font-size:11px;color:var(--text-muted);font-weight:700;">Voir aussi :</span>
+                  ${relItems.map((r) => `<button type="button" class="lex-rel-btn" data-lex-jump="${r.id}">${escapeHtml(r.term.split(" (")[0])}</button>`).join("")}
+                </div>` : ""}
+            </article>`;
+        }).join("");
+
+        resultsEl.querySelectorAll("[data-lex-fav]").forEach((btn) => {
+          btn.onclick = () => {
+            const id = btn.getAttribute("data-lex-fav");
+            if (state.lexFavs.includes(id)) state.lexFavs = state.lexFavs.filter((x) => x !== id);
+            else state.lexFavs.push(id);
+            saveJSON(STORAGE_KEYS.lexFavs, state.lexFavs);
+            updateLexView();
+            showToast(state.lexFavs.includes(id) ? "Ajouté aux favoris du lexique" : "Retiré des favoris");
+          };
+        });
+        resultsEl.querySelectorAll("[data-lex-jump]").forEach((btn) => {
+          btn.onclick = () => {
+            const target = LEX_INDEX.find((x) => x.id === btn.getAttribute("data-lex-jump"));
+            if (target) selectSuggestion(target);
+          };
+        });
+      }
+
+      input.addEventListener("focus", () => {
+        state.lexDropdownOpen = true;
+        state.lexActiveIdx = -1;
+        renderDropdown();
+      });
+      input.addEventListener("blur", () => {
+        setTimeout(() => { state.lexDropdownOpen = false; renderDropdown(); }, 140);
+      });
+      input.addEventListener("input", (e) => {
+        state.lexQuery = e.target.value;
+        state.lexSpotlightId = null;
+        state.lexDropdownOpen = true;
+        state.lexActiveIdx = -1;
+        updateLexView();
+      });
+      input.addEventListener("keydown", (e) => {
+        if ((e.key === "Tab" || (e.key === "ArrowRight" && input.selectionStart === input.value.length)) && currentGhostFull && currentGhostFull.length > input.value.length) {
+          e.preventDefault();
+          state.lexQuery = currentGhostFull;
+          input.value = currentGhostFull;
+          state.lexDropdownOpen = true;
+          updateLexView();
+          return;
+        }
+        if (e.key === "ArrowDown") {
+          if (!state.lexDropdownOpen) { state.lexDropdownOpen = true; renderDropdown(); }
+          if (currentSuggestions.length) {
+            e.preventDefault();
+            state.lexActiveIdx = (state.lexActiveIdx + 1) % currentSuggestions.length;
+            renderDropdown();
+          }
+        } else if (e.key === "ArrowUp") {
+          if (currentSuggestions.length) {
+            e.preventDefault();
+            state.lexActiveIdx = state.lexActiveIdx <= 0 ? currentSuggestions.length - 1 : state.lexActiveIdx - 1;
+            renderDropdown();
+          }
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          const chosen = state.lexActiveIdx >= 0 ? currentSuggestions[state.lexActiveIdx] : currentSuggestions[0];
+          if (chosen) selectSuggestion(chosen.item);
+          else { state.lexDropdownOpen = false; renderDropdown(); }
+        } else if (e.key === "Escape") {
+          state.lexDropdownOpen = false;
+          state.lexActiveIdx = -1;
+          renderDropdown();
+        }
+      });
+
+      clearBtn.onclick = () => {
+        state.lexQuery = "";
+        state.lexSpotlightId = null;
+        state.lexDropdownOpen = true;
+        state.lexActiveIdx = -1;
+        input.value = "";
+        input.focus();
+        updateLexView();
+      };
+
+      updateLexView();
+    }
+
+    // =========================================================================
     // MODALE RÉGLAGES (PROFIL, PRÉFÉRENCES, RESET & LICENCE)
     // =========================================================================
     function openSettings() {
@@ -2267,7 +2997,9 @@
           perfLogs: state.perfLogs,
           shopChecks: state.shopChecks,
           weights: state.weights,
-          autoTimer: state.autoTimer
+          autoTimer: state.autoTimer,
+          lexFavs: state.lexFavs,
+          lexRecent: state.lexRecent
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
@@ -2298,6 +3030,8 @@
               state.shopChecks = data.shopChecks || {};
               state.weights = Array.isArray(data.weights) ? data.weights : [];
               state.autoTimer = data.autoTimer !== undefined ? !!data.autoTimer : true;
+              state.lexFavs = Array.isArray(data.lexFavs) ? data.lexFavs : [];
+              state.lexRecent = Array.isArray(data.lexRecent) ? data.lexRecent : [];
               saveJSON(STORAGE_KEYS.profile, state.profile);
               saveJSON(STORAGE_KEYS.mealOverrides, state.mealOverrides);
               saveJSON(STORAGE_KEYS.mealChecks, state.mealChecks);
@@ -2307,6 +3041,8 @@
               saveJSON(STORAGE_KEYS.shopChecks, state.shopChecks);
               saveJSON(STORAGE_KEYS.weights, state.weights);
               saveJSON(STORAGE_KEYS.autoTimer, state.autoTimer);
+              saveJSON(STORAGE_KEYS.lexFavs, state.lexFavs);
+              saveJSON(STORAGE_KEYS.lexRecent, state.lexRecent);
               closeSettings(); updateTopbarContext(); renderCurrentTab();
               showToast("Sauvegarde restaurée avec succès");
             } catch (err) {
@@ -2412,6 +3148,7 @@
       else if (state.activeTab === "nutrition") renderNutrition();
       else if (state.activeTab === "sport") renderSport();
       else if (state.activeTab === "shopping") renderShopping();
+      else if (state.activeTab === "lexique") renderLexique();
     }
     function bootAfterLicense() {
       state.profile = loadJSON(STORAGE_KEYS.profile, null);
@@ -2423,6 +3160,8 @@
       state.shopChecks = loadJSON(STORAGE_KEYS.shopChecks, {});
       state.weights = loadJSON(STORAGE_KEYS.weights, []);
       state.autoTimer = loadJSON(STORAGE_KEYS.autoTimer, true);
+      state.lexFavs = loadJSON(STORAGE_KEYS.lexFavs, []);
+      state.lexRecent = loadJSON(STORAGE_KEYS.lexRecent, []);
       state.selectedDay = getTodayDayIndex();
       if (!state.profile) return showScreen("onboarding");
       updateTopbarContext(); showScreen("app"); switchTab("home");
