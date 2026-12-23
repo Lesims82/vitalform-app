@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#059669" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="Application mobile-first de nutrition, planification de repas, liste de courses budgétisée et entraînement personnalisé." />
+  <title>VitalForm — Nutrition & Entraînement</title>
+  <style>
+    :root {
+      --bg: #F5F7F8; --surface: #FFFFFF; --surface-soft: #F0F5F3; --border: #E3EAE7;
+      --text: #0F172A; --text-muted: #5B6B7C; --primary: #059669; --primary-hover: #047857;
+      --primary-light: #ECFDF5; --primary-border: #A7F3D0; --accent-blue: #334155;
+      --accent-amber: #D97706; --accent-amber-bg: #FFFBEB; --accent-sky: #0284C7;
+      --accent-sky-bg: #F0F9FF; --danger: #DC2626; --danger-bg: #FEF2F2;
+      --radius-lg: 18px; --radius-md: 13px; --radius-sm: 9px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04); --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --nav-height: 70px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; background: #E9EFF1; color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 15px; line-height: 1.45; min-height: 100%;
+    }
+    .app-shell {
+      max-width: 480px; min-height: 100vh; margin: 0 auto; background: var(--bg);
+      position: relative; box-shadow: 0 0 40px rgba(15, 23, 42, 0.08);
+      display: flex; flex-direction: column;
+    }
+    .hidden { display: none !important; }
+
+    /* Écrans plein cadre (Licence & Onboarding) */
+    .full-screen {
+      min-height: 100vh; padding: 28px 20px 40px; display: flex; flex-direction: column;
+      justify-content: center; background: linear-gradient(180deg, #ECFDF5 0%, var(--bg) 38%);
+    }
+    .brand-badge { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .brand-icon {
+      width: 44px; height: 44px; border-radius: 14px; color: #fff; flex-shrink: 0;
+      background: linear-gradient(135deg, #059669, #10B981);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 18px rgba(5, 150, 105, 0.28);
+    }
+    .brand-title { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+    .brand-sub { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+
+    /* Cartes & Formulaires */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 18px; box-shadow: var(--shadow-sm); margin-bottom: 14px;
+    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .card-title { font-size: 16px; font-weight: 700; margin: 0; color: var(--text); }
+    .card-subtitle { font-size: 13px; color: var(--text-muted); margin: 2px 0 0; }
+
+    label.field-label { display: block; font-size: 13px; font-weight: 600; color: var(--accent-blue); margin-bottom: 6px; }
+    .field-group { margin-bottom: 14px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    input[type="text"], input[type="number"], input[type="date"], select {
+      width: 100%; padding: 12px 13px; border-radius: var(--radius-md); border: 1.5px solid var(--border);
+      background: #FAFBFB; color: var(--text); font-size: 15px; font-family: inherit;
+      outline: none; transition: border-color 0.18s, background 0.18s;
+    }
+    input:focus, select:focus { border-color: var(--primary); background: #fff; }
+
+    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .choice-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .choice-btn {
+      border: 1.5px solid var(--border); background: #FAFBFB; border-radius: var(--radius-md);
+      padding: 10px; text-align: left; cursor: pointer; font-family: inherit; color: var(--text);
+      transition: all 0.16s ease;
+    }
+    .choice-btn.center { text-align: center; }
+    .choice-btn strong { display: block; font-size: 13.5px; font-weight: 700; }
+    .choice-btn span { display: block; font-size: 11.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.3; }
+    .choice-btn.active {
+      border-color: var(--primary); background: var(--primary-light); color: #065F46;
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.12);
+    }
+    .choice-btn.active span { color: #047857; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: none;
+      border-radius: var(--radius-md); padding: 13px 16px; font-size: 15px; font-weight: 700;
+      font-family: inherit; cursor: pointer; transition: transform 0.1s, background 0.16s, opacity 0.16s;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; box-shadow: 0 6px 16px rgba(5, 150, 105, 0.24); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--surface-soft); color: var(--accent-blue); border: 1px solid var(--border); }
+    .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: var(--radius-sm); font-weight: 600; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #FECACA; width: 100%; }
+
+    .alert-error {
+      background: var(--danger-bg); color: var(--danger); border: 1px solid #FECACA;
+      border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13.5px; font-weight: 600; margin-bottom: 12px;
+    }
+    .license-footer { text-align: center; margin-top: 18px; font-size: 13px; color: var(--text-muted); }
+    .license-footer a { color: var(--primary); font-weight: 600; text-decoration: none; }
+    .license-footer a:hover { text-decoration: underline; }
+
+    /* En-tête & Contenu */
+    .topbar {
+      position: sticky; top: 0; z-index: 30; background: rgba(245, 247, 248, 0.92);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .topbar-logo {
+      width: 34px; height: 34px; border-radius: 10px; color: #fff;
+      background: linear-gradient(135deg, #059669, #10B981);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .topbar-title { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+    .topbar-sub { font-size: 11.5px; color: var(--text-muted); }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--accent-blue);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .icon-btn:hover { background: var(--surface-soft); }
+    .main-content { flex: 1; padding: 14px 14px calc(var(--nav-height) + 22px); }
+
+    /* Tableau de bord & Macros */
+    .hero-kcal { background: linear-gradient(135deg, #065F46 0%, #059669 65%, #10B981 100%); color: #fff; border: none; }
+    .hero-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.9; font-weight: 600; }
+    .hero-value { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; margin: 4px 0 8px; line-height: 1.1; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; }
+    .hero-pill { background: rgba(255, 255, 255, 0.16); padding: 4px 9px; border-radius: 999px; font-weight: 600; }
+
+    .macro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .macro-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 12px 10px; text-align: center; box-shadow: var(--shadow-sm);
+    }
+    .m-val { font-size: 20px; font-weight: 800; color: var(--text); }
+    .m-lbl { font-size: 12px; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
+    .m-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+    .dot-p { background: #059669; } .dot-c { background: #0284C7; } .dot-f { background: #D97706; }
+
+    .progress-row { margin-bottom: 10px; }
+    .progress-row:last-child { margin-bottom: 0; }
+    .progress-head { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; color: var(--accent-blue); }
+    .progress-track { height: 9px; border-radius: 999px; background: #E6EEEC; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; background: var(--primary); transition: width 0.25s ease; }
+    .progress-fill.sky { background: var(--accent-sky); }
+
+    /* Contrôles Semaine / Jour / Interrupteurs */
+    .control-bar { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .control-bar select { padding: 9px 11px; font-size: 14px; font-weight: 700; background: var(--surface); }
+    .segmented { display: grid; grid-template-columns: 1fr 1fr; background: #E8EFED; padding: 3px; border-radius: 11px; gap: 3px; margin-bottom: 10px; }
+    .segmented button {
+      border: none; background: transparent; padding: 8px 6px; border-radius: 8px;
+      font-family: inherit; font-size: 12.5px; font-weight: 700; color: var(--text-muted); cursor: pointer;
+    }
+    .segmented button.active { background: var(--surface); color: var(--primary); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
+
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 10px 13px; margin-bottom: 12px; font-size: 13px; font-weight: 600;
+    }
+    .switch { position: relative; width: 44px; height: 25px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; inset: 0; background: #CBD5E1; border-radius: 999px; cursor: pointer; transition: 0.2s; }
+    .slider:before {
+      content: ""; position: absolute; width: 19px; height: 19px; left: 3px; top: 3px;
+      background: #fff; border-radius: 50%; transition: 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .switch input:checked + .slider { background: var(--primary); }
+    .switch input:checked + .slider:before { transform: translateX(19px); }
+
+    .day-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 12px; }
+    .day-pill {
+      border: 1px solid var(--border); background: var(--surface); border-radius: 11px; padding: 8px 2px;
+      text-align: center; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 700; color: var(--text-muted);
+    }
+    .day-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .day-dot { display: block; width: 5px; height: 5px; border-radius: 50%; margin: 4px auto 0; background: transparent; }
+    .day-pill.done .day-dot { background: #10B981; }
+    .day-pill.active.done .day-dot { background: #A7F3D0; }
+
+    /* Repas, Sport, Courses & Poids */
+    .meal-card, .workout-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow-sm);
+    }
+    .meal-card.checked, .workout-card.done { border-color: var(--primary-border); background: #FAFFFD; }
+    .meal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .meal-slot { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); margin-bottom: 3px; }
+    .meal-name { font-size: 15.5px; font-weight: 700; margin: 0; color: var(--text); }
+    .meal-check {
+      width: 26px; height: 26px; border-radius: 8px; border: 2px solid #CBD5E1; background: #fff;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; color: #fff;
+    }
+    .meal-check.checked { background: var(--primary); border-color: var(--primary); }
+    .meal-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    .badge { font-size: 11.5px; font-weight: 700; padding: 4px 8px; border-radius: 7px; background: var(--surface-soft); color: var(--accent-blue); }
+    .badge.green { background: var(--primary-light); color: #065F46; }
+    .badge.sky { background: var(--accent-sky-bg); color: #0369A1; }
+    .badge.amber { background: var(--accent-amber-bg); color: #B45309; }
+
+    .meal-ings { list-style: none; padding: 8px 10px; margin: 0 0 10px; background: #F8FAFB; border-radius: var(--radius-sm); font-size: 13px; color: var(--accent-blue); }
+    .meal-ings li { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed #E5ECEA; }
+    .meal-ings li:last-child { border-bottom: none; }
+    .meal-tip { font-size: 12px; color: var(--text-muted); margin: 0 0 10px; }
+    .meal-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .btn-swap {
+      background: #F1F5F9; color: var(--accent-blue); border: 1px solid var(--border);
+      padding: 7px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 700; font-family: inherit; cursor: pointer;
+    }
+
+    .exo-list { margin: 10px 0 0; padding: 0; list-style: none; }
+    .exo-item { padding: 9px 0; border-top: 1px solid #EEF2F1; }
+    .exo-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .exo-name { font-size: 14px; font-weight: 700; color: var(--text); }
+    .exo-scheme { font-size: 12.5px; font-weight: 700; color: var(--primary); white-space: nowrap; }
+    .exo-cue { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+    .budget-banner { background: linear-gradient(135deg, #1E293B, #334155); color: #fff; border: none; }
+    .budget-total { font-size: 30px; font-weight: 800; margin: 4px 0; }
+    .aisle-title {
+      font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--primary); margin: 0 0 8px; display: flex; justify-content: space-between;
+    }
+    .shop-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid #EEF2F1; cursor: pointer; }
+    .shop-item:first-of-type { border-top: none; }
+    .shop-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .shop-check {
+      width: 21px; height: 21px; border-radius: 6px; border: 2px solid #CBD5E1;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff;
+    }
+    .shop-item.checked .shop-check { background: var(--primary); border-color: var(--primary); }
+    .shop-item.checked .shop-name { text-decoration: line-through; color: var(--text-muted); }
+    .shop-name { font-size: 14px; font-weight: 600; color: var(--text); }
+    .shop-qty { font-size: 12px; color: var(--text-muted); }
+    .shop-price { font-size: 13.5px; font-weight: 700; color: var(--accent-blue); white-space: nowrap; }
+
+    .weight-chart-box { background: #F8FAFB; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px; margin: 10px 0; }
+    .weight-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+    .weight-table th, .weight-table td { text-align: left; padding: 7px 6px; border-bottom: 1px solid #EEF2F1; }
+    .weight-table th { color: var(--text-muted); font-size: 11.5px; text-transform: uppercase; }
+
+    /* Navigation basse, Modale & Toast */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px;
+      height: var(--nav-height); background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 6px env(safe-area-inset-bottom, 6px); z-index: 40;
+    }
+    .nav-btn {
+      border: none; background: transparent; color: var(--text-muted); font-family: inherit;
+      font-size: 11px; font-weight: 700; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 4px; cursor: pointer; border-radius: 12px;
+    }
+    .nav-btn.active { color: var(--primary); background: var(--primary-light); }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
+    .modal-sheet {
+      width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; background: var(--bg);
+      border-radius: 22px 22px 0 0; padding: 18px 16px 32px; box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.2);
+    }
+    .toast {
+      position: fixed; bottom: calc(var(--nav-height) + 14px); left: 50%; transform: translateX(-50%);
+      background: #0F172A; color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; z-index: 80; box-shadow: var(--shadow-md); max-width: 90%; text-align: center;
+    }
+    .info-box {
+      background: var(--primary-light); border: 1px solid var(--primary-border); color: #065F46;
+      border-radius: var(--radius-md); padding: 11px 13px; font-size: 12.5px; margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 0. ÉCRAN ACTIVATION LICENCE -->
+    <section id="screen-license" class="full-screen hidden">
+      <div class="brand-badge">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 7v6c0 5 3.5 8.5 8 9 4.5-.5 8-4 8-9V7l-8-5z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <div>
+          <div class="brand-title" data-brand-name>VitalForm</div>
+          <div class="brand-sub">Nutrition structurée & Entraînement intelligent</div>
+        </div>
+      </div>
+      <div class="card">
+        <h1 class="card-title" style="font-size:19px; margin-bottom:6px;">Activer votre accès</h1>
+        <p class="card-subtitle" style="margin-bottom:16px;">Saisissez votre clé de licence personnelle pour déverrouiller votre programme sur cet appareil.</p>
+        <div id="license-error" class="alert-error hidden"></div>
+        <form id="license-form">
+          <div class="field-group">
+            <label class="field-label" for="license-input">Clé de licence</label>
+            <input id="license-input" type="text" placeholder="Ex : XXXX-XXXX-XXXX-XXXX" autocomplete="off" required />
+          </div>
+          <button id="license-submit" type="submit" class="btn btn-primary">Valider ma clé d'accès</button>
+        </form>
+      </div>
+      <div class="license-footer">
+        Pas encore de clé ? <a id="polar-checkout-link" href="MON_LIEN_PAIEMENT_POLAR" target="_blank" rel="noopener">Obtenir un accès</a>
+      </div>
+    </section>
+
+    <!-- 1. ÉCRAN ONBOARDING PROFIL -->
+    <section id="screen-onboarding" class="full-screen hidden" style="justify-content:flex-start;">
+      <div class="brand-badge">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">Votre profil</div>
+          <div class="brand-sub">Calibration de vos besoins et de votre planning</div>
+        </div>
+      </div>
+      <form id="onboarding-form" class="card">
+        <div class="field-group">
+          <label class="field-label">Sexe</label>
+          <div class="choice-grid" data-radio-group="sex">
+            <button type="button" class="choice-btn center active" data-value="male"><strong>Homme</strong></button>
+            <button type="button" class="choice-btn center" data-value="female"><strong>Femme</strong></button>
+          </div>
+        </div>
+        <div class="field-row-3 field-group">
+          <div><label class="field-label" for="ob-age">Âge (ans)</label><input id="ob-age" type="number" min="16" max="85" value="30" required /></div>
+          <div><label class="field-label" for="ob-height">Taille (cm)</label><input id="ob-height" type="number" min="130" max="225" value="175" required /></div>
+          <div><label class="field-label" for="ob-weight">Poids (kg)</label><input id="ob-weight" type="number" min="35" max="220" step="0.1" value="75" required /></div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="ob-activity">Niveau d'activité</label>
+          <select id="ob-activity">
+            <option value="sedentary">Sédentaire (bureau, peu de marche)</option>
+            <option value="light">Légèrement actif (1 à 2 séances / sem.)</option>
+            <option value="moderate" selected>Modérément actif (3 à 4 séances / sem.)</option>
+            <option value="very">Très actif (5+ séances / sem. ou métier physique)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Objectif principal</label>
+          <div class="choice-grid-3" data-radio-group="goal">
+            <button type="button" class="choice-btn center active" data-value="cut"><strong>Sèche</strong><span>Perte de gras</span></button>
+            <button type="button" class="choice-btn center" data-value="bulk"><strong>Muscle</strong><span>Prise de masse</span></button>
+            <button type="button" class="choice-btn center" data-value="recomp"><strong>Maintien</strong><span>Recomposition</span></button>
+          </div>
+        </div>
+        <div class="field-row field-group">
+          <div>
+            <label class="field-label" for="ob-duration">Durée du planning</label>
+            <select id="ob-duration">
+              <option value="4">4 semaines</option>
+              <option value="8" selected>8 semaines</option>
+              <option value="12">12 semaines</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="ob-freq">Séances sport / sem.</label>
+            <select id="ob-freq">
+              <option value="3" selected>3 séances / sem.</option>
+              <option value="4">4 séances / sem.</option>
+              <option value="5">5 séances / sem.</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Préférence alimentaire</label>
+          <div class="choice-grid-3" data-radio-group="diet">
+            <button type="button" class="choice-btn center active" data-value="standard"><strong>Standard</strong></button>
+            <button type="button" class="choice-btn center" data-value="no_pork"><strong>Sans porc</strong></button>
+            <button type="button" class="choice-btn center" data-value="vegetarian"><strong>Végétarien</strong></button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Type de planning / Budget</label>
+          <div class="choice-grid" data-radio-group="budget">
+            <button type="button" class="choice-btn active" data-value="budget"><strong>Budget modéré</strong><span>Poulet, œufs, thon, riz, avoine, légumes courants</span></button>
+            <button type="button" class="choice-btn" data-value="premium"><strong>Amélioré / Varié</strong><span>Saumon, bœuf maigre, patate douce, quinoa, avocat</span></button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Mode de variété</label>
+          <div class="choice-grid" data-radio-group="variety">
+            <button type="button" class="choice-btn active" data-value="vary"><strong>Varier chaque semaine</strong><span>Menus renouvelés automatiquement</span></button>
+            <button type="button" class="choice-btn" data-value="repeat"><strong>Répéter la semaine</strong><span>Idéal batch cooking & courses simples</span></button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Générer mon programme</button>
+      </form>
+    </section>
+
+    <!-- APPLICATION PRINCIPALE -->
+    <div id="screen-app" class="hidden" style="display:flex; flex-direction:column; flex:1;">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="topbar-logo" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <div>
+            <div class="topbar-title" data-brand-name>VitalForm</div>
+            <div class="topbar-sub" id="topbar-context">Objectif personnalisé</div>
+          </div>
+        </div>
+        <button id="open-settings-btn" class="icon-btn" aria-label="Réglages" title="Réglages">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </header>
+
+      <main class="main-content">
+        <section id="tab-home" class="tab-panel"></section>
+        <section id="tab-nutrition" class="tab-panel hidden"></section>
+        <section id="tab-sport" class="tab-panel hidden"></section>
+        <section id="tab-shopping" class="tab-panel hidden"></section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Navigation principale">
+        <button class="nav-btn active" data-tab="home">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+          <span>Accueil</span>
+        </button>
+        <button class="nav-btn" data-tab="nutrition">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3v7"/></svg>
+          <span>Nutrition</span>
+        </button>
+        <button class="nav-btn" data-tab="sport">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><rect x="2" y="8" width="4" height="8" rx="1"/><rect x="18" y="8" width="4" height="8" rx="1"/><line x1="6" y1="12" x2="18" y2="12"/></svg>
+          <span>Sport</span>
+        </button>
+        <button class="nav-btn" data-tab="shopping">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span>Courses</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- MODALE RÉGLAGES -->
+    <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-sheet">
+        <div class="card-header" style="margin-bottom:14px;">
+          <h2 id="settings-title" class="card-title" style="font-size:18px;">Réglages & Profil</h2>
+          <button id="close-settings-btn" class="icon-btn" aria-label="Fermer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div id="settings-body"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // =========================================================================
+    // CONFIGURATION GÉNÉRALE & LICENCE POLAR (MODIFIABLE EN HAUT DU CODE)
+    // =========================================================================
+    const APP_CONFIG = {
+      brandName: "VitalForm", // Nom de marque neutre modifiable
+      polarApiUrl: "https://api.polar.sh/v1/customer-portal/license-keys/validate",
+      polarOrgId: "MON_ORG_ID_POLAR",           // Remplacer par votre organization_id Polar
+      polarCheckoutUrl: "MON_LIEN_PAIEMENT_POLAR", // Remplacer par votre lien de paiement Polar
+      // [À SUPPRIMER AVANT MISE EN LIGNE] Clé de test temporaire :
+      tempTestLicenseKey: "TEST-1234"
+    };
+
+    const STORAGE_KEYS = {
+      licenseValid: "license_key_valid",
+      licenseValue: "license_key_masked",
+      profile: "vf_user_profile_v1",
+      mealOverrides: "vf_meal_overrides_v1",
+      mealChecks: "vf_meal_checks_v1",
+      workoutChecks: "vf_workout_checks_v1",
+      shopChecks: "vf_shop_checks_v1",
+      weights: "vf_weight_history_v1"
+    };
+
+    const DAYS_SHORT = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
+    const DAYS_FULL = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
+    const SLOTS = [
+      { key: "breakfast", label: "Petit-déjeuner", share: 0.24 },
+      { key: "lunch", label: "Déjeuner", share: 0.34 },
+      { key: "snack", label: "Collation", share: 0.14 },
+      { key: "dinner", label: "Dîner", share: 0.28 }
+    ];
+    const AISLES = ["Protéines", "Féculents", "Fruits & Légumes", "Produits laitiers / Œufs", "Épicerie"];
+
+    // =========================================================================
+    // BASE D'INGRÉDIENTS (valeurs pour 100g et prix €/kg, ou pour 1 pièce 'u')
+    // =========================================================================
+    const INGREDIENTS = {
+      chicken:     { name: "Blanc de poulet", aisle: "Protéines", unit: "g", kcal: 118, p: 24, c: 0, f: 2.2, price: 11.50 },
+      turkey:      { name: "Escalope de dinde", aisle: "Protéines", unit: "g", kcal: 112, p: 24, c: 0, f: 1.6, price: 12.20 },
+      tuna_can:    { name: "Thon au naturel (égoutté)", aisle: "Protéines", unit: "g", kcal: 116, p: 26, c: 0, f: 1.0, price: 13.80 },
+      white_fish:  { name: "Filet de colin / cabillaud", aisle: "Protéines", unit: "g", kcal: 84, p: 18.5, c: 0, f: 0.8, price: 14.50 },
+      salmon:      { name: "Pavé de saumon", aisle: "Protéines", unit: "g", kcal: 205, p: 20, c: 0, f: 13.5, price: 23.50 },
+      beef_5:      { name: "Bœuf haché maigre 5%", aisle: "Protéines", unit: "g", kcal: 135, p: 21, c: 0, f: 5.0, price: 17.90 },
+      shrimp:      { name: "Crevettes décortiquées", aisle: "Protéines", unit: "g", kcal: 96, p: 21, c: 0.5, f: 1.0, price: 22.00 },
+      ham_turkey:  { name: "Blanc de dinde en tranches", aisle: "Protéines", unit: "g", kcal: 105, p: 21, c: 1.0, f: 1.8, price: 14.50 },
+      pork_tender: { name: "Filet mignon de porc", aisle: "Protéines", unit: "g", kcal: 142, p: 22, c: 0, f: 5.5, price: 13.90 },
+      tofu:        { name: "Tofu ferme nature", aisle: "Protéines", unit: "g", kcal: 132, p: 14, c: 2.0, f: 7.5, price: 9.20 },
+      lentils:     { name: "Lentilles vertes/corail (crues)", aisle: "Protéines", unit: "g", kcal: 345, p: 24, c: 54, f: 1.5, price: 4.50 },
+      chickpeas:   { name: "Pois chiches cuits (égouttés)", aisle: "Protéines", unit: "g", kcal: 138, p: 7.8, c: 19, f: 2.4, price: 3.40 },
+      red_beans:   { name: "Haricots rouges cuits", aisle: "Protéines", unit: "g", kcal: 118, p: 8.2, c: 18, f: 0.6, price: 3.20 },
+      edamame:     { name: "Edamame écossés (surgelés)", aisle: "Protéines", unit: "g", kcal: 122, p: 11.5, c: 8.5, f: 4.8, price: 8.90 },
+      whey:        { name: "Protéine en poudre (vanille/neutre)", aisle: "Protéines", unit: "g", kcal: 380, p: 78, c: 6, f: 4.5, price: 32.00 },
+
+      egg:         { name: "Œufs frais", aisle: "Produits laitiers / Œufs", unit: "u", kcal: 78, p: 6.5, c: 0.5, f: 5.4, price: 0.34 },
+      fromage_bl:  { name: "Fromage blanc 0% ou 3%", aisle: "Produits laitiers / Œufs", unit: "g", kcal: 54, p: 8.0, c: 3.8, f: 0.5, price: 2.80 },
+      skyr:        { name: "Skyr nature", aisle: "Produits laitiers / Œufs", unit: "g", kcal: 63, p: 10.0, c: 4.0, f: 0.2, price: 5.40 },
+      cottage:     { name: "Fromage frais type cottage", aisle: "Produits laitiers / Œufs", unit: "g", kcal: 96, p: 12.5, c: 2.5, f: 4.0, price: 7.50 },
+      feta:        { name: "Feta légère", aisle: "Produits laitiers / Œufs", unit: "g", kcal: 225, p: 16, c: 1.5, f: 17, price: 13.50 },
+      mozzarella:  { name: "Mozzarella allégée", aisle: "Produits laitiers / Œufs", unit: "g", kcal: 170, p: 20, c: 1.5, f: 9.0, price: 11.20 },
+      parmesan:    { name: "Parmesan râpé", aisle: "Produits laitiers / Œufs", unit: "g", kcal: 392, p: 35, c: 0, f: 28, price: 24.00 },
+      milk:        { name: "Lait demi-écrémé ou boisson soja", aisle: "Produits laitiers / Œufs", unit: "g", kcal: 46, p: 3.3, c: 4.8, f: 1.5, price: 1.25 },
+
+      oats:        { name: "Flocons d'avoine", aisle: "Féculents", unit: "g", kcal: 372, p: 13.5, c: 60, f: 7.0, price: 2.60 },
+      rice:        { name: "Riz basmati ou semi-complet (cru)", aisle: "Féculents", unit: "g", kcal: 352, p: 7.5, c: 77, f: 1.2, price: 2.90 },
+      pasta:       { name: "Pâtes complètes (crues)", aisle: "Féculents", unit: "g", kcal: 348, p: 13.0, c: 66, f: 2.2, price: 2.50 },
+      quinoa:      { name: "Quinoa (cru)", aisle: "Féculents", unit: "g", kcal: 368, p: 14.0, c: 64, f: 6.0, price: 7.20 },
+      potato:      { name: "Pommes de terre", aisle: "Féculents", unit: "g", kcal: 82, p: 2.0, c: 18, f: 0.1, price: 2.10 },
+      sweet_pot:   { name: "Patate douce", aisle: "Féculents", unit: "g", kcal: 86, p: 1.6, c: 20, f: 0.1, price: 3.60 },
+      bread:       { name: "Pain complet aux céréales", aisle: "Féculents", unit: "g", kcal: 252, p: 9.0, c: 46, f: 2.6, price: 5.50 },
+      wrap:        { name: "Tortilla / wrap blé complet", aisle: "Féculents", unit: "u", kcal: 175, p: 5.2, c: 29, f: 3.8, price: 0.45 },
+      bulgur:      { name: "Boulgour (cru)", aisle: "Féculents", unit: "g", kcal: 342, p: 12.0, c: 68, f: 1.3, price: 4.40 },
+
+      banana:      { name: "Banane", aisle: "Fruits & Légumes", unit: "u", kcal: 95, p: 1.1, c: 22, f: 0.3, price: 0.32 },
+      apple:       { name: "Pomme", aisle: "Fruits & Légumes", unit: "u", kcal: 78, p: 0.4, c: 19, f: 0.2, price: 0.40 },
+      berries:     { name: "Fruits rouges (frais ou surgelés)", aisle: "Fruits & Légumes", unit: "g", kcal: 48, p: 1.0, c: 9.5, f: 0.4, price: 9.80 },
+      broccoli:    { name: "Brocoli (frais ou surgelé)", aisle: "Fruits & Légumes", unit: "g", kcal: 34, p: 2.8, c: 5.0, f: 0.4, price: 3.40 },
+      zucchini:    { name: "Courgette", aisle: "Fruits & Légumes", unit: "g", kcal: 18, p: 1.2, c: 3.0, f: 0.2, price: 2.60 },
+      green_beans: { name: "Haricots verts (surgelés ou frais)", aisle: "Fruits & Légumes", unit: "g", kcal: 31, p: 1.8, c: 5.2, f: 0.2, price: 3.20 },
+      pepper:      { name: "Poivrons (rouge / jaune)", aisle: "Fruits & Légumes", unit: "g", kcal: 28, p: 1.0, c: 5.5, f: 0.3, price: 4.20 },
+      spinach:     { name: "Épinards frais ou surgelés", aisle: "Fruits & Légumes", unit: "g", kcal: 23, p: 2.9, c: 1.4, f: 0.4, price: 4.50 },
+      carrot:      { name: "Carottes", aisle: "Fruits & Légumes", unit: "g", kcal: 40, p: 0.9, c: 8.5, f: 0.2, price: 1.90 },
+      tomato:      { name: "Tomates / tomates cerises", aisle: "Fruits & Légumes", unit: "g", kcal: 20, p: 0.9, c: 3.6, f: 0.2, price: 3.50 },
+      mushroom:    { name: "Champignons de Paris", aisle: "Fruits & Légumes", unit: "g", kcal: 22, p: 3.1, c: 1.5, f: 0.3, price: 4.90 },
+      avocado:     { name: "Avocat", aisle: "Fruits & Légumes", unit: "g", kcal: 160, p: 2.0, c: 2.0, f: 14.8, price: 8.50 },
+      salad:       { name: "Salade verte / roquette", aisle: "Fruits & Légumes", unit: "g", kcal: 18, p: 1.5, c: 2.2, f: 0.2, price: 8.00 },
+
+      olive_oil:   { name: "Huile d'olive vierge extra", aisle: "Épicerie", unit: "g", kcal: 884, p: 0, c: 0, f: 100, price: 11.50 },
+      peanut_but:  { name: "Purée de cacahuète 100%", aisle: "Épicerie", unit: "g", kcal: 590, p: 25, c: 12, f: 50, price: 9.90 },
+      almonds:     { name: "Amandes / noix nature", aisle: "Épicerie", unit: "g", kcal: 595, p: 21, c: 10, f: 52, price: 14.50 },
+      tomato_sce:  { name: "Coulis de tomate nature", aisle: "Épicerie", unit: "g", kcal: 32, p: 1.4, c: 5.6, f: 0.3, price: 2.80 },
+      honey:       { name: "Miel d'acacia", aisle: "Épicerie", unit: "g", kcal: 304, p: 0.3, c: 82, f: 0, price: 12.00 },
+      cocoa:       { name: "Cacao maigre non sucré", aisle: "Épicerie", unit: "g", kcal: 290, p: 20, c: 14, f: 11, price: 14.00 },
+      dark_choc:   { name: "Chocolat noir 70%+", aisle: "Épicerie", unit: "g", kcal: 560, p: 8, c: 34, f: 42, price: 16.00 },
+      seeds:       { name: "Graines (chia / courge / lin)", aisle: "Épicerie", unit: "g", kcal: 510, p: 21, c: 14, f: 40, price: 13.00 }
+    };
+
+    // =========================================================================
+    // CATALOGUE DE 54 PLATS VARIÉS (ADAPTÉS PAR RÉGIME & BUDGET)
+    // =========================================================================
+    const MEALS = [
+      // Petits-déjeuners — Budget modéré
+      { id: "bf_b_1", slot: "breakfast", tier: "budget", veg: true, pork: false, name: "Porridge avoine, fromage blanc & banane", prep: "5 min · Express", tip: "Chauffer les flocons avec un peu d'eau ou de lait, puis ajouter le fromage blanc et la banane.", items: [{ id: "oats", q: 55 }, { id: "fromage_bl", q: 180 }, { id: "banana", q: 1 }, { id: "peanut_but", q: 10 }] },
+      { id: "bf_b_2", slot: "breakfast", tier: "budget", veg: true, pork: false, name: "Omelette complète, pain aux céréales & pomme", prep: "8 min · Poêle", tip: "Cuire les œufs battus avec une touche d'huile d'olive et des herbes ; servir avec le pain grillé.", items: [{ id: "egg", q: 3 }, { id: "bread", q: 60 }, { id: "apple", q: 1 }, { id: "olive_oil", q: 5 }] },
+      { id: "bf_b_3", slot: "breakfast", tier: "budget", veg: true, pork: false, name: "Gâteau minute avoine-pomme-cannelle", prep: "15 min · Airfryer 170°C ou four", tip: "Mélanger avoine, œuf, fromage blanc et dés de pomme dans un ramequin ; cuire 14-16 min à 170°C.", items: [{ id: "oats", q: 45 }, { id: "egg", q: 2 }, { id: "fromage_bl", q: 150 }, { id: "apple", q: 1 }, { id: "honey", q: 8 }] },
+      { id: "bf_b_4", slot: "breakfast", tier: "budget", veg: true, pork: false, name: "Pancakes express avoine, banane & fromage blanc", prep: "10 min · Poêle", tip: "Écraser la banane avec les œufs et l'avoine, cuire 2 min par face et servir avec le fromage blanc.", items: [{ id: "oats", q: 50 }, { id: "egg", q: 2 }, { id: "banana", q: 1 }, { id: "fromage_bl", q: 150 }] },
+      { id: "bf_b_5", slot: "breakfast", tier: "budget", veg: false, pork: false, name: "Tartines œufs brouillés & blancs de dinde", prep: "7 min · Poêle", tip: "Brouiller les œufs à feu doux pour une texture crémeuse, servis sur pain complet avec la dinde.", items: [{ id: "egg", q: 2 }, { id: "ham_turkey", q: 60 }, { id: "bread", q: 70 }, { id: "olive_oil", q: 5 }] },
+      { id: "bf_b_6", slot: "breakfast", tier: "budget", veg: true, pork: false, name: "Bol fromage blanc cacao-cacahuète & flocons", prep: "4 min · Sans cuisson", tip: "Fouetter le fromage blanc avec le cacao maigre, parsemer d'avoine et d'un filet de purée de cacahuète.", items: [{ id: "fromage_bl", q: 250 }, { id: "oats", q: 50 }, { id: "cocoa", q: 10 }, { id: "peanut_but", q: 12 }, { id: "honey", q: 8 }] },
+
+      // Petits-déjeuners — Amélioré / Varié
+      { id: "bf_p_1", slot: "breakfast", tier: "premium", veg: true, pork: false, name: "Clafoutis protéiné skyr & fruits rouges", prep: "16 min · Airfryer 170°C ou four", tip: "Fouetter skyr, œufs, avoine et fruits rouges dans un petit moule ; cuire 15 min à 170°C.", items: [{ id: "skyr", q: 220 }, { id: "egg", q: 2 }, { id: "oats", q: 40 }, { id: "berries", q: 100 }, { id: "almonds", q: 10 }] },
+      { id: "bf_p_2", slot: "breakfast", tier: "premium", veg: true, pork: false, name: "Avocado toast complet, œufs pochés & graines", prep: "10 min · Express", tip: "Écraser l'avocat citronné sur le pain grillé, déposer les œufs, le cottage et les graines.", items: [{ id: "bread", q: 70 }, { id: "avocado", q: 65 }, { id: "egg", q: 2 }, { id: "cottage", q: 80 }, { id: "seeds", q: 8 }] },
+      { id: "bf_p_3", slot: "breakfast", tier: "premium", veg: true, pork: false, name: "Bol skyr fruits rouges, avoine & amandes", prep: "4 min · Sans cuisson", tip: "Riche en protéines et fibres pour une énergie durable et une glycémie stable toute la matinée.", items: [{ id: "skyr", q: 240 }, { id: "oats", q: 45 }, { id: "berries", q: 110 }, { id: "almonds", q: 15 }, { id: "honey", q: 8 }] },
+      { id: "bf_p_4", slot: "breakfast", tier: "premium", veg: true, pork: false, name: "Muffins salés œufs, épinards & feta", prep: "14 min · Airfryer 170°C", tip: "Répartir œufs battus, épinards et feta dans des moules silicone ; cuire 12 min à 170°C.", items: [{ id: "egg", q: 3 }, { id: "spinach", q: 70 }, { id: "feta", q: 35 }, { id: "bread", q: 55 }] },
+      { id: "bf_p_5", slot: "breakfast", tier: "premium", veg: true, pork: false, name: "Baked oats chocolat noir, banane & protéine", prep: "16 min · Airfryer 170°C", tip: "Mixer avoine, banane, lait et protéine, ajouter les éclats de chocolat ; cuire 15 min à 170°C.", items: [{ id: "oats", q: 45 }, { id: "whey", q: 25 }, { id: "banana", q: 1 }, { id: "milk", q: 100 }, { id: "dark_choc", q: 12 }] },
+      { id: "bf_p_6", slot: "breakfast", tier: "premium", veg: true, pork: false, name: "Tartines cottage cheese, œufs mollets & fruits rouges", prep: "6 min · Express", tip: "Tartiner le cottage cheese aux herbes sur pain complet grillé, avec œufs mollets et fruits rouges.", items: [{ id: "cottage", q: 160 }, { id: "egg", q: 2 }, { id: "bread", q: 65 }, { id: "berries", q: 90 }, { id: "seeds", q: 10 }] },
+
+      // Déjeuners — Budget modéré
+      { id: "lu_b_1", slot: "lunch", tier: "budget", veg: false, pork: false, name: "Poulet croustillant, riz basmati & brocoli", prep: "20 min · Airfryer 190°C", tip: "Précuire le brocoli 5 min avec un filet d'huile, ajouter le poulet épicé 11 min (cœur 72°C).", items: [{ id: "chicken", q: 160 }, { id: "rice", q: 75 }, { id: "broccoli", q: 200 }, { id: "olive_oil", q: 10 }] },
+      { id: "lu_b_2", slot: "lunch", tier: "budget", veg: false, pork: false, name: "Pâtes complètes au thon, coulis tomate & courgette", prep: "15 min · Express", tip: "Saisir les dés de courgette avec le coulis de tomate, mélanger aux pâtes al dente et au thon.", items: [{ id: "pasta", q: 75 }, { id: "tuna_can", q: 140 }, { id: "tomato_sce", q: 120 }, { id: "zucchini", q: 180 }, { id: "olive_oil", q: 10 }] },
+      { id: "lu_b_3", slot: "lunch", tier: "budget", veg: false, pork: false, name: "Escalope de dinde, pommes de terre rôties & haricots", prep: "24 min · Airfryer 190°C", tip: "Démarrer les dés de pommes de terre 12 min à 190°C, puis ajouter dinde et haricots 10-12 min.", items: [{ id: "turkey", q: 160 }, { id: "potato", q: 280 }, { id: "green_beans", q: 200 }, { id: "olive_oil", q: 10 }] },
+      { id: "lu_b_4", slot: "lunch", tier: "budget", veg: false, pork: true, name: "Filet mignon moutarde-herbes, riz & carottes rôties", prep: "20 min · Airfryer 180°C", tip: "Badigeonner le filet mignon de moutarde et herbes ; cuire 12 min à 180°C en retournant à mi-cuisson.", items: [{ id: "pork_tender", q: 150 }, { id: "rice", q: 70 }, { id: "carrot", q: 180 }, { id: "olive_oil", q: 8 }] },
+      { id: "lu_b_5", slot: "lunch", tier: "budget", veg: true, pork: false, name: "Dahl de lentilles corail, riz & épinards", prep: "20 min · Mijoté express", tip: "Mijoter lentilles, coulis de tomate et curcuma 15 min ; incorporer les épinards en fin de cuisson.", items: [{ id: "lentils", q: 70 }, { id: "rice", q: 55 }, { id: "tomato_sce", q: 120 }, { id: "spinach", q: 150 }, { id: "olive_oil", q: 10 }] },
+      { id: "lu_b_6", slot: "lunch", tier: "budget", veg: true, pork: false, name: "Bowl pois chiches rôtis, riz, œufs & poivrons", prep: "18 min · Airfryer 190°C", tip: "Rôtir pois chiches et poivrons 12 min à 190°C au paprika ; dresser sur riz avec œufs durs.", items: [{ id: "chickpeas", q: 160 }, { id: "egg", q: 2 }, { id: "rice", q: 60 }, { id: "pepper", q: 150 }, { id: "olive_oil", q: 10 }] },
+      { id: "lu_b_7", slot: "lunch", tier: "budget", veg: true, pork: false, name: "Pâtes complètes tofu grillé, champignons & tomate", prep: "16 min · Airfryer ou poêle", tip: "Dorer les dés de tofu épicés 10 min à 190°C ; mélanger aux pâtes, champignons et coulis.", items: [{ id: "pasta", q: 70 }, { id: "tofu", q: 150 }, { id: "mushroom", q: 160 }, { id: "tomato_sce", q: 100 }, { id: "olive_oil", q: 8 }] },
+      { id: "lu_b_8", slot: "lunch", tier: "budget", veg: true, pork: false, name: "Chili végétarien haricots rouges, riz & poivrons", prep: "18 min · Une casserole", tip: "Saisir poivrons et épices, ajouter haricots rouges et coulis ; servir avec riz et fromage frais.", items: [{ id: "red_beans", q: 180 }, { id: "rice", q: 65 }, { id: "pepper", q: 140 }, { id: "tomato_sce", q: 120 }, { id: "cottage", q: 80 }, { id: "olive_oil", q: 8 }] },
+
+      // Déjeuners — Amélioré / Varié
+      { id: "lu_p_1", slot: "lunch", tier: "premium", veg: false, pork: false, name: "Saumon citron-herbes, patate douce & brocoli", prep: "22 min · Airfryer 180-190°C", tip: "Précuire la patate douce en dés 12 min à 190°C, ajouter brocoli et saumon 9 min à 180°C.", items: [{ id: "salmon", q: 145 }, { id: "sweet_pot", q: 260 }, { id: "broccoli", q: 200 }, { id: "olive_oil", q: 6 }] },
+      { id: "lu_p_2", slot: "lunch", tier: "premium", veg: false, pork: false, name: "Bowl bœuf maigre 5%, quinoa, avocat & poivrons", prep: "18 min · Airfryer ou poêle", tip: "Griller les poivrons 6 min, saisir le bœuf aux épices, dresser sur quinoa avec avocat et citron vert.", items: [{ id: "beef_5", q: 155 }, { id: "quinoa", q: 65 }, { id: "avocado", q: 55 }, { id: "pepper", q: 150 }, { id: "olive_oil", q: 6 }] },
+      { id: "lu_p_3", slot: "lunch", tier: "premium", veg: false, pork: false, name: "Poulet mariné curry doux, patate douce & salade", prep: "22 min · Airfryer 190°C", tip: "Mariner le poulet 10 min avec un peu de skyr et curry pour une chair tendre et dorée.", items: [{ id: "chicken", q: 160 }, { id: "sweet_pot", q: 280 }, { id: "salad", q: 80 }, { id: "tomato", q: 120 }, { id: "olive_oil", q: 10 }] },
+      { id: "lu_p_4", slot: "lunch", tier: "premium", veg: false, pork: false, name: "Crevettes ail-citron, quinoa & courgettes rôties", prep: "15 min · Airfryer 190°C", tip: "Rôtir les courgettes 6 min, ajouter les crevettes marinées ail-citron pour 6 min seulement.", items: [{ id: "shrimp", q: 170 }, { id: "quinoa", q: 75 }, { id: "zucchini", q: 200 }, { id: "olive_oil", q: 10 }] },
+      { id: "lu_p_5", slot: "lunch", tier: "premium", veg: true, pork: false, name: "Bowl quinoa, tofu croustillant, edamame & avocat", prep: "18 min · Airfryer 190°C", tip: "Rôtir les dés de tofu 11 min à 190°C ; associer quinoa, edamame et avocat pour un repas complet.", items: [{ id: "quinoa", q: 65 }, { id: "tofu", q: 135 }, { id: "edamame", q: 90 }, { id: "avocado", q: 50 }, { id: "olive_oil", q: 6 }] },
+      { id: "lu_p_6", slot: "lunch", tier: "premium", veg: true, pork: false, name: "Patate douce rôtie farcie cottage, pois chiches & feta", prep: "25 min · Airfryer 190°C", tip: "Rôtir la patate douce 20 min, garnir de pois chiches épicés, cottage cheese et feta émiettée.", items: [{ id: "sweet_pot", q: 260 }, { id: "chickpeas", q: 130 }, { id: "cottage", q: 130 }, { id: "feta", q: 30 }, { id: "spinach", q: 100 }] },
+      { id: "lu_p_7", slot: "lunch", tier: "premium", veg: true, pork: false, name: "Salade tiède boulgour, lentilles, feta & légumes rôtis", prep: "20 min · Airfryer 185°C", tip: "Rôtir courgette et poivron 10 min, mélanger au boulgour, lentilles, feta et herbes fraîches.", items: [{ id: "bulgur", q: 60 }, { id: "lentils", q: 55 }, { id: "feta", q: 40 }, { id: "zucchini", q: 140 }, { id: "pepper", q: 100 }, { id: "olive_oil", q: 8 }] },
+      { id: "lu_p_8", slot: "lunch", tier: "premium", veg: true, pork: false, name: "Gratin express pâtes complètes, mozzarella, épinards & œufs", prep: "16 min · Airfryer 180°C", tip: "Assembler pâtes cuites, épinards, coulis et mozzarella dans un plat adapté ; gratiner 8 min.", items: [{ id: "pasta", q: 65 }, { id: "mozzarella", q: 75 }, { id: "egg", q: 2 }, { id: "spinach", q: 140 }, { id: "tomato_sce", q: 100 }] },
+
+      // Collations — Budget modéré
+      { id: "sn_b_1", slot: "snack", tier: "budget", veg: true, pork: false, name: "Fromage blanc, pomme & purée de cacahuète", prep: "2 min · Sans cuisson", tip: "Protéines lentes, fibres et bons lipides pour couper efficacement la faim de l'après-midi.", items: [{ id: "fromage_bl", q: 200 }, { id: "apple", q: 1 }, { id: "peanut_but", q: 12 }] },
+      { id: "sn_b_2", slot: "snack", tier: "budget", veg: true, pork: false, name: "Banane & fromage blanc vanille-avoine", prep: "2 min · Sans cuisson", tip: "Idéal 45-60 min avant ou juste après votre séance pour soutenir l'énergie et la récupération.", items: [{ id: "fromage_bl", q: 200 }, { id: "banana", q: 1 }, { id: "oats", q: 20 }] },
+      { id: "sn_b_3", slot: "snack", tier: "budget", veg: true, pork: false, name: "Œufs durs & tranche de pain complet", prep: "3 min · Prêt à l'avance", tip: "Collation salée pratique à emporter avec une pincée de paprika ou d'herbes.", items: [{ id: "egg", q: 2 }, { id: "bread", q: 40 }] },
+      { id: "sn_b_4", slot: "snack", tier: "budget", veg: true, pork: false, name: "Pois chiches croustillants aux épices & fromage blanc", prep: "13 min · Airfryer 190°C", tip: "Sécher les pois chiches avant de les rôtir 12-14 min à 190°C avec paprika et un trait d'huile.", items: [{ id: "chickpeas", q: 100 }, { id: "fromage_bl", q: 150 }, { id: "olive_oil", q: 4 }] },
+      { id: "sn_b_5", slot: "snack", tier: "budget", veg: true, pork: false, name: "Mousse cacao express fromage blanc & cacahuète", prep: "3 min · Sans cuisson", tip: "Fouetter fromage blanc, cacao maigre, miel et purée de cacahuète pour une pause gourmande.", items: [{ id: "fromage_bl", q: 220 }, { id: "cocoa", q: 8 }, { id: "peanut_but", q: 12 }, { id: "honey", q: 8 }] },
+
+      // Collations — Amélioré / Varié
+      { id: "sn_p_1", slot: "snack", tier: "premium", veg: true, pork: false, name: "Skyr nature, fruits rouges & amandes", prep: "2 min · Sans cuisson", tip: "Riche en protéines et très rassasiant avec un faible impact glycémique.", items: [{ id: "skyr", q: 200 }, { id: "berries", q: 90 }, { id: "almonds", q: 15 }] },
+      { id: "sn_p_2", slot: "snack", tier: "premium", veg: true, pork: false, name: "Shaker protéiné express, banane & amandes", prep: "2 min · Post-séance", tip: "Assimilation rapide autour de l'entraînement pour optimiser la récupération musculaire.", items: [{ id: "whey", q: 25 }, { id: "milk", q: 150 }, { id: "banana", q: 1 }, { id: "almonds", q: 10 }] },
+      { id: "sn_p_3", slot: "snack", tier: "premium", veg: true, pork: false, name: "Pomme rôtie cannelle, skyr & graines", prep: "10 min · Airfryer 175°C", tip: "Rôtir les quartiers de pomme à la cannelle 10 min à 175°C et servir tiède sur le skyr.", items: [{ id: "apple", q: 1 }, { id: "skyr", q: 180 }, { id: "seeds", q: 12 }, { id: "honey", q: 6 }] },
+      { id: "sn_p_4", slot: "snack", tier: "premium", veg: true, pork: false, name: "Chocolat noir 70%, skyr & amandes", prep: "2 min · Plaisir contrôlé", tip: "Satisfaire une envie sucrée tout en conservant un apport protéique élevé.", items: [{ id: "skyr", q: 180 }, { id: "dark_choc", q: 15 }, { id: "almonds", q: 12 }] },
+      { id: "sn_p_5", slot: "snack", tier: "premium", veg: true, pork: false, name: "Bol cottage cheese, graines & fruits rouges", prep: "2 min · Sans cuisson", tip: "Protéines à digestion lente, idéales en fin d'après-midi ou en soirée.", items: [{ id: "cottage", q: 160 }, { id: "berries", q: 80 }, { id: "seeds", q: 12 }] },
+
+      // Dîners — Budget modéré (légers en glucides, riches en protéines & légumes)
+      { id: "di_b_1", slot: "dinner", tier: "budget", veg: false, pork: false, name: "Colin citron-ail, courgettes & brocoli rôtis", prep: "16 min · Airfryer 180°C", tip: "Précuire les légumes 6 min à 190°C, déposer le poisson assaisonné dessus et cuire 10 min à 180°C.", items: [{ id: "white_fish", q: 200 }, { id: "broccoli", q: 180 }, { id: "zucchini", q: 180 }, { id: "potato", q: 140 }, { id: "olive_oil", q: 10 }] },
+      { id: "di_b_2", slot: "dinner", tier: "budget", veg: false, pork: false, name: "Wrap complet poulet grillé, crudités & sauce fromage blanc", prep: "12 min · Airfryer 190°C", tip: "Cuire le poulet 10 min à 190°C ; garnir le wrap de crudités et fromage blanc aux herbes.", items: [{ id: "chicken", q: 150 }, { id: "wrap", q: 1 }, { id: "tomato", q: 120 }, { id: "salad", q: 60 }, { id: "fromage_bl", q: 60 }, { id: "olive_oil", q: 8 }] },
+      { id: "di_b_3", slot: "dinner", tier: "budget", veg: false, pork: false, name: "Salade complète thon, haricots verts, œuf & pommes de terre", prep: "12 min · Express", tip: "Assaisonner d'huile d'olive, moutarde et citron pour un dîner protéiné et léger.", items: [{ id: "tuna_can", q: 135 }, { id: "egg", q: 1 }, { id: "green_beans", q: 180 }, { id: "potato", q: 150 }, { id: "olive_oil", q: 10 }] },
+      { id: "di_b_4", slot: "dinner", tier: "budget", veg: false, pork: false, name: "Dinde poêlée champignons, poivrons & petite portion de riz", prep: "16 min · Airfryer ou poêle", tip: "Rôtir poivrons et champignons 6 min puis ajouter les dés de dinde 10 min avec un peu de riz.", items: [{ id: "turkey", q: 165 }, { id: "mushroom", q: 160 }, { id: "pepper", q: 140 }, { id: "rice", q: 40 }, { id: "olive_oil", q: 10 }] },
+      { id: "di_b_5", slot: "dinner", tier: "budget", veg: true, pork: false, name: "Frittata courgette, champignons & mozzarella", prep: "16 min · Airfryer 175°C ou poêle", tip: "Précuire les légumes 5 min, verser œufs battus et mozzarella en moule ; cuire 11 min à 175°C.", items: [{ id: "egg", q: 3 }, { id: "mozzarella", q: 55 }, { id: "zucchini", q: 200 }, { id: "mushroom", q: 120 }, { id: "bread", q: 35 }, { id: "olive_oil", q: 6 }] },
+      { id: "di_b_6", slot: "dinner", tier: "budget", veg: true, pork: false, name: "Tofu rôti paprika, brocoli & pommes de terre grenailles", prep: "20 min · Airfryer 190°C", tip: "Précuire les pommes de terre 10 min, ajouter brocoli et cubes de tofu marinés 10 min à 190°C.", items: [{ id: "tofu", q: 170 }, { id: "broccoli", q: 200 }, { id: "potato", q: 160 }, { id: "olive_oil", q: 8 }] },
+      { id: "di_b_7", slot: "dinner", tier: "budget", veg: true, pork: false, name: "Galettes lentilles-carottes, salade & fromage blanc herbes", prep: "16 min · Airfryer 185°C", tip: "Mélanger lentilles cuites, carotte râpée et œuf ; dorer les palets 10 min à 185°C.", items: [{ id: "lentils", q: 65 }, { id: "egg", q: 2 }, { id: "carrot", q: 130 }, { id: "salad", q: 70 }, { id: "fromage_bl", q: 80 }, { id: "olive_oil", q: 6 }] },
+      { id: "di_b_8", slot: "dinner", tier: "budget", veg: true, pork: false, name: "Courgettes farcies cottage, haricots rouges & parmesan", prep: "18 min · Airfryer 180°C", tip: "Précuire les demi-courgettes 7 min, garnir de haricots rouges, coulis, cottage et parmesan ; gratiner 9 min.", items: [{ id: "zucchini", q: 240 }, { id: "cottage", q: 150 }, { id: "red_beans", q: 110 }, { id: "parmesan", q: 20 }, { id: "tomato_sce", q: 80 }] },
+
+      // Dîners — Amélioré / Varié
+      { id: "di_p_1", slot: "dinner", tier: "premium", veg: false, pork: false, name: "Crevettes ail-gingembre, brocoli & sauce skyr citron", prep: "14 min · Airfryer 190°C", tip: "Précuire le brocoli 6 min à 190°C, ajouter les crevettes 6 min ; servir avec skyr citronné.", items: [{ id: "shrimp", q: 180 }, { id: "broccoli", q: 220 }, { id: "skyr", q: 80 }, { id: "sweet_pot", q: 130 }, { id: "olive_oil", q: 8 }] },
+      { id: "di_p_2", slot: "dinner", tier: "premium", veg: false, pork: false, name: "Pavé de saumon rôti, épinards & tomates cerises", prep: "14 min · Airfryer 180°C", tip: "Rôtir tomates cerises 5 min, déposer le saumon 9 min à 180°C ; servir sur lit d'épinards.", items: [{ id: "salmon", q: 150 }, { id: "spinach", q: 180 }, { id: "tomato", q: 140 }, { id: "quinoa", q: 35 }, { id: "olive_oil", q: 5 }] },
+      { id: "di_p_3", slot: "dinner", tier: "premium", veg: false, pork: false, name: "Bœuf maigre 5% poêlé, haricots verts & champignons", prep: "15 min · Airfryer ou poêle", tip: "Rôtir champignons et haricots verts 8 min, ajouter le bœuf assaisonné et la patate douce.", items: [{ id: "beef_5", q: 165 }, { id: "green_beans", q: 200 }, { id: "mushroom", q: 140 }, { id: "sweet_pot", q: 140 }, { id: "olive_oil", q: 8 }] },
+      { id: "di_p_4", slot: "dinner", tier: "premium", veg: false, pork: false, name: "Salade César légère au poulet grillé, parmesan & croûtons", prep: "15 min · Airfryer 190°C", tip: "Griller poulet et dés de pain complet 10 min à 190°C ; sauce légère skyr, moutarde et parmesan.", items: [{ id: "chicken", q: 160 }, { id: "salad", q: 100 }, { id: "parmesan", q: 20 }, { id: "skyr", q: 70 }, { id: "bread", q: 45 }, { id: "olive_oil", q: 8 }] },
+      { id: "di_p_5", slot: "dinner", tier: "premium", veg: true, pork: false, name: "Courgettes rôties feta, edamame, tomates & graines", prep: "16 min · Airfryer 185°C", tip: "Rôtir courgettes et tomates 10 min, gratiner la feta 4 min et servir avec edamame et graines.", items: [{ id: "zucchini", q: 220 }, { id: "tomato", q: 150 }, { id: "feta", q: 55 }, { id: "edamame", q: 120 }, { id: "seeds", q: 12 }, { id: "quinoa", q: 35 }] },
+      { id: "di_p_6", slot: "dinner", tier: "premium", veg: true, pork: false, name: "Tofu croustillant sésame, brocoli, avocat & boulgour", prep: "18 min · Airfryer 190°C", tip: "Dorer tofu et brocoli 11 min à 190°C, dresser sur boulgour avec lamelles d'avocat.", items: [{ id: "tofu", q: 160 }, { id: "broccoli", q: 200 }, { id: "avocado", q: 50 }, { id: "bulgur", q: 40 }, { id: "olive_oil", q: 6 }] },
+      { id: "di_p_7", slot: "dinner", tier: "premium", veg: true, pork: false, name: "Shakshuka express œufs, poivrons rôtis & feta", prep: "16 min · Airfryer 180°C ou poêle", tip: "Cuire poivrons et coulis 8 min, casser les œufs dessus avec la feta ; cuire 6-7 min.", items: [{ id: "egg", q: 3 }, { id: "pepper", q: 180 }, { id: "tomato_sce", q: 150 }, { id: "feta", q: 40 }, { id: "bread", q: 45 }, { id: "olive_oil", q: 6 }] },
+      { id: "di_p_8", slot: "dinner", tier: "premium", veg: true, pork: false, name: "Wrap complet omelette-épinards, mozzarella & crudités", prep: "12 min · Express", tip: "Garnir le wrap d'une omelette fine aux épinards et mozzarella, passer 3 min à 180°C.", items: [{ id: "egg", q: 2 }, { id: "mozzarella", q: 60 }, { id: "spinach", q: 120 }, { id: "wrap", q: 1 }, { id: "tomato", q: 120 }, { id: "olive_oil", q: 5 }] }
+    ];
+
+    // =========================================================================
+    // ÉTAT GLOBAL & UTILITAIRES
+    // =========================================================================
+    const state = {
+      activeTab: "home", selectedWeek: 1, selectedDay: 0,
+      profile: null, mealOverrides: {}, mealChecks: {}, workoutChecks: {}, shopChecks: {}, weights: []
+    };
+
+    function loadJSON(key, fallback) {
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+      catch (e) { return fallback; }
+    }
+    function saveJSON(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 2300);
+    }
+    function formatQty(unit, qty) {
+      if (unit === "u") {
+        const val = Math.max(0.5, Math.round(qty * 2) / 2);
+        return (val % 1 === 0 ? String(val) : val.toFixed(1).replace(".", ",")) + (val > 1 ? " pièces" : " pièce");
+      }
+      const g = Math.max(5, Math.round(qty / 5) * 5);
+      return g >= 1000 ? (g / 1000).toFixed(2).replace(/\.?0+$/, "").replace(".", ",") + " kg" : g + " g";
+    }
+    function formatEuro(val) { return val.toFixed(2).replace(".", ",") + " €"; }
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // MOTEUR DE CALCUL CALORIQUE & MACRONUTRIMENTS
+    // =========================================================================
+    function computeNutritionPlan(profile, weekNum = 1, dayIndex = 0) {
+      const w = Number(profile.weight) || 75;
+      const h = Number(profile.height) || 175;
+      const a = Number(profile.age) || 30;
+      const isMale = profile.sex !== "female";
+
+      const bmr = Math.round(
+        isMale ? 88.362 + 13.397 * w + 4.799 * h - 5.677 * a : 447.593 + 9.247 * w + 3.098 * h - 4.330 * a
+      );
+      const actMap = { sedentary: 1.30, light: 1.45, moderate: 1.60, very: 1.80 };
+      const tdee = Math.round(bmr * (actMap[profile.activity] || 1.55));
+
+      const totalWeeks = Number(profile.duration) || 8;
+      const progress = totalWeeks > 1 ? (weekNum - 1) / (totalWeeks - 1) : 0;
+      const isWeekend = dayIndex >= 5;
+      const isEvenWeek = weekNum % 2 === 0;
+
+      let factor = 1.0, phaseNote = "Équilibre métabolique stable";
+      if (profile.goal === "cut") {
+        const baseDeficit = 0.85 - progress * 0.07;
+        if (isEvenWeek && isWeekend) {
+          factor = 0.96; phaseNote = "Jour recharge glucidique (soutien métabolique)";
+        } else {
+          factor = baseDeficit;
+          phaseNote = isEvenWeek ? "Déficit maîtrisé (recharge prévue ce week-end)" : "Déficit progressif · Priorité protéines & satiété";
+        }
+      } else if (profile.goal === "bulk") {
+        factor = 1.10 + progress * 0.04 + (isWeekend ? 0.03 : 0);
+        phaseNote = isWeekend ? "Surplus renforcé en glucides complexes" : "Surplus progressif maîtrisé pour prise de muscle propre";
+      } else {
+        factor = isWeekend ? 1.02 : 0.98;
+        phaseNote = "Recomposition corporelle · Apport énergétique stabilisé";
+      }
+
+      const targetKcal = Math.max(isMale ? 1550 : 1320, Math.round((tdee * factor) / 10) * 10);
+      const refWeight = Math.min(w, Math.max(55, (h - 100) * 1.15));
+      const protPerKg = profile.goal === "cut" ? 2.0 : (profile.goal === "bulk" ? 1.85 : 1.80);
+      const proteinG = Math.min(Math.round(refWeight * protPerKg), Math.round((targetKcal * 0.38) / 4));
+      const fatRatio = profile.goal === "cut" ? 0.27 : (profile.goal === "bulk" ? 0.28 : 0.29);
+      const fatG = Math.max(42, Math.round((targetKcal * fatRatio) / 9));
+      const carbsG = Math.max(60, Math.round((targetKcal - proteinG * 4 - fatG * 9) / 4));
+      const waterLiters = Math.max(1.8, Math.round(w * 0.035 * 10) / 10);
+
+      return { bmr, tdee, targetKcal, proteinG, carbsG, fatG, waterLiters, phaseNote };
+    }
+
+    // =========================================================================
+    // MOTEUR REPAS, VARIÉTÉ MULTI-SEMAINES & ADAPTATION DES QUANTITÉS
+    // =========================================================================
+    function getEligibleMeals(slotKey, diet, budgetTier) {
+      const primary = MEALS.filter((m) =>
+        m.slot === slotKey && m.tier === budgetTier &&
+        (diet !== "vegetarian" || m.veg) && (diet !== "no_pork" || !m.pork)
+      );
+      if (primary.length >= 3) return primary;
+      return MEALS.filter((m) =>
+        m.slot === slotKey && (diet !== "vegetarian" || m.veg) && (diet !== "no_pork" || !m.pork)
+      );
+    }
+
+    function computeMealStats(meal, scale) {
+      let kcal = 0, p = 0, c = 0, f = 0, cost = 0;
+      const items = meal.items.map((it) => {
+        const ing = INGREDIENTS[it.id];
+        let qty;
+        if (ing.unit === "u") {
+          qty = Math.max(0.5, Math.round(it.q * scale * 2) / 2);
+          kcal += ing.kcal * qty; p += ing.p * qty; c += ing.c * qty; f += ing.f * qty; cost += ing.price * qty;
+        } else {
+          qty = Math.max(5, Math.round((it.q * scale) / 5) * 5);
+          const m = qty / 100;
+          kcal += ing.kcal * m; p += ing.p * m; c += ing.c * m; f += ing.f * m; cost += (ing.price / 1000) * qty;
+        }
+        return { id: it.id, ing, qty };
+      });
+      return { kcal: Math.round(kcal), p: Math.round(p), c: Math.round(c), f: Math.round(f), cost, items };
+    }
+
+    function getOverrideKey(week, day, slotKey) {
+      const effWeek = state.profile.variety === "repeat" ? 1 : week;
+      return `w${effWeek}_d${day}_${slotKey}_${state.profile.budget}_${state.profile.diet}`;
+    }
+    function getCheckKey(week, day, slotKey) { return `w${week}_d${day}_${slotKey}`; }
+
+    function getMealForSlot(week, day, slotObj) {
+      const effWeek = state.profile.variety === "repeat" ? 1 : week;
+      const pool = getEligibleMeals(slotObj.key, state.profile.diet, state.profile.budget);
+      const oKey = getOverrideKey(week, day, slotObj.key);
+      let meal = pool.find((m) => m.id === state.mealOverrides[oKey]);
+      if (!meal) {
+        const slotOffset = SLOTS.findIndex((s) => s.key === slotObj.key) * 2;
+        meal = pool[((effWeek - 1) * 3 + day + slotOffset) % pool.length];
+      }
+      const plan = computeNutritionPlan(state.profile, week, day);
+      const base = computeMealStats(meal, 1);
+      const scale = Math.min(1.65, Math.max(0.62, base.kcal > 0 ? (plan.targetKcal * slotObj.share) / base.kcal : 1));
+      return { meal, stats: computeMealStats(meal, scale), pool, oKey };
+    }
+
+    function swapMeal(week, day, slotKey) {
+      const slotObj = SLOTS.find((s) => s.key === slotKey);
+      const { meal, pool, oKey } = getMealForSlot(week, day, slotObj);
+      if (pool.length <= 1) return showToast("Aucune autre alternative disponible.");
+      const idx = pool.findIndex((m) => m.id === meal.id);
+      state.mealOverrides[oKey] = pool[(idx + 1) % pool.length].id;
+      saveJSON(STORAGE_KEYS.mealOverrides, state.mealOverrides);
+      renderCurrentTab();
+      showToast("Repas remplacé · Courses mises à jour");
+    }
+
+    // =========================================================================
+    // PROGRAMME D'ENTRAÎNEMENT INTÉGRÉ (3, 4 OU 5 SÉANCES / SEMAINE)
+    // =========================================================================
+    function getWeeklyWorkouts(profile, weekNum) {
+      const freq = Number(profile.freq) || 3;
+      const isMetabolic = weekNum % 2 === 0;
+      const goal = profile.goal;
+      const sMain = isMetabolic ? (goal === "bulk" ? "4 × 10-12" : "4 × 12-15") : (goal === "bulk" ? "4 × 6-8" : "4 × 8-10");
+      const rMain = isMetabolic ? "75 s" : "120 s";
+      const sIso = isMetabolic ? "3 × 15-18" : "3 × 10-12";
+      const rIso = isMetabolic ? "45 s" : "60-75 s";
+      const phaseLabel = isMetabolic
+        ? "Semaine Métabolique · Tension continue & densité"
+        : "Semaine Mécanique · Progression des charges & contrôle";
+
+      const sessions3 = [
+        {
+          day: "Lundi", title: "Séance 1 — Corps complet (Poussée & cuisses)", duration: "50 min",
+          exercises: [
+            { name: "Squat gobelet ou presse à cuisses", scheme: sMain, rest: rMain, cue: "Descente contrôlée 2-3 s, amplitude adaptée sans arrondir le bas du dos." },
+            { name: "Développé couché haltères (ou pompes lestées)", scheme: sMain, rest: rMain, cue: "Omoplates fixées, 1-2 répétitions en réserve pour progresser durablement." },
+            { name: "Rowing unilatéral haltère sur banc", scheme: sMain, rest: rMain, cue: "Tirer le coude vers la hanche, pause 1 s en contraction." },
+            { name: "Élévations latérales haltères ou poulie", scheme: sIso, rest: rIso, cue: "Buste légèrement incliné, monter sans hausser les trapèzes." },
+            { name: "Gainage planche ou relevés de bassin contrôlés", scheme: "3 × 40 s", rest: "45 s", cue: "Expirer doucement en rentrant le nombril, zéro cambrure lombaire." }
+          ]
+        },
+        {
+          day: "Mercredi", title: "Séance 2 — Corps complet (Chaîne postérieure & tirage)", duration: "50 min",
+          exercises: [
+            { name: "Soulevé de terre jambes semi-tendues (haltères)", scheme: sMain, rest: rMain, cue: "Hanches vers l'arrière, tension ressentie sur les ischios, dos neutre." },
+            { name: "Tirage vertical poitrine (ou tractions assistées)", scheme: sMain, rest: rMain, cue: "Coudes vers le bas, étirement contrôlé en haut sans relâcher les épaules." },
+            { name: "Fentes marchées ou bulgares", scheme: "3 × 10/jambe", rest: "75 s", cue: "Genou aligné avec le pied, poussée franche dans le talon." },
+            { name: "Oiseau buste penché ou face-pull poulie", scheme: sIso, rest: rIso, cue: "Cibler l'arrière d'épaule et la stabilité scapulaire en séries fluides." },
+            { name: "Curl incliné haltères + Extensions triceps corde", scheme: sIso, rest: "60 s", cue: "Enchaînement antagoniste : tension continue sans verrouiller brutalement les coudes." }
+          ]
+        },
+        {
+          day: "Vendredi", title: goal === "cut" ? "Séance 3 — Renforcement complet & Finisher métabolique" : "Séance 3 — Corps complet (Équilibre & volume)", duration: "55 min",
+          exercises: [
+            { name: "Développé incliné haltères (angle doux 25-30°)", scheme: sMain, rest: rMain, cue: "Trajectoire fluide pour solliciter le haut des pectoraux sans surcharger l'épaule." },
+            { name: "Rowing poulie basse prise neutre", scheme: sMain, rest: rMain, cue: "Tirer vers le nombril en gardant la cage ouverte." },
+            { name: "Leg curl assis + Mollets debout", scheme: sIso, rest: rIso, cue: "Contraction complète sur les ischios ; légère flexion de genou sur les mollets." },
+            { name: "Rotations externes d'épaule (élastique/poulie)", scheme: "3 × 18-20", rest: "45 s", cue: "Renforcement préventif de la coiffe des rotateurs, charge légère et stricte." },
+            {
+              name: goal === "cut" ? "Fractionné court vélo ou poids du corps (20 s / 20 s)" : "Crunchs enroulés poulie ou sol",
+              scheme: goal === "cut" ? "10 tours (7 min)" : "3 × 20-25",
+              rest: goal === "cut" ? "20 s" : "45 s",
+              cue: goal === "cut" ? "Effort vif mais propre, sans impact articulaire excessif." : "Enrouler le buste en expirant, éviter de tirer sur la nuque."
+            }
+          ]
+        }
+      ];
+
+      const sessions4 = [
+        {
+          day: "Lundi", title: "Séance 1 — Haut du corps (Force & poussée)", duration: "50 min",
+          exercises: [
+            { name: "Développé couché haltères", scheme: sMain, rest: rMain, cue: "Contrôle excentrique 2-3 s, arrêt dès perte de tension sur le muscle cible." },
+            { name: "Tirage vertical prise largeur d'épaules", scheme: sMain, rest: rMain, cue: "Amener les coudes près du corps, poitrine sortie." },
+            { name: "Développé épaules haltères assis", scheme: "3 × 8-10", rest: "90 s", cue: "Coudes légèrement ramenés vers l'avant pour protéger l'articulation." },
+            { name: "Écartés poulie vis-à-vis", scheme: sIso, rest: rIso, cue: "Épaules basses et en arrière, croiser légèrement les mains en fin de course." },
+            { name: "Extensions triceps au-dessus de la tête (corde)", scheme: sIso, rest: rIso, cue: "Étirement optimal de la longue portion, coudes stables." }
+          ]
+        },
+        {
+          day: "Mardi", title: "Séance 2 — Bas du corps (Dominante quadriceps)", duration: "50 min",
+          exercises: [
+            { name: "Presse à cuisses ou hack squat", scheme: sMain, rest: rMain, cue: "Profondeur jusqu'au point de stabilité du bassin, poussée fluide." },
+            { name: "Fentes bulgares ou fentes arrière", scheme: "3 × 10/jambe", rest: "75 s", cue: "Contrôle de la descente, repos 30 s entre les deux jambes si besoin." },
+            { name: "Leg extension (pause 1 s en haut)", scheme: sIso, rest: rIso, cue: "Dossier légèrement reculé pour recruter l'ensemble du quadriceps." },
+            { name: "Mollets debout ou à la presse", scheme: "4 × 15-20", rest: "45 s", cue: "Étirement marqué en bas, montée contrôlée sans rebond brusque." },
+            { name: "Relevés de bassin inversés", scheme: "3 × 20", rest: "45 s", cue: "Enrouler le bas du dos en expirant pour cibler le bas des abdominaux." }
+          ]
+        },
+        {
+          day: "Jeudi", title: "Séance 3 — Haut du corps (Dos, épaules & bras)", duration: "50 min",
+          exercises: [
+            { name: "Rowing buste soutenu haltères ou machine", scheme: sMain, rest: rMain, cue: "Décharger les lombaires pour se concentrer pleinement sur le dos." },
+            { name: "Développé incliné haltères (25-30°)", scheme: sMain, rest: rMain, cue: "Descente contrôlée, trajectoire convergente en haut." },
+            { name: "Élévations latérales unilatérales poulie", scheme: sIso, rest: rIso, cue: "Tension continue dès le début du mouvement." },
+            { name: "Oiseau / Face-pull + Rotations externes", scheme: sIso, rest: "45 s", cue: "Équilibre postural et santé articulaire des épaules." },
+            { name: "Curl marteau + Curl incliné haltères", scheme: sIso, rest: "60 s", cue: "Prise neutre puis supination contrôlée pour un développement harmonieux du bras." }
+          ]
+        },
+        {
+          day: "Vendredi", title: "Séance 4 — Bas du corps (Ischios, fessiers & gainage)", duration: "50 min",
+          exercises: [
+            { name: "Soulevé de terre roumain haltères ou barre", scheme: sMain, rest: rMain, cue: "Amplitude arrêtée dès que les hanches ne reculent plus, dos verrouillé." },
+            { name: "Leg curl assis (buste légèrement penché)", scheme: sMain, rest: "75 s", cue: "Position optimale d'étirement des ischio-jambiers." },
+            { name: "Hip thrust barre ou haltère", scheme: "4 × 10-12", rest: "90 s", cue: "Rétroversion du bassin en haut, contraction marquée 1 s." },
+            { name: "Extensions lombaires au banc", scheme: "3 × 15", rest: "60 s", cue: "Monter à l'horizontale sans hyperextension excessive." },
+            {
+              name: goal === "cut" ? "Fractionné vélo 30 s vif / 60 s doux" : "Gainage planche + rotations poulie",
+              scheme: goal === "cut" ? "8 tours (12 min)" : "3 × 15/côté", rest: "45 s",
+              cue: goal === "cut" ? "Cardio sans choc compatible avec la récupération musculaire." : "Maintenir le bassin fixe et la respiration fluide."
+            }
+          ]
+        }
+      ];
+
+      const sessions5 = [
+        ...sessions4,
+        {
+          day: "Samedi",
+          title: goal === "cut" ? "Séance 5 — Cardio fractionné & Rappel postural" : "Séance 5 — Rappel ciblé & Conditionnement",
+          duration: "40 min",
+          exercises: [
+            { name: "Échauffement articulaire complet", scheme: "5 min", rest: "-", cue: "Mobilité épaules, hanches et chevilles avant effort." },
+            { name: "Circuit métabolique (Squats, Pompes, Rowing élastique, Mountain climbers)", scheme: "4 tours · 30 s / 20 s", rest: "90 s / tour", cue: "Exécution propre à rythme soutenu, priorité constante à la technique." },
+            { name: "Rappel congestion léger (Épaules latérales + Arrière épaule)", scheme: "3 × 20-25", rest: "45 s", cue: "Charge légère non traumatisante favorisant la récupération locale." },
+            { name: "Décompression dorsale (suspension barre ou étirement doux)", scheme: "2 × 30 s", rest: "30 s", cue: "Toujours en fin de séance pour relâcher les tensions vertébrales." }
+          ]
+        }
+      ];
+
+      return { phaseLabel, sessions: freq === 5 ? sessions5 : (freq === 4 ? sessions4 : sessions3) };
+    }
+
+    // =========================================================================
+    // LISTE DE COURSES HEBDOMADAIRE & BUDGET PRÉVISIONNEL
+    // =========================================================================
+    function computeWeeklyShopping(weekNum) {
+      const totals = {};
+      for (let d = 0; d < 7; d++) {
+        for (const slot of SLOTS) {
+          const { stats } = getMealForSlot(weekNum, d, slot);
+          for (const item of stats.items) totals[item.id] = (totals[item.id] || 0) + item.qty;
+        }
+      }
+      const byAisle = {}; AISLES.forEach((a) => (byAisle[a] = []));
+      let grandTotal = 0;
+      Object.keys(totals).forEach((id) => {
+        const ing = INGREDIENTS[id], rawQty = totals[id];
+        const qty = ing.unit === "u" ? Math.ceil(rawQty) : rawQty;
+        const cost = ing.unit === "u" ? ing.price * qty : (ing.price / 1000) * qty;
+        grandTotal += cost;
+        byAisle[ing.aisle].push({ id, name: ing.name, unit: ing.unit, qty, cost });
+      });
+      AISLES.forEach((a) => byAisle[a].sort((x, y) => x.name.localeCompare(y.name, "fr")));
+      return { byAisle, grandTotal };
+    }
+
+    // =========================================================================
+    // RENDU ONGLET 1 : ACCUEIL & SUIVI DU POIDS
+    // =========================================================================
+    function renderHome() {
+      const p = state.profile;
+      const plan = computeNutritionPlan(p, state.selectedWeek, state.selectedDay);
+      const goalNames = { cut: "Perte de gras / Sèche", bulk: "Prise de muscle", recomp: "Maintien / Recomposition" };
+
+      let dayKcal = 0, dayProt = 0, checkedCount = 0;
+      SLOTS.forEach((slot) => {
+        const { stats } = getMealForSlot(state.selectedWeek, state.selectedDay, slot);
+        if (state.mealChecks[getCheckKey(state.selectedWeek, state.selectedDay, slot.key)]) {
+          dayKcal += stats.kcal; dayProt += stats.p; checkedCount++;
+        }
+      });
+      const kcalPct = Math.min(100, Math.round((dayKcal / plan.targetKcal) * 100));
+      const protPct = Math.min(100, Math.round((dayProt / plan.proteinG) * 100));
+      const wk = getWeeklyWorkouts(p, state.selectedWeek);
+      const wkDone = wk.sessions.filter((_, idx) => state.workoutChecks[`w${state.selectedWeek}_s${idx}`]).length;
+      const { grandTotal } = computeWeeklyShopping(state.selectedWeek);
+
+      const weights = [...state.weights].sort((a, b) => a.date.localeCompare(b.date));
+      const latestW = weights.length ? weights[weights.length - 1].weight : Number(p.weight);
+      const delta = latestW - (weights.length ? weights[0].weight : Number(p.weight));
+      const deltaStr = (delta > 0 ? "+" : "") + delta.toFixed(1).replace(".", ",") + " kg";
+
+      const el = document.getElementById("tab-home");
+      el.innerHTML = `
+        <div class="card hero-kcal">
+          <div class="hero-label">Objectif journalier · Semaine ${state.selectedWeek} (${DAYS_FULL[state.selectedDay]})</div>
+          <div class="hero-value">${plan.targetKcal} <span style="font-size:16px;font-weight:600;opacity:0.9;">kcal / jour</span></div>
+          <div class="hero-meta">
+            <span class="hero-pill">MB : ${plan.bmr} kcal</span>
+            <span class="hero-pill">DEJ : ${plan.tdee} kcal</span>
+            <span class="hero-pill">Eau : ${plan.waterLiters} L/j</span>
+          </div>
+          <div style="font-size:12px;opacity:0.92;margin-top:10px;">${escapeHtml(plan.phaseNote)}</div>
+        </div>
+
+        <div class="macro-grid">
+          <div class="macro-card"><div class="m-val">${plan.proteinG} g</div><div class="m-lbl"><span class="m-dot dot-p"></span>Protéines</div></div>
+          <div class="macro-card"><div class="m-val">${plan.carbsG} g</div><div class="m-lbl"><span class="m-dot dot-c"></span>Glucides</div></div>
+          <div class="macro-card"><div class="m-val">${plan.fatG} g</div><div class="m-lbl"><span class="m-dot dot-f"></span>Lipides</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Bilan du jour (${DAYS_FULL[state.selectedDay]})</h2>
+              <p class="card-subtitle">${checkedCount}/4 repas validés · ${wkDone}/${wk.sessions.length} séances sport</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="home-goto-nutri">Voir menus</button>
+          </div>
+          <div class="progress-row">
+            <div class="progress-head"><span>Calories validées</span><span>${dayKcal} / ${plan.targetKcal} kcal (${kcalPct}%)</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${kcalPct}%"></div></div>
+          </div>
+          <div class="progress-row">
+            <div class="progress-head"><span>Protéines validées</span><span>${dayProt} / ${plan.proteinG} g (${protPct}%)</span></div>
+            <div class="progress-track"><div class="progress-fill sky" style="width:${protPct}%"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header" style="margin-bottom:8px;">
+            <div>
+              <h2 class="card-title">Semaine ${state.selectedWeek} en un coup d'œil</h2>
+              <p class="card-subtitle">${goalNames[p.goal]} · ${p.budget === "budget" ? "Budget modéré" : "Planning amélioré"}</p>
+            </div>
+            <span class="badge green">~${formatEuro(grandTotal)}</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button class="btn btn-secondary btn-sm" id="home-goto-sport">Sport (${wkDone}/${wk.sessions.length})</button>
+            <button class="btn btn-secondary btn-sm" id="home-goto-shop">Liste de courses</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Suivi du poids</h2>
+              <p class="card-subtitle">Actuel : <strong>${latestW.toFixed(1).replace(".", ",")} kg</strong> · Évolution : <strong>${deltaStr}</strong></p>
+            </div>
+          </div>
+          <form id="weight-form" style="display:flex;gap:8px;margin-bottom:10px;">
+            <input id="weight-input" type="number" step="0.1" min="35" max="220" placeholder="Ex : ${latestW.toFixed(1)}" required style="flex:1;" />
+            <button type="submit" class="btn btn-primary btn-sm" style="width:auto;padding:0 16px;">Ajouter</button>
+          </form>
+          ${renderWeightChartSVG(weights)}
+          ${renderWeightTable(weights)}
+        </div>
+      `;
+
+      document.getElementById("home-goto-nutri").onclick = () => switchTab("nutrition");
+      document.getElementById("home-goto-sport").onclick = () => switchTab("sport");
+      document.getElementById("home-goto-shop").onclick = () => switchTab("shopping");
+
+      document.getElementById("weight-form").onsubmit = (e) => {
+        e.preventDefault();
+        const val = parseFloat(document.getElementById("weight-input").value);
+        if (isNaN(val) || val < 35 || val > 220) return;
+        const today = new Date().toISOString().slice(0, 10);
+        const ex = state.weights.find((x) => x.date === today);
+        if (ex) ex.weight = val; else state.weights.push({ date: today, weight: val });
+        state.profile.weight = val;
+        saveJSON(STORAGE_KEYS.weights, state.weights);
+        saveJSON(STORAGE_KEYS.profile, state.profile);
+        renderHome();
+        showToast("Pesée enregistrée (" + val.toFixed(1).replace(".", ",") + " kg)");
+      };
+      el.querySelectorAll("[data-del-weight]").forEach((btn) => {
+        btn.onclick = () => {
+          state.weights.splice(Number(btn.getAttribute("data-del-weight")), 1);
+          saveJSON(STORAGE_KEYS.weights, state.weights);
+          renderHome();
+        };
+      });
+    }
+
+    function renderWeightChartSVG(weights) {
+      if (weights.length < 2) {
+        return `<div class="weight-chart-box" style="text-align:center;font-size:12.5px;color:var(--text-muted);">Ajoutez au moins 2 pesées (ex. 1 fois/semaine le matin) pour visualiser votre courbe.</div>`;
+      }
+      const W = 380, H = 130, padX = 28, padY = 18;
+      const vals = weights.map((w) => w.weight);
+      const minV = Math.min(...vals) - 0.8, maxV = Math.max(...vals) + 0.8, range = Math.max(1, maxV - minV);
+      const pts = weights.map((item, i) => ({
+        x: padX + (i / (weights.length - 1)) * (W - padX * 2),
+        y: H - padY - ((item.weight - minV) / range) * (H - padY * 2),
+        weight: item.weight
+      }));
+      const poly = pts.map((pt) => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(" ");
+      const area = `${pts[0].x.toFixed(1)},${H - padY} ${poly} ${pts[pts.length - 1].x.toFixed(1)},${H - padY}`;
+      return `
+        <div class="weight-chart-box">
+          <svg viewBox="0 0 ${W} ${H}" width="100%" height="125" role="img" aria-label="Courbe du poids">
+            <defs><linearGradient id="wfGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10B981" stop-opacity="0.28"/><stop offset="100%" stop-color="#10B981" stop-opacity="0.02"/></linearGradient></defs>
+            <line x1="${padX}" y1="${padY}" x2="${W - padX}" y2="${padY}" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+            <line x1="${padX}" y1="${H - padY}" x2="${W - padX}" y2="${H - padY}" stroke="#E2E8F0"/>
+            <polygon points="${area}" fill="url(#wfGrad)"/>
+            <polyline points="${poly}" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            ${pts.map((pt) => `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="4" fill="#FFF" stroke="#059669" stroke-width="2.2"/><text x="${pt.x.toFixed(1)}" y="${(pt.y - 8).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F172A">${pt.weight.toFixed(1)}</text>`).join("")}
+          </svg>
+        </div>`;
+    }
+
+    function renderWeightTable(weights) {
+      if (!weights.length) return "";
+      const recent = weights.slice(-6).reverse();
+      return `<table class="weight-table"><thead><tr><th>Date</th><th>Poids</th><th></th></tr></thead><tbody>
+        ${recent.map((row) => {
+          const origIdx = state.weights.findIndex((x) => x.date === row.date && x.weight === row.weight);
+          return `<tr><td>${row.date.split("-").reverse().join("/")}</td><td><strong>${row.weight.toFixed(1).replace(".", ",")} kg</strong></td><td style="text-align:right;"><button type="button" data-del-weight="${origIdx}" style="border:none;background:none;color:var(--text-muted);cursor:pointer;font-size:12px;">Suppr.</button></td></tr>`;
+        }).join("")}
+      </tbody></table>`;
+    }
+
+    // =========================================================================
+    // RENDU ONGLET 2 : NUTRITION
+    // =========================================================================
+    function renderNutrition() {
+      const p = state.profile;
+      const totalWeeks = Number(p.duration) || 8;
+      const plan = computeNutritionPlan(p, state.selectedWeek, state.selectedDay);
+      let plannedKcal = 0, plannedProt = 0, consumedKcal = 0, consumedProt = 0;
+
+      const mealsData = SLOTS.map((slot) => {
+        const data = getMealForSlot(state.selectedWeek, state.selectedDay, slot);
+        const cKey = getCheckKey(state.selectedWeek, state.selectedDay, slot.key);
+        const checked = !!state.mealChecks[cKey];
+        plannedKcal += data.stats.kcal; plannedProt += data.stats.p;
+        if (checked) { consumedKcal += data.stats.kcal; consumedProt += data.stats.p; }
+        return { slot, ...data, cKey, checked };
+      });
+
+      const kcalPct = Math.min(100, Math.round((consumedKcal / Math.max(1, plan.targetKcal)) * 100));
+      const protPct = Math.min(100, Math.round((consumedProt / Math.max(1, plan.proteinG)) * 100));
+      const weekOptions = Array.from({ length: totalWeeks }, (_, i) =>
+        `<option value="${i + 1}" ${i + 1 === state.selectedWeek ? "selected" : ""}>Semaine ${i + 1} sur ${totalWeeks}</option>`
+      ).join("");
+      const dayButtons = DAYS_SHORT.map((lbl, idx) => {
+        const allDone = SLOTS.every((s) => state.mealChecks[getCheckKey(state.selectedWeek, idx, s.key)]);
+        return `<button type="button" class="day-pill ${idx === state.selectedDay ? "active" : ""} ${allDone ? "done" : ""}" data-day="${idx}">${lbl}<span class="day-dot"></span></button>`;
+      }).join("");
+
+      const el = document.getElementById("tab-nutrition");
+      el.innerHTML = `
+        <div class="control-bar"><select id="nutri-week-select" aria-label="Semaine">${weekOptions}</select></div>
+        <div class="segmented" role="group" aria-label="Mode budget">
+          <button type="button" data-budget-switch="budget" class="${p.budget === "budget" ? "active" : ""}">Budget modéré</button>
+          <button type="button" data-budget-switch="premium" class="${p.budget === "premium" ? "active" : ""}">Amélioré / Varié</button>
+        </div>
+        <div class="toggle-row">
+          <span>Répéter la Semaine 1 sur toutes les semaines</span>
+          <label class="switch"><input id="repeat-week-toggle" type="checkbox" ${p.variety === "repeat" ? "checked" : ""} /><span class="slider"></span></label>
+        </div>
+        <div class="day-strip">${dayButtons}</div>
+
+        <div class="card" style="padding:14px 15px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="font-size:14.5px;">${DAYS_FULL[state.selectedDay]} · Semaine ${state.selectedWeek}</strong>
+            <span class="badge green">Menu : ${plannedKcal} kcal · ${plannedProt} g P</span>
+          </div>
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">${escapeHtml(plan.phaseNote)}</div>
+          <div class="progress-row">
+            <div class="progress-head"><span>Validé : Calories</span><span>${consumedKcal} / ${plan.targetKcal} kcal</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${kcalPct}%"></div></div>
+          </div>
+          <div class="progress-row">
+            <div class="progress-head"><span>Validé : Protéines</span><span>${consumedProt} / ${plan.proteinG} g</span></div>
+            <div class="progress-track"><div class="progress-fill sky" style="width:${protPct}%"></div></div>
+          </div>
+        </div>
+
+        ${mealsData.map(({ slot, meal, stats, cKey, checked }) => `
+          <article class="meal-card ${checked ? "checked" : ""}">
+            <div class="meal-top">
+              <div>
+                <div class="meal-slot">${slot.label} · ${escapeHtml(meal.prep)}</div>
+                <h3 class="meal-name">${escapeHtml(meal.name)}</h3>
+              </div>
+              <button type="button" class="meal-check ${checked ? "checked" : ""}" data-check-meal="${cKey}" aria-label="Valider ce repas">
+                ${checked ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ""}
+              </button>
+            </div>
+            <div class="meal-badges">
+              <span class="badge green">${stats.kcal} kcal</span>
+              <span class="badge sky">${stats.p} g Protéines</span>
+              <span class="badge">${stats.c} g G · ${stats.f} g L</span>
+              <span class="badge amber">~${formatEuro(stats.cost)}</span>
+            </div>
+            <ul class="meal-ings">
+              ${stats.items.map((it) => `<li><span>${escapeHtml(it.ing.name)}</span><strong>${formatQty(it.ing.unit, it.qty)}</strong></li>`).join("")}
+            </ul>
+            <p class="meal-tip"><strong>Astuce :</strong> ${escapeHtml(meal.tip)}</p>
+            <div class="meal-actions">
+              <button type="button" class="btn-swap" data-swap-slot="${slot.key}">🔄 Remplacer ce repas</button>
+              <span style="font-size:12px;color:${checked ? "var(--primary)" : "var(--text-muted)"};font-weight:600;">${checked ? "Repas validé" : "À consommer"}</span>
+            </div>
+          </article>
+        `).join("")}
+      `;
+
+      document.getElementById("nutri-week-select").onchange = (e) => { state.selectedWeek = Number(e.target.value); renderNutrition(); };
+      el.querySelectorAll("[data-budget-switch]").forEach((btn) => {
+        btn.onclick = () => {
+          state.profile.budget = btn.getAttribute("data-budget-switch");
+          saveJSON(STORAGE_KEYS.profile, state.profile);
+          renderNutrition();
+          showToast(state.profile.budget === "budget" ? "Mode Budget modéré activé" : "Mode Amélioré / Varié activé");
+        };
+      });
+      document.getElementById("repeat-week-toggle").onchange = (e) => {
+        state.profile.variety = e.target.checked ? "repeat" : "vary";
+        saveJSON(STORAGE_KEYS.profile, state.profile);
+        renderNutrition();
+        showToast(e.target.checked ? "Semaine 1 répétée sur tout le programme" : "Menus variés chaque semaine");
+      };
+      el.querySelectorAll("[data-day]").forEach((btn) => { btn.onclick = () => { state.selectedDay = Number(btn.getAttribute("data-day")); renderNutrition(); }; });
+      el.querySelectorAll("[data-check-meal]").forEach((btn) => {
+        btn.onclick = () => {
+          const k = btn.getAttribute("data-check-meal");
+          state.mealChecks[k] = !state.mealChecks[k];
+          saveJSON(STORAGE_KEYS.mealChecks, state.mealChecks);
+          renderNutrition();
+        };
+      });
+      el.querySelectorAll("[data-swap-slot]").forEach((btn) => {
+        btn.onclick = () => swapMeal(state.selectedWeek, state.selectedDay, btn.getAttribute("data-swap-slot"));
+      });
+    }
+
+    // =========================================================================
+    // RENDU ONGLET 3 : SPORT
+    // =========================================================================
+    function renderSport() {
+      const p = state.profile;
+      const totalWeeks = Number(p.duration) || 8;
+      const wk = getWeeklyWorkouts(p, state.selectedWeek);
+      const doneCount = wk.sessions.filter((_, i) => state.workoutChecks[`w${state.selectedWeek}_s${i}`]).length;
+      const pct = Math.round((doneCount / wk.sessions.length) * 100);
+      const weekOptions = Array.from({ length: totalWeeks }, (_, i) =>
+        `<option value="${i + 1}" ${i + 1 === state.selectedWeek ? "selected" : ""}>Semaine ${i + 1} sur ${totalWeeks}</option>`
+      ).join("");
+
+      const el = document.getElementById("tab-sport");
+      el.innerHTML = `
+        <div class="control-bar">
+          <select id="sport-week-select" aria-label="Semaine sport" style="flex:1;">${weekOptions}</select>
+          <select id="sport-freq-select" aria-label="Fréquence" style="width:138px;">
+            <option value="3" ${Number(p.freq) === 3 ? "selected" : ""}>3 séances</option>
+            <option value="4" ${Number(p.freq) === 4 ? "selected" : ""}>4 séances</option>
+            <option value="5" ${Number(p.freq) === 5 ? "selected" : ""}>5 séances</option>
+          </select>
+        </div>
+        <div class="info-box">
+          <strong>${escapeHtml(wk.phaseLabel)}</strong><br/>
+          Échauffez-vous 5 à 8 min avant la première série. Privilégiez une technique maîtrisée avec 1 à 2 répétitions en réserve sur les exercices principaux.
+        </div>
+        <div class="card" style="padding:13px 15px;">
+          <div class="progress-head"><span>Progression Semaine ${state.selectedWeek}</span><span>${doneCount} / ${wk.sessions.length} séances (${pct}%)</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </div>
+        ${wk.sessions.map((session, idx) => {
+          const wKey = `w${state.selectedWeek}_s${idx}`, isDone = !!state.workoutChecks[wKey];
+          return `
+            <article class="workout-card ${isDone ? "done" : ""}">
+              <div class="meal-top">
+                <div>
+                  <div class="meal-slot">${escapeHtml(session.day)} · ~${escapeHtml(session.duration)}</div>
+                  <h3 class="meal-name">${escapeHtml(session.title)}</h3>
+                </div>
+                <button type="button" class="meal-check ${isDone ? "checked" : ""}" data-check-workout="${wKey}" aria-label="Valider cette séance">
+                  ${isDone ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ""}
+                </button>
+              </div>
+              <ul class="exo-list">
+                ${session.exercises.map((ex) => `
+                  <li class="exo-item">
+                    <div class="exo-head"><span class="exo-name">${escapeHtml(ex.name)}</span><span class="exo-scheme">${escapeHtml(ex.scheme)} · Repos ${escapeHtml(ex.rest)}</span></div>
+                    <div class="exo-cue">${escapeHtml(ex.cue)}</div>
+                  </li>
+                `).join("")}
+              </ul>
+            </article>`;
+        }).join("")}
+      `;
+
+      document.getElementById("sport-week-select").onchange = (e) => { state.selectedWeek = Number(e.target.value); renderSport(); };
+      document.getElementById("sport-freq-select").onchange = (e) => {
+        state.profile.freq = Number(e.target.value);
+        saveJSON(STORAGE_KEYS.profile, state.profile);
+        renderSport();
+        showToast(`Programme mis à jour (${state.profile.freq} séances/semaine)`);
+      };
+      el.querySelectorAll("[data-check-workout]").forEach((btn) => {
+        btn.onclick = () => {
+          const k = btn.getAttribute("data-check-workout");
+          state.workoutChecks[k] = !state.workoutChecks[k];
+          saveJSON(STORAGE_KEYS.workoutChecks, state.workoutChecks);
+          renderSport();
+        };
+      });
+    }
+
+    // =========================================================================
+    // RENDU ONGLET 4 : COURSES & BUDGET PRÉVISIONNEL
+    // =========================================================================
+    function renderShopping() {
+      const p = state.profile;
+      const totalWeeks = Number(p.duration) || 8;
+      const { byAisle, grandTotal } = computeWeeklyShopping(state.selectedWeek);
+      const weekOptions = Array.from({ length: totalWeeks }, (_, i) =>
+        `<option value="${i + 1}" ${i + 1 === state.selectedWeek ? "selected" : ""}>Courses · Semaine ${i + 1}</option>`
+      ).join("");
+
+      let totalItems = 0, checkedItems = 0;
+      AISLES.forEach((a) => byAisle[a].forEach((it) => { totalItems++; if (state.shopChecks[`w${state.selectedWeek}_${it.id}`]) checkedItems++; }));
+
+      const el = document.getElementById("tab-shopping");
+      el.innerHTML = `
+        <div class="control-bar">
+          <select id="shop-week-select" aria-label="Semaine courses" style="flex:1;">${weekOptions}</select>
+          <button type="button" id="shop-uncheck-all" class="btn btn-secondary btn-sm">Décocher</button>
+        </div>
+        <div class="segmented" role="group" aria-label="Budget courses">
+          <button type="button" data-shop-budget="budget" class="${p.budget === "budget" ? "active" : ""}">Budget modéré</button>
+          <button type="button" data-shop-budget="premium" class="${p.budget === "premium" ? "active" : ""}">Amélioré / Varié</button>
+        </div>
+        <div class="card budget-banner">
+          <div style="font-size:12px;opacity:0.85;text-transform:uppercase;font-weight:700;letter-spacing:0.04em;">Budget prévisionnel estimé (Semaine ${state.selectedWeek})</div>
+          <div class="budget-total">${formatEuro(grandTotal)}</div>
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;opacity:0.9;">
+            <span>Soit ~${formatEuro(grandTotal / 7)} / jour</span>
+            <span>${checkedItems}/${totalItems} articles dans le panier</span>
+          </div>
+        </div>
+        ${AISLES.map((aisle) => {
+          const list = byAisle[aisle];
+          if (!list.length) return "";
+          const aisleSum = list.reduce((acc, it) => acc + it.cost, 0);
+          return `
+            <div class="card" style="padding:14px 15px;">
+              <div class="aisle-title"><span>${escapeHtml(aisle)}</span><span style="color:var(--text-muted);font-weight:700;">~${formatEuro(aisleSum)}</span></div>
+              ${list.map((it) => {
+                const sKey = `w${state.selectedWeek}_${it.id}`, checked = !!state.shopChecks[sKey];
+                return `
+                  <div class="shop-item ${checked ? "checked" : ""}" data-shop-check="${sKey}">
+                    <div class="shop-left">
+                      <div class="shop-check">${checked ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ""}</div>
+                      <div><div class="shop-name">${escapeHtml(it.name)}</div><div class="shop-qty">${formatQty(it.unit, it.qty)}</div></div>
+                    </div>
+                    <div class="shop-price">~${formatEuro(it.cost)}</div>
+                  </div>`;
+              }).join("")}
+            </div>`;
+        }).join("")}
+        <p style="font-size:11.5px;color:var(--text-muted);text-align:center;margin:6px 4px 12px;">Prix moyens indicatifs calculés dynamiquement d'après vos 28 repas de la semaine.</p>
+      `;
+
+      document.getElementById("shop-week-select").onchange = (e) => { state.selectedWeek = Number(e.target.value); renderShopping(); };
+      el.querySelectorAll("[data-shop-budget]").forEach((btn) => {
+        btn.onclick = () => {
+          state.profile.budget = btn.getAttribute("data-shop-budget");
+          saveJSON(STORAGE_KEYS.profile, state.profile);
+          renderShopping();
+          showToast("Liste de courses et budget recalculés");
+        };
+      });
+      document.getElementById("shop-uncheck-all").onclick = () => {
+        Object.keys(state.shopChecks).forEach((k) => { if (k.startsWith(`w${state.selectedWeek}_`)) delete state.shopChecks[k]; });
+        saveJSON(STORAGE_KEYS.shopChecks, state.shopChecks);
+        renderShopping();
+        showToast("Cases de la semaine réinitialisées");
+      };
+      el.querySelectorAll("[data-shop-check]").forEach((row) => {
+        row.onclick = () => {
+          const k = row.getAttribute("data-shop-check");
+          state.shopChecks[k] = !state.shopChecks[k];
+          saveJSON(STORAGE_KEYS.shopChecks, state.shopChecks);
+          renderShopping();
+        };
+      });
+    }
+
+    // =========================================================================
+    // MODALE RÉGLAGES (PROFIL, PRÉFÉRENCES, RESET & LICENCE)
+    // =========================================================================
+    function openSettings() {
+      const p = state.profile;
+      const maskedKey = localStorage.getItem(STORAGE_KEYS.licenseValue) || "Active";
+      document.getElementById("settings-body").innerHTML = `
+        <form id="settings-form" class="card">
+          <h3 class="card-title" style="margin-bottom:12px;">Mon profil & préférences</h3>
+          <div class="field-row field-group">
+            <div><label class="field-label" for="st-sex">Sexe</label><select id="st-sex"><option value="male" ${p.sex === "male" ? "selected" : ""}>Homme</option><option value="female" ${p.sex === "female" ? "selected" : ""}>Femme</option></select></div>
+            <div><label class="field-label" for="st-age">Âge</label><input id="st-age" type="number" min="16" max="85" value="${p.age}" required /></div>
+          </div>
+          <div class="field-row field-group">
+            <div><label class="field-label" for="st-height">Taille (cm)</label><input id="st-height" type="number" min="130" max="225" value="${p.height}" required /></div>
+            <div><label class="field-label" for="st-weight">Poids (kg)</label><input id="st-weight" type="number" step="0.1" min="35" max="220" value="${p.weight}" required /></div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="st-activity">Niveau d'activité</label>
+            <select id="st-activity">
+              <option value="sedentary" ${p.activity === "sedentary" ? "selected" : ""}>Sédentaire</option>
+              <option value="light" ${p.activity === "light" ? "selected" : ""}>Légèrement actif</option>
+              <option value="moderate" ${p.activity === "moderate" ? "selected" : ""}>Modérément actif</option>
+              <option value="very" ${p.activity === "very" ? "selected" : ""}>Très actif</option>
+            </select>
+          </div>
+          <div class="field-row field-group">
+            <div><label class="field-label" for="st-goal">Objectif</label><select id="st-goal"><option value="cut" ${p.goal === "cut" ? "selected" : ""}>Perte de gras / Sèche</option><option value="bulk" ${p.goal === "bulk" ? "selected" : ""}>Prise de muscle</option><option value="recomp" ${p.goal === "recomp" ? "selected" : ""}>Maintien / Recomp</option></select></div>
+            <div><label class="field-label" for="st-duration">Durée</label><select id="st-duration"><option value="4" ${Number(p.duration) === 4 ? "selected" : ""}>4 semaines</option><option value="8" ${Number(p.duration) === 8 ? "selected" : ""}>8 semaines</option><option value="12" ${Number(p.duration) === 12 ? "selected" : ""}>12 semaines</option></select></div>
+          </div>
+          <div class="field-row field-group">
+            <div><label class="field-label" for="st-diet">Préférence alimentaire</label><select id="st-diet"><option value="standard" ${p.diet === "standard" ? "selected" : ""}>Standard</option><option value="no_pork" ${p.diet === "no_pork" ? "selected" : ""}>Sans porc</option><option value="vegetarian" ${p.diet === "vegetarian" ? "selected" : ""}>Végétarien</option></select></div>
+            <div><label class="field-label" for="st-freq">Sport / semaine</label><select id="st-freq"><option value="3" ${Number(p.freq) === 3 ? "selected" : ""}>3 séances</option><option value="4" ${Number(p.freq) === 4 ? "selected" : ""}>4 séances</option><option value="5" ${Number(p.freq) === 5 ? "selected" : ""}>5 séances</option></select></div>
+          </div>
+          <div class="field-row field-group">
+            <div><label class="field-label" for="st-budget">Budget alimentaire</label><select id="st-budget"><option value="budget" ${p.budget === "budget" ? "selected" : ""}>Budget modéré</option><option value="premium" ${p.budget === "premium" ? "selected" : ""}>Amélioré / Varié</option></select></div>
+            <div><label class="field-label" for="st-variety">Variété menus</label><select id="st-variety"><option value="vary" ${p.variety === "vary" ? "selected" : ""}>Varier chaque semaine</option><option value="repeat" ${p.variety === "repeat" ? "selected" : ""}>Répéter Semaine 1</option></select></div>
+          </div>
+          <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
+        </form>
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:8px;">Maintenance & Licence</h3>
+          <p class="card-subtitle" style="margin-bottom:12px;">Licence enregistrée : <strong>${escapeHtml(maskedKey)}</strong></p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button type="button" id="st-reset-plan" class="btn btn-secondary" style="width:100%;">Réinitialiser le planning & coches</button>
+            <button type="button" id="st-logout-license" class="btn btn-danger">Se déconnecter / Changer de clé de licence</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("settings-modal").classList.remove("hidden");
+
+      document.getElementById("settings-form").onsubmit = (e) => {
+        e.preventDefault();
+        state.profile = {
+          sex: document.getElementById("st-sex").value,
+          age: Number(document.getElementById("st-age").value),
+          height: Number(document.getElementById("st-height").value),
+          weight: Number(document.getElementById("st-weight").value),
+          activity: document.getElementById("st-activity").value,
+          goal: document.getElementById("st-goal").value,
+          duration: Number(document.getElementById("st-duration").value),
+          diet: document.getElementById("st-diet").value,
+          freq: Number(document.getElementById("st-freq").value),
+          budget: document.getElementById("st-budget").value,
+          variety: document.getElementById("st-variety").value
+        };
+        if (state.selectedWeek > state.profile.duration) state.selectedWeek = 1;
+        saveJSON(STORAGE_KEYS.profile, state.profile);
+        closeSettings(); updateTopbarContext(); renderCurrentTab();
+        showToast("Profil et calculs mis à jour");
+      };
+      document.getElementById("st-reset-plan").onclick = () => {
+        if (!confirm("Réinitialiser vos repas remplacés et toutes vos cases cochées ?")) return;
+        state.mealOverrides = {}; state.mealChecks = {}; state.workoutChecks = {}; state.shopChecks = {};
+        saveJSON(STORAGE_KEYS.mealOverrides, {}); saveJSON(STORAGE_KEYS.mealChecks, {});
+        saveJSON(STORAGE_KEYS.workoutChecks, {}); saveJSON(STORAGE_KEYS.shopChecks, {});
+        closeSettings(); renderCurrentTab(); showToast("Planning réinitialisé");
+      };
+      document.getElementById("st-logout-license").onclick = () => {
+        if (!confirm("Déconnecter cette clé de licence sur cet appareil ?")) return;
+        localStorage.removeItem(STORAGE_KEYS.licenseValid);
+        localStorage.removeItem(STORAGE_KEYS.licenseValue);
+        closeSettings(); showScreen("license");
+      };
+    }
+    function closeSettings() { document.getElementById("settings-modal").classList.add("hidden"); }
+
+    // =========================================================================
+    // VALIDATION LICENCE POLAR & ROUTAGE
+    // =========================================================================
+    async function handleLicenseSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById("license-input");
+      const errEl = document.getElementById("license-error");
+      const btn = document.getElementById("license-submit");
+      const rawKey = input.value.trim();
+      errEl.classList.add("hidden");
+      if (!rawKey) return;
+
+      // [À SUPPRIMER AVANT MISE EN LIGNE] Clé de test temporaire :
+      if (APP_CONFIG.tempTestLicenseKey && rawKey.toUpperCase() === APP_CONFIG.tempTestLicenseKey) {
+        localStorage.setItem(STORAGE_KEYS.licenseValid, "true");
+        localStorage.setItem(STORAGE_KEYS.licenseValue, "TEST-••••");
+        input.value = ""; bootAfterLicense(); showToast("Accès test activé");
+        return;
+      }
+
+      btn.disabled = true; btn.textContent = "Vérification en cours...";
+      try {
+        const res = await fetch(APP_CONFIG.polarApiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ key: rawKey, organization_id: APP_CONFIG.polarOrgId })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data && data.status === "granted") {
+          const masked = rawKey.length > 6 ? rawKey.slice(0, 4) + "-••••-" + rawKey.slice(-4) : "Validée";
+          localStorage.setItem(STORAGE_KEYS.licenseValid, "true");
+          localStorage.setItem(STORAGE_KEYS.licenseValue, masked);
+          input.value = ""; bootAfterLicense(); showToast("Licence validée avec succès");
+        } else {
+          errEl.textContent = "Clé de licence invalide ou expirée";
+          errEl.classList.remove("hidden");
+        }
+      } catch (err) {
+        errEl.textContent = "Clé de licence invalide ou expirée (vérifiez votre connexion internet)";
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false; btn.textContent = "Valider ma clé d'accès";
+      }
+    }
+
+    function showScreen(name) {
+      document.getElementById("screen-license").classList.toggle("hidden", name !== "license");
+      document.getElementById("screen-onboarding").classList.toggle("hidden", name !== "onboarding");
+      document.getElementById("screen-app").classList.toggle("hidden", name !== "app");
+    }
+    function updateTopbarContext() {
+      const g = { cut: "Sèche", bulk: "Prise de muscle", recomp: "Recomposition" };
+      document.getElementById("topbar-context").textContent = `${g[state.profile.goal]} · Programme ${state.profile.duration} sem.`;
+    }
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll(".tab-panel").forEach((el) => el.classList.toggle("hidden", el.id !== `tab-${tabName}`));
+      document.querySelectorAll(".nav-btn").forEach((btn) => btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName));
+      renderCurrentTab();
+      window.scrollTo(0, 0);
+    }
+    function renderCurrentTab() {
+      if (state.activeTab === "home") renderHome();
+      else if (state.activeTab === "nutrition") renderNutrition();
+      else if (state.activeTab === "sport") renderSport();
+      else if (state.activeTab === "shopping") renderShopping();
+    }
+    function bootAfterLicense() {
+      state.profile = loadJSON(STORAGE_KEYS.profile, null);
+      state.mealOverrides = loadJSON(STORAGE_KEYS.mealOverrides, {});
+      state.mealChecks = loadJSON(STORAGE_KEYS.mealChecks, {});
+      state.workoutChecks = loadJSON(STORAGE_KEYS.workoutChecks, {});
+      state.shopChecks = loadJSON(STORAGE_KEYS.shopChecks, {});
+      state.weights = loadJSON(STORAGE_KEYS.weights, []);
+      if (!state.profile) return showScreen("onboarding");
+      updateTopbarContext(); showScreen("app"); switchTab("home");
+    }
+
+    function injectInlineManifest() {
+      try {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#059669"/><path d="M22 68h22l14-34 16 60 14-26h18" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        const manifest = {
+          name: APP_CONFIG.brandName, short_name: APP_CONFIG.brandName, start_url: ".",
+          display: "standalone", background_color: "#F5F7F8", theme_color: "#059669",
+          icons: [{ src: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg), sizes: "128x128", type: "image/svg+xml" }]
+        };
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
+        document.head.appendChild(link);
+      } catch (e) {}
+    }
+
+    function init() {
+      document.title = APP_CONFIG.brandName + " — Nutrition & Entraînement";
+      document.querySelectorAll("[data-brand-name]").forEach((el) => (el.textContent = APP_CONFIG.brandName));
+      document.getElementById("polar-checkout-link").href = APP_CONFIG.polarCheckoutUrl;
+      injectInlineManifest();
+
+      document.querySelectorAll("[data-radio-group]").forEach((group) => {
+        group.querySelectorAll(".choice-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            group.querySelectorAll(".choice-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+          });
+        });
+      });
+      const getRadio = (g) => {
+        const a = document.querySelector(`[data-radio-group="${g}"] .choice-btn.active`);
+        return a ? a.getAttribute("data-value") : "";
+      };
+
+      document.getElementById("license-form").addEventListener("submit", handleLicenseSubmit);
+      document.getElementById("onboarding-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const wVal = Number(document.getElementById("ob-weight").value);
+        state.profile = {
+          sex: getRadio("sex") || "male",
+          age: Number(document.getElementById("ob-age").value),
+          height: Number(document.getElementById("ob-height").value),
+          weight: wVal,
+          activity: document.getElementById("ob-activity").value,
+          goal: getRadio("goal") || "cut",
+          duration: Number(document.getElementById("ob-duration").value),
+          freq: Number(document.getElementById("ob-freq").value),
+          diet: getRadio("diet") || "standard",
+          budget: getRadio("budget") || "budget",
+          variety: getRadio("variety") || "vary"
+        };
+        saveJSON(STORAGE_KEYS.profile, state.profile);
+        state.weights = [{ date: new Date().toISOString().slice(0, 10), weight: wVal }];
+        saveJSON(STORAGE_KEYS.weights, state.weights);
+        state.selectedWeek = 1; state.selectedDay = 0;
+        updateTopbarContext(); showScreen("app"); switchTab("home");
+        showToast("Programme personnalisé prêt !");
+      });
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab"))));
+      document.getElementById("open-settings-btn").addEventListener("click", openSettings);
+      document.getElementById("close-settings-btn").addEventListener("click", closeSettings);
+      document.getElementById("settings-modal").addEventListener("click", (e) => { if (e.target.id === "settings-modal") closeSettings(); });
+
+      if (localStorage.getItem(STORAGE_KEYS.licenseValid) === "true") bootAfterLicense();
+      else showScreen("license");
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  })();
+  </script>
+</body>
+</html>
