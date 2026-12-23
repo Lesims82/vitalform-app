@@ -262,7 +262,54 @@
       font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
     }
     .btn-mini.timer { background: #ECFDF5; border-color: var(--primary-border); color: #065F46; }
+    .btn-mini.demo { background: linear-gradient(135deg, #059669, #0D9488); border-color: transparent; color: #fff; box-shadow: 0 3px 10px rgba(5, 150, 105, 0.24); }
     .btn-mini:active { transform: scale(0.97); }
+
+    /* Modale Démo biomécanique animée & Lecteur vidéo */
+    .demo-stage {
+      position: relative; border-radius: 16px; overflow: hidden;
+      background: linear-gradient(160deg, #0B1324 0%, #162238 100%);
+      border: 1px solid rgba(148, 163, 184, 0.2); margin-bottom: 12px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.2);
+    }
+    .demo-stage svg { display: block; width: 100%; height: auto; }
+    .demo-stage video { display: block; width: 100%; max-height: 280px; object-fit: cover; background: #0B1324; }
+    .demo-phase-badge {
+      position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 800; color: #fff; background: rgba(5, 150, 105, 0.9);
+      backdrop-filter: blur(6px); letter-spacing: 0.01em;
+    }
+    .demo-phase-badge.pause { background: rgba(217, 119, 6, 0.92); }
+    .demo-phase-badge.conc { background: rgba(2, 132, 199, 0.92); }
+    .demo-controls {
+      position: absolute; bottom: 10px; right: 10px; display: flex; gap: 6px;
+    }
+    .demo-ctrl-btn {
+      border: 1px solid rgba(255,255,255,0.22); background: rgba(15, 23, 42, 0.78); color: #fff;
+      border-radius: 9px; padding: 5px 10px; font-size: 11.5px; font-weight: 700;
+      font-family: inherit; cursor: pointer; backdrop-filter: blur(6px);
+    }
+    .demo-tempo-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 12px;
+    }
+    .demo-t-seg {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px 4px; text-align: center; transition: all 0.15s;
+    }
+    .demo-t-seg strong { display: block; font-size: 13px; color: var(--text); }
+    .demo-t-seg span { display: block; font-size: 10px; color: var(--text-muted); font-weight: 600; }
+    .demo-t-seg.active {
+      background: var(--primary-light); border-color: var(--primary); box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.16);
+    }
+    .demo-t-seg.active strong { color: #065F46; }
+    .demo-list { margin: 0; padding-left: 18px; font-size: 13px; color: var(--accent-blue); line-height: 1.5; }
+    .demo-list li { margin-bottom: 5px; }
+    .demo-avoid {
+      background: #FEF2F2; border: 1px solid #FECACA; border-radius: 12px;
+      padding: 10px 12px; margin-top: 10px;
+    }
+    .demo-avoid-title { font-size: 12px; font-weight: 800; color: #991B1B; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .demo-avoid ul { margin: 0; padding-left: 18px; font-size: 12.5px; color: #7F1D1D; line-height: 1.45; }
 
     .sport-hero { background: linear-gradient(135deg, #0F172A 0%, #1E293B 55%, #065F46 100%); color: #fff; border: none; }
     .sport-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
@@ -706,6 +753,22 @@
       </div>
     </div>
 
+    <!-- MODALE DÉMO EXERCICE (ANIMATION BIOMÉCANIQUE + LECTEUR MP4 PRÊT) -->
+    <div id="demo-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="demo-title">
+      <div class="modal-sheet" id="demo-sheet">
+        <div class="card-header modal-header">
+          <div style="min-width:0;">
+            <div id="demo-family-tag" style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--primary);">Démonstration</div>
+            <h2 id="demo-title" class="card-title" style="font-size:17px;">Mouvement</h2>
+          </div>
+          <button id="close-demo-btn" class="icon-btn" aria-label="Fermer la démo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div id="demo-body"></div>
+      </div>
+    </div>
+
     <input id="import-backup-input" type="file" accept="application/json,.json" class="hidden" />
     <div id="rest-timer-bar" class="rest-timer-bar hidden" role="status" aria-live="polite"></div>
     <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
@@ -726,7 +789,9 @@
       polarOrgId: "MON_ORG_ID_POLAR",           // Remplacer par votre organization_id Polar
       polarCheckoutUrl: "MON_LIEN_PAIEMENT_POLAR", // Remplacer par votre lien de paiement Polar
       // [À SUPPRIMER AVANT MISE EN LIGNE] Clé de test temporaire :
-      tempTestLicenseKey: "TEST-1234"
+      tempTestLicenseKey: "TEST-1234",
+      // Emplacement optionnel pour vos clips MP4 (ex: { quad: "./videos/quad.mp4" })
+      availableVideos: {}
     };
 
     const STORAGE_KEYS = {
@@ -1049,8 +1114,8 @@
     // =========================================================================
     // PROGRAMME D'ENTRAÎNEMENT INTÉGRÉ : 3 BLOCS DE 4 SEMAINES + VARIANTES + TEMPOS
     // =========================================================================
-    function makeExo(primary, alts, sets, reps, restSec) {
-      return { variants: [primary, ...alts], sets, reps, scheme: `${sets} × ${reps}`, restSec, rest: `${restSec} s` };
+    function makeExo(family, primary, alts, sets, reps, restSec) {
+      return { family, variants: [primary, ...alts], sets, reps, scheme: `${sets} × ${reps}`, restSec, rest: `${restSec} s` };
     }
 
     function getWeeklyWorkouts(profile, weekNum) {
@@ -1306,33 +1371,33 @@
         {
           day: "Lundi", title: `Séance 1 — Corps complet (Poussée & cuisses)`, duration: "50 min",
           exercises: [
-            makeExo(E.quad[0], E.quad.slice(1), setsMain, repsMain, restMain),
-            makeExo(E.pushH[0], E.pushH.slice(1), setsMain, repsMain, restMain),
-            makeExo(E.pullH[0], E.pullH.slice(1), setsMain, repsMain, restMain),
-            makeExo(E.deltLat[0], E.deltLat.slice(1), setsIso, repsIso, restIso),
-            makeExo(E.core[0], E.core.slice(1), 3, "15-20", 45)
+            makeExo("quad", E.quad[0], E.quad.slice(1), setsMain, repsMain, restMain),
+            makeExo("pushH", E.pushH[0], E.pushH.slice(1), setsMain, repsMain, restMain),
+            makeExo("pullH", E.pullH[0], E.pullH.slice(1), setsMain, repsMain, restMain),
+            makeExo("deltLat", E.deltLat[0], E.deltLat.slice(1), setsIso, repsIso, restIso),
+            makeExo("core", E.core[0], E.core.slice(1), 3, "15-20", 45)
           ]
         },
         {
           day: "Mercredi", title: `Séance 2 — Corps complet (Chaîne postérieure & tirage)`, duration: "50 min",
           exercises: [
-            makeExo(E.hinge[0], E.hinge.slice(1), setsMain, repsMain, restMain),
-            makeExo(E.pullV[0], E.pullV.slice(1), setsMain, repsMain, restMain),
-            makeExo(E.lunge[0], E.lunge.slice(1), 3, "10/j", 75),
-            makeExo(E.rearDelt[0], E.rearDelt.slice(1), setsIso, repsIso, restIso),
-            makeExo(E.arms[0], E.arms.slice(1), setsIso, repsIso, 60)
+            makeExo("hinge", E.hinge[0], E.hinge.slice(1), setsMain, repsMain, restMain),
+            makeExo("pullV", E.pullV[0], E.pullV.slice(1), setsMain, repsMain, restMain),
+            makeExo("lunge", E.lunge[0], E.lunge.slice(1), 3, "10/j", 75),
+            makeExo("rearDelt", E.rearDelt[0], E.rearDelt.slice(1), setsIso, repsIso, restIso),
+            makeExo("arms", E.arms[0], E.arms.slice(1), setsIso, repsIso, 60)
           ]
         },
         {
           day: "Vendredi", title: goal === "cut" ? "Séance 3 — Complet & Finisher métabolique" : "Séance 3 — Corps complet (Angles & équilibre)", duration: "55 min",
           exercises: [
-            makeExo(E.pushIncline[0], E.pushIncline.slice(1), setsMain, repsMain, restMain),
-            makeExo(E.pullH[1], [E.pullH[0], E.pullH[2]], setsMain, repsMain, restMain),
-            makeExo(E.hamIso[0], E.hamIso.slice(1), setsIso, repsIso, restIso),
-            makeExo(E.rearDelt[1], [E.rearDelt[0], E.rearDelt[2]], 3, "18-20", 45),
+            makeExo("pushIncline", E.pushIncline[0], E.pushIncline.slice(1), setsMain, repsMain, restMain),
+            makeExo("pullH", E.pullH[1], [E.pullH[0], E.pullH[2]], setsMain, repsMain, restMain),
+            makeExo("hamIso", E.hamIso[0], E.hamIso.slice(1), setsIso, repsIso, restIso),
+            makeExo("rearDelt", E.rearDelt[1], [E.rearDelt[0], E.rearDelt[2]], 3, "18-20", 45),
             goal === "cut"
-              ? makeExo(E.hiit[0], E.hiit.slice(1), 10, "tours", 20)
-              : makeExo(E.core[1], [E.core[0], E.core[2]], 3, "20", 45)
+              ? makeExo("hiit", E.hiit[0], E.hiit.slice(1), 10, "tours", 20)
+              : makeExo("core", E.core[1], [E.core[0], E.core[2]], 3, "20", 45)
           ]
         }
       ];
@@ -1341,41 +1406,41 @@
         {
           day: "Lundi", title: "Séance 1 — Haut du corps (Poussée & dos)", duration: "50 min",
           exercises: [
-            makeExo(E.pushH[0], E.pushH.slice(1), setsMain, repsMain, restMain),
-            makeExo(E.pullV[0], E.pullV.slice(1), setsMain, repsMain, restMain),
-            makeExo(E.pushIncline[0], E.pushIncline.slice(1), 3, repsIso, restIso),
-            makeExo(E.deltLat[0], E.deltLat.slice(1), setsIso, repsIso, restIso),
-            makeExo(E.arms[0], E.arms.slice(1), setsIso, repsIso, 60)
+            makeExo("pushH", E.pushH[0], E.pushH.slice(1), setsMain, repsMain, restMain),
+            makeExo("pullV", E.pullV[0], E.pullV.slice(1), setsMain, repsMain, restMain),
+            makeExo("pushIncline", E.pushIncline[0], E.pushIncline.slice(1), 3, repsIso, restIso),
+            makeExo("deltLat", E.deltLat[0], E.deltLat.slice(1), setsIso, repsIso, restIso),
+            makeExo("arms", E.arms[0], E.arms.slice(1), setsIso, repsIso, 60)
           ]
         },
         {
           day: "Mardi", title: "Séance 2 — Bas du corps (Quadriceps & gainage)", duration: "50 min",
           exercises: [
-            makeExo(E.quad[0], E.quad.slice(1), setsMain, repsMain, restMain),
-            makeExo(E.lunge[0], E.lunge.slice(1), 3, "10/j", 75),
-            makeExo(E.hamIso[1], [E.hamIso[0], E.hamIso[2]], setsIso, repsIso, restIso),
-            makeExo(E.core[0], E.core.slice(1), 3, "20", 45)
+            makeExo("quad", E.quad[0], E.quad.slice(1), setsMain, repsMain, restMain),
+            makeExo("lunge", E.lunge[0], E.lunge.slice(1), 3, "10/j", 75),
+            makeExo("hamIso", E.hamIso[1], [E.hamIso[0], E.hamIso[2]], setsIso, repsIso, restIso),
+            makeExo("core", E.core[0], E.core.slice(1), 3, "20", 45)
           ]
         },
         {
           day: "Jeudi", title: "Séance 3 — Haut du corps (Épaisseur, épaules & bras)", duration: "50 min",
           exercises: [
-            makeExo(E.pullH[0], E.pullH.slice(1), setsMain, repsMain, restMain),
-            makeExo(E.pushIncline[1], [E.pushIncline[0], E.pushIncline[2]], setsMain, repsMain, restMain),
-            makeExo(E.deltLat[1], [E.deltLat[0], E.deltLat[2]], setsIso, repsIso, restIso),
-            makeExo(E.rearDelt[0], E.rearDelt.slice(1), setsIso, "15-20", 45),
-            makeExo(E.arms[1], [E.arms[0], E.arms[2]], setsIso, repsIso, 60)
+            makeExo("pullH", E.pullH[0], E.pullH.slice(1), setsMain, repsMain, restMain),
+            makeExo("pushIncline", E.pushIncline[1], [E.pushIncline[0], E.pushIncline[2]], setsMain, repsMain, restMain),
+            makeExo("deltLat", E.deltLat[1], [E.deltLat[0], E.deltLat[2]], setsIso, repsIso, restIso),
+            makeExo("rearDelt", E.rearDelt[0], E.rearDelt.slice(1), setsIso, "15-20", 45),
+            makeExo("arms", E.arms[1], [E.arms[0], E.arms[2]], setsIso, repsIso, 60)
           ]
         },
         {
           day: "Vendredi", title: "Séance 4 — Bas du corps (Ischios, fessiers & rappel)", duration: "50 min",
           exercises: [
-            makeExo(E.hinge[0], E.hinge.slice(1), setsMain, repsMain, restMain),
-            makeExo(E.hamIso[0], E.hamIso.slice(1), setsMain, repsIso, 75),
-            makeExo(E.lunge[1], [E.lunge[0], E.lunge[2]], 3, "12/j", 75),
+            makeExo("hinge", E.hinge[0], E.hinge.slice(1), setsMain, repsMain, restMain),
+            makeExo("hamIso", E.hamIso[0], E.hamIso.slice(1), setsMain, repsIso, 75),
+            makeExo("lunge", E.lunge[1], [E.lunge[0], E.lunge[2]], 3, "12/j", 75),
             goal === "cut"
-              ? makeExo(E.hiit[0], E.hiit.slice(1), 8, "tours", 45)
-              : makeExo(E.core[1], [E.core[0], E.core[2]], 3, "20", 45)
+              ? makeExo("hiit", E.hiit[0], E.hiit.slice(1), 8, "tours", 45)
+              : makeExo("core", E.core[1], [E.core[0], E.core[2]], 3, "20", 45)
           ]
         }
       ];
@@ -1387,10 +1452,10 @@
           title: goal === "cut" ? "Séance 5 — Cardio fractionné & Rappel postural" : "Séance 5 — Rappel ciblé & Conditionnement",
           duration: "40 min",
           exercises: [
-            makeExo(E.hiit[0], E.hiit.slice(1), 8, "tours", 30),
-            makeExo(E.deltLat[2], [E.deltLat[0], E.deltLat[1]], 3, "20", 45),
-            makeExo(E.rearDelt[2], [E.rearDelt[0], E.rearDelt[1]], 3, "20", 45),
-            makeExo(E.core[2], [E.core[0], E.core[1]], 3, "30 s", 30)
+            makeExo("hiit", E.hiit[0], E.hiit.slice(1), 8, "tours", 30),
+            makeExo("deltLat", E.deltLat[2], [E.deltLat[0], E.deltLat[1]], 3, "20", 45),
+            makeExo("rearDelt", E.rearDelt[2], [E.rearDelt[0], E.rearDelt[1]], 3, "20", 45),
+            makeExo("core", E.core[2], [E.core[0], E.core[1]], 3, "30 s", 30)
           ]
         }
       ];
@@ -1986,6 +2051,7 @@
                           <span class="badge green">${escapeHtml(ex.scheme)}</span>
                           <span class="badge sky">Tempo ${escapeHtml(variant.tempo)}</span>
                           <button type="button" class="btn-mini timer" data-start-timer="${ex.restSec}" data-timer-label="${escapeHtml(variant.name)}">⏱️ Repos ${escapeHtml(ex.rest)}</button>
+                          <button type="button" class="btn-mini demo" data-open-demo="${escapeHtml(ex.family)}" data-demo-name="${escapeHtml(variant.name)}" data-demo-tempo="${escapeHtml(variant.tempo)}" data-demo-cue="${escapeHtml(variant.cue)}" data-demo-scheme="${escapeHtml(ex.scheme)}">▶ Démo</button>
                         </div>
                         <div class="exo-cue">${escapeHtml(variant.cue)}</div>
 
@@ -2088,6 +2154,15 @@
       });
       el.querySelectorAll("[data-start-timer]").forEach((btn) => {
         btn.onclick = () => startRestTimer(btn.getAttribute("data-start-timer"), btn.getAttribute("data-timer-label"));
+      });
+      el.querySelectorAll("[data-open-demo]").forEach((btn) => {
+        btn.onclick = () => openExerciseDemo({
+          family: btn.getAttribute("data-open-demo"),
+          name: btn.getAttribute("data-demo-name"),
+          tempo: btn.getAttribute("data-demo-tempo"),
+          cue: btn.getAttribute("data-demo-cue"),
+          scheme: btn.getAttribute("data-demo-scheme")
+        });
       });
       el.querySelectorAll("[data-set-input]").forEach((inp) => {
         inp.onchange = () => {
@@ -2880,6 +2955,581 @@
     }
 
     // =========================================================================
+    // MODALE DÉMO BIOMÉCANIQUE ANIMÉE (13 FAMILLES + TEMPO LIVE + PRÊT MP4)
+    // =========================================================================
+    const DEMO_LIBRARY = {
+      quad: {
+        label: "Dominante Quadriceps",
+        primary: ["Quadriceps", "Grand fessier"],
+        synergists: ["Adducteurs", "Sangle abdominale"],
+        breath: "Inspirer et gainer avant la descente · Expirer sur la remontée",
+        steps: [
+          "Pieds ancrés stables (largeur épaules), genoux alignés dans l'axe des orteils.",
+          "Fléchir hanches et genoux lentement en gardant le buste gainé et les talons plaqués.",
+          "Pousser franchement dans tout le pied sans verrouiller brutalement les genoux en haut."
+        ],
+        avoid: ["Décoller les talons ou le bas du dos du dossier.", "Laisser les genoux rentrer vers l'intérieur à la montée."]
+      },
+      pushH: {
+        label: "Poussée Horizontale",
+        primary: ["Pectoraux (faisceau moyen)", "Triceps"],
+        synergists: ["Deltoïdes antérieurs", "Dentelé antérieur"],
+        breath: "Inspirer à la descente · Expirer en poussant",
+        steps: [
+          "Omoplates serrées et abaissées contre le banc, pieds fermement ancrés au sol.",
+          "Descendre les charges vers le milieu/bas de la poitrine avec les coudes à ~45° du buste.",
+          "Pousser de façon convergente et fluide en gardant les épaules fixées en arrière."
+        ],
+        avoid: ["Écarter les coudes à 90° à hauteur des épaules.", "Rebondir en bas ou décoller excessivement les fessiers."]
+      },
+      pushIncline: {
+        label: "Poussée Inclinée / Haut des Pecs",
+        primary: ["Haut des pectoraux", "Deltoïdes antérieurs"],
+        synergists: ["Triceps"],
+        breath: "Inspirer en ouvrant la cage · Expirer en rapprochant les bras",
+        steps: [
+          "Régler le banc autour de 25–30° pour solliciter le haut des pectoraux sans surcharger l'épaule.",
+          "Contrôler la descente jusqu'à sentir un étirement propre et confortable des pectoraux.",
+          "Remonter en arc légèrement convergent en contractant les pectoraux en haut."
+        ],
+        avoid: ["Incliner le banc trop haut (>45°), ce qui transfère l'effort sur les épaules.", "Hausser les épaules vers les oreilles pendant la poussée."]
+      },
+      pullH: {
+        label: "Tirage Horizontal (Épaisseur du Dos)",
+        primary: ["Grand dorsal", "Trapèzes moyens & rhomboïdes"],
+        synergists: ["Arrière d'épaule", "Biceps", "Lombaires (gainage)"],
+        breath: "Expirer en tirant le coude · Inspirer sur le retour contrôlé",
+        steps: [
+          "Dos plat neutre et poitrine ouverte, regard orienté vers le sol devant soi.",
+          "Initier le tirage en reculant l'épaule puis amener le coude vers la hanche.",
+          "Marquer un temps de contraction net en serrant l'omoplate avant de freiner la descente."
+        ],
+        avoid: ["Arrondir le bas du dos ou donner un à-coup du buste pour soulever.", "Tirer uniquement avec le biceps en laissant l'épaule enroulée vers l'avant."]
+      },
+      pullV: {
+        label: "Tirage Vertical (Largeur du Dos)",
+        primary: ["Grand dorsal", "Grand rond"],
+        synergists: ["Biceps", "Trapèzes inférieurs"],
+        breath: "Expirer en amenant les coudes vers les hanches · Inspirer à l'étirement",
+        steps: [
+          "Abaisser d'abord les épaules loin des oreilles avant de fléchir les coudes.",
+          "Tirer la barre vers le haut de la poitrine en imaginant écraser deux oranges sous les aisselles.",
+          "Remonter lentement jusqu'à l'étirement complet sans perdre le contrôle des épaules."
+        ],
+        avoid: ["Se pencher exagérément en arrière pour transformer le geste en tirage horizontal.", "Enrouler les épaules vers l'avant en fin de tirage."]
+      },
+      hinge: {
+        label: "Charnière de Hanche (Chaîne Postérieure)",
+        primary: ["Ischio-jambiers", "Grand fessier"],
+        synergists: ["Érecteurs du rachis", "Avant-bras"],
+        breath: "Inspirer et gainer avant de reculer les hanches · Expirer en remontant",
+        steps: [
+          "Genoux très légèrement déverrouillés et fixes, charge collée contre les cuisses.",
+          "Pousser les hanches vers l'arrière (comme pour fermer une porte avec les fesses), dos neutre.",
+          "Dès que l'étirement maximal des ischios est atteint, contracter les fessiers pour revenir debout."
+        ],
+        avoid: ["Arrondir le dos en cherchant à descendre trop bas.", "Transformer le mouvement en squat en fléchissant trop les genoux."]
+      },
+      lunge: {
+        label: "Fentes & Travail Unilatéral",
+        primary: ["Quadriceps", "Grand & moyen fessier"],
+        synergists: ["Ischio-jambiers", "Gainage stabilisateur"],
+        breath: "Inspirer sur la descente verticale · Expirer en poussant dans le talon avant",
+        steps: [
+          "Garder l'écartement des pieds largeur bassin (pas sur une seule ligne) pour la stabilité.",
+          "Descendre verticalement en gardant le genou avant dans l'axe du pied.",
+          "Pousser dans le milieu/talon du pied avant pour remonter de manière fluide."
+        ],
+        avoid: ["Laisser le genou avant s'effondrer vers l'intérieur.", "Pousser trop fort avec la jambe arrière au lieu de charger la jambe avant."]
+      },
+      hamIso: {
+        label: "Isolation Ischio-jambiers / Jambes",
+        primary: ["Ischio-jambiers (biceps fémoral, semi-tendineux)"],
+        synergists: ["Mollets (gastrocnémiens)"],
+        breath: "Expirer sur la flexion · Inspirer sur le retour freiné",
+        steps: [
+          "Aligner l'axe de rotation de la machine exactement avec l'articulation du genou.",
+          "Garder le bassin fermement plaqué au siège/banc pendant toute la série.",
+          "Effectuer une contraction franche en fin de course puis freiner le retour sur 3–4 s."
+        ],
+        avoid: ["Décoller les hanches ou cambrer le bas du dos pour tricher.", "Relâcher brusquement la charge sur la phase excentrique."]
+      },
+      deltLat: {
+        label: "Épaules — Faisceau Latéral",
+        primary: ["Deltoïde latéral (moyen)"],
+        synergists: ["Trapèze supérieur", "Sus-épineux"],
+        breath: "Expirer à la montée · Inspirer en freinant la descente",
+        steps: [
+          "Épaules abaissées, coudes légèrement fléchis, monter les bras à ~30° devant le plan du corps.",
+          "Penser à éloigner les mains vers les murs latéraux plutôt qu'à monter les épaules.",
+          "S'arrêter à hauteur d'épaules et contrôler intégralement la redescente."
+        ],
+        avoid: ["Donner un élan du buste ou des jambes pour lancer les haltères.", "Monter les mains plus haut que les coudes en rotation interne."]
+      },
+      rearDelt: {
+        label: "Arrière d'Épaule & Posture",
+        primary: ["Deltoïde postérieur", "Coiffe des rotateurs"],
+        synergists: ["Trapèzes moyens & inférieurs", "Rhomboïdes"],
+        breath: "Expirer en ouvrant les bras · Inspirer sur le retour lent",
+        steps: [
+          "Choisir une charge modérée permettant une exécution ultra propre sans élan.",
+          "Tirer vers le front (face-pull) ou ouvrir les bras en gardant les épaules loin des oreilles.",
+          "Tenir 1 à 2 secondes en contraction maximale à la fin de chaque répétition."
+        ],
+        avoid: ["Mettre trop lourd et recruter uniquement les trapèzes supérieurs.", "Cambrer les lombaires en tirant en arrière."]
+      },
+      arms: {
+        label: "Isolation Bras (Biceps & Triceps)",
+        primary: ["Biceps brachial", "Triceps brachial"],
+        synergists: ["Brachioradial", "Avant-bras"],
+        breath: "Expirer sur la contraction · Inspirer sur l'étirement",
+        steps: [
+          "Verrouiller la position du haut du bras et des coudes (zéro balancement d'épaule).",
+          "Monter en contractant franchement le muscle cible sans casser les poignets.",
+          "Freiner la descente sur 3 secondes pour garder une tension continue."
+        ],
+        avoid: ["Avancer ou reculer les coudes pour créer de l'élan.", "Négliger l'amplitude complète en bas du mouvement."]
+      },
+      core: {
+        label: "Sangle Abdominale & Gainage",
+        primary: ["Grand droit de l'abdomen", "Transverse"],
+        synergists: ["Obliques", "Fessiers", "Épaules"],
+        breath: "Expiration lente et active en rentrant le nombril (sans apnée)",
+        steps: [
+          "Rétroverser légèrement le bassin (serrer fessiers et abdos) pour protéger les lombaires.",
+          "Maintenir un alignement tête–épaules–bassin–chevilles ou enrouler la colonne sans tirer sur la nuque.",
+          "Privilégier la qualité de contraction et la respiration contrôlée plutôt que la durée à tout prix."
+        ],
+        avoid: ["Creuser le bas du dos (cambrure lombaire) sous la fatigue.", "Bloquer sa respiration ou tirer sur la nuque avec les mains."]
+      },
+      hiit: {
+        label: "Conditionnement & Fractionné",
+        primary: ["Système cardio-respiratoire", "Jambes & gainage"],
+        synergists: ["Corps entier"],
+        breath: "Respiration rythmée et profonde, récupération active entre les tours",
+        steps: [
+          "Respecter strictement le ratio effort vif / récupération prévu sur chaque tour.",
+          "Maintenir une posture propre et tonique même lorsque la fréquence cardiaque monte.",
+          "Conserver un rythme régulier sur l'ensemble des tours plutôt que de tout donner au tour 1."
+        ],
+        avoid: ["Négliger l'échauffement de 3–5 min avant le premier intervalle.", "Dégrader sa posture ou bloquer sa respiration sur les phases rapides."]
+      }
+    };
+
+    const demoAnim = { raf: null, paused: false, speed: 1, elapsed: 0, lastTs: 0, cfg: null };
+
+    function parseTempoSpec(tempoStr) {
+      const m = String(tempoStr || "").match(/^(\d+)\s*-\s*(\d+)\s*-\s*(\d+)\s*-\s*(\d+)$/);
+      if (m) {
+        return { mode: "rep", ecc: Math.max(1, Number(m[1])), pLow: Number(m[2]), conc: Math.max(1, Number(m[3])), pHigh: Number(m[4]) };
+      }
+      if (/iso/i.test(String(tempoStr || ""))) return { mode: "iso", ecc: 2, pLow: 1, conc: 2, pHigh: 1 };
+      return { mode: "cardio", ecc: 0.55, pLow: 0, conc: 0.55, pHigh: 0 };
+    }
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+    function renderBiomechanicalSVG(family, p, tension) {
+      const mOp = (0.45 + 0.55 * tension).toFixed(2);
+      const glow = `rgba(16, 185, 129, ${mOp})`;
+      const skin = "#E2E8F0", limb2 = "#94A3B8", eq = "#38BDF8", bench = "#334155", ground = "rgba(148,163,184,0.28)";
+      const seg = (x1, y1, x2, y2, w = 8, c = skin) =>
+        `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+      const joint = (x, y, r = 4.2, c = "#0F172A") =>
+        `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c}" stroke="#E2E8F0" stroke-width="1.5"/>`;
+      const muscle = (x1, y1, x2, y2, w = 13) =>
+        `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${glow}" stroke-width="${w}" stroke-linecap="round"/>`;
+      const head = (x, y) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="#F8FAFC" stroke="#10B981" stroke-width="2"/>`;
+      const arrow = (x, y1, y2, dirDown) => {
+        const y = lerp(y1, y2, p);
+        const dy = dirDown ? 7 : -7;
+        return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="rgba(56,189,248,0.28)" stroke-width="2" stroke-dasharray="4 4"/>` +
+               `<circle cx="${x}" cy="${y.toFixed(1)}" r="4" fill="#38BDF8"/>` +
+               `<path d="M${x - 4} ${(y - dy).toFixed(1)} L${x} ${(y + dy * 0.6).toFixed(1)} L${x + 4} ${(y - dy).toFixed(1)}" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+      };
+
+      let scene = "";
+      if (family === "quad") {
+        const ankle = [164, 170];
+        const knee = [lerp(166, 196, p), lerp(128, 134, p)];
+        const hip = [lerp(162, 130, p), lerp(92, 130, p)];
+        const sh = [lerp(165, 152, p), lerp(48, 86, p)];
+        const hd = [sh[0] + 4, sh[1] - 18];
+        const bar = [sh[0] - 4, sh[1] - 2];
+        scene =
+          muscle(hip[0], hip[1], knee[0], knee[1], 16) +
+          seg(ankle[0] - 8, ankle[1], ankle[0] + 12, ankle[1], 6, limb2) +
+          seg(ankle[0], ankle[1], knee[0], knee[1], 9, limb2) +
+          seg(knee[0], knee[1], hip[0], hip[1], 10, skin) +
+          seg(hip[0], hip[1], sh[0], sh[1], 11, skin) +
+          seg(sh[0], sh[1], sh[0] + 6, sh[1] + 22, 7, limb2) +
+          `<circle cx="${bar[0].toFixed(1)}" cy="${bar[1].toFixed(1)}" r="10" fill="none" stroke="${eq}" stroke-width="4"/>` +
+          joint(knee[0], knee[1]) + joint(hip[0], hip[1]) + joint(sh[0], sh[1]) + head(hd[0], hd[1]) +
+          arrow(248, 52, 128, true);
+      } else if (family === "pushH") {
+        const sh = [132, 122], hip = [196, 122], knee = [234, 132], foot = [236, 170];
+        const elbow = [lerp(132, 124, p), lerp(84, 132, p)];
+        const hand = [lerp(132, 132, p), lerp(52, 108, p)];
+        scene =
+          `<rect x="108" y="128" width="108" height="10" rx="5" fill="${bench}"/>` +
+          `<rect x="120" y="138" width="8" height="34" rx="3" fill="${bench}"/>` +
+          `<rect x="196" y="138" width="8" height="34" rx="3" fill="${bench}"/>` +
+          muscle(sh[0], sh[1] - 2, sh[0] + 22, sh[1] - 2, 15) +
+          seg(foot[0], foot[1], knee[0], knee[1], 8, limb2) +
+          seg(knee[0], knee[1], hip[0], hip[1], 9, limb2) +
+          seg(hip[0], hip[1], sh[0], sh[1], 11, skin) +
+          seg(sh[0], sh[1], elbow[0], elbow[1], 8, skin) +
+          seg(elbow[0], elbow[1], hand[0], hand[1], 7, skin) +
+          `<rect x="${(hand[0] - 12).toFixed(1)}" y="${(hand[1] - 6).toFixed(1)}" width="24" height="12" rx="4" fill="${eq}"/>` +
+          joint(sh[0], sh[1]) + joint(elbow[0], elbow[1]) + head(104, 118) +
+          arrow(72, 52, 112, true);
+      } else if (family === "pushIncline") {
+        const hip = [180, 136], sh = [130, 106], knee = [224, 136], foot = [226, 170];
+        const elbow = [lerp(130, 118, p), lerp(72, 118, p)];
+        const hand = [lerp(134, 128, p), lerp(42, 92, p)];
+        scene =
+          `<line x1="112" y1="104" x2="184" y2="146" stroke="${bench}" stroke-width="11" stroke-linecap="round"/>` +
+          `<rect x="176" y="142" width="42" height="10" rx="5" fill="${bench}"/>` +
+          `<rect x="130" y="122" width="8" height="50" rx="3" fill="${bench}"/>` +
+          `<rect x="194" y="150" width="8" height="22" rx="3" fill="${bench}"/>` +
+          muscle(sh[0] + 4, sh[1] + 2, sh[0] + 22, sh[1] + 12, 15) +
+          seg(foot[0], foot[1], knee[0], knee[1], 8, limb2) +
+          seg(knee[0], knee[1], hip[0], hip[1], 9, limb2) +
+          seg(hip[0], hip[1], sh[0], sh[1], 11, skin) +
+          seg(sh[0], sh[1], elbow[0], elbow[1], 8, skin) +
+          seg(elbow[0], elbow[1], hand[0], hand[1], 7, skin) +
+          `<rect x="${(hand[0] - 12).toFixed(1)}" y="${(hand[1] - 6).toFixed(1)}" width="24" height="12" rx="4" fill="${eq}"/>` +
+          joint(sh[0], sh[1]) + joint(elbow[0], elbow[1]) + head(110, 92) +
+          arrow(72, 42, 96, true);
+      } else if (family === "pullH") {
+        const foot = [128, 170], knee = [136, 132], hip = [120, 96], sh = [184, 78];
+        const elbow = [lerp(184, 158, p), lerp(112, 74, p)];
+        const hand = [lerp(184, 168, p), lerp(146, 102, p)];
+        scene =
+          muscle(hip[0] + 18, hip[1] - 6, sh[0] - 6, sh[1] + 2, 16) +
+          seg(foot[0], foot[1], knee[0], knee[1], 8, limb2) +
+          seg(knee[0], knee[1], hip[0], hip[1], 9, limb2) +
+          seg(hip[0], hip[1], sh[0], sh[1], 11, skin) +
+          seg(sh[0], sh[1], elbow[0], elbow[1], 8, skin) +
+          seg(elbow[0], elbow[1], hand[0], hand[1], 7, skin) +
+          `<rect x="${(hand[0] - 11).toFixed(1)}" y="${(hand[1] - 5).toFixed(1)}" width="22" height="10" rx="4" fill="${eq}"/>` +
+          joint(hip[0], hip[1]) + joint(sh[0], sh[1]) + joint(elbow[0], elbow[1]) + head(204, 72) +
+          arrow(248, 96, 148, false);
+      } else if (family === "pullV") {
+        const hip = [160, 136], sh = [160, 88], knee = [198, 136], foot = [198, 170];
+        const elbow = [lerp(184, 174, p), lerp(56, 104, p)];
+        const hand = [lerp(174, 172, p), lerp(28, 82, p)];
+        scene =
+          `<line x1="172" y1="10" x2="${hand[0].toFixed(1)}" y2="${hand[1].toFixed(1)}" stroke="${eq}" stroke-width="2.5" stroke-dasharray="4 3"/>` +
+          `<rect x="136" y="142" width="46" height="9" rx="4" fill="${bench}"/>` +
+          `<rect x="155" y="151" width="8" height="21" rx="3" fill="${bench}"/>` +
+          muscle(sh[0] - 2, sh[1] + 6, hip[0] - 2, hip[1] - 12, 15) +
+          seg(foot[0], foot[1], knee[0], knee[1], 8, limb2) +
+          seg(knee[0], knee[1], hip[0], hip[1], 9, limb2) +
+          seg(hip[0], hip[1], sh[0], sh[1], 11, skin) +
+          seg(sh[0], sh[1], elbow[0], elbow[1], 8, skin) +
+          seg(elbow[0], elbow[1], hand[0], hand[1], 7, skin) +
+          `<line x1="${(hand[0] - 16).toFixed(1)}" y1="${hand[1].toFixed(1)}" x2="${(hand[0] + 16).toFixed(1)}" y2="${hand[1].toFixed(1)}" stroke="${eq}" stroke-width="5" stroke-linecap="round"/>` +
+          joint(sh[0], sh[1]) + joint(elbow[0], elbow[1]) + head(156, 68) +
+          arrow(248, 28, 86, true);
+      } else if (family === "hinge") {
+        const foot = [154, 170], knee = [160, 132];
+        const hip = [lerp(154, 118, p), lerp(94, 104, p)];
+        const sh = [lerp(156, 196, p), lerp(46, 94, p)];
+        const hand = [lerp(164, 180, p), lerp(100, 138, p)];
+        const hd = [lerp(158, 214, p), lerp(28, 86, p)];
+        scene =
+          muscle(hip[0], hip[1], knee[0], knee[1], 16) +
+          seg(foot[0], foot[1], knee[0], knee[1], 8, limb2) +
+          seg(knee[0], knee[1], hip[0], hip[1], 10, skin) +
+          seg(hip[0], hip[1], sh[0], sh[1], 11, skin) +
+          seg(sh[0], sh[1], hand[0], hand[1], 7, limb2) +
+          `<circle cx="${hand[0].toFixed(1)}" cy="${hand[1].toFixed(1)}" r="9" fill="none" stroke="${eq}" stroke-width="4"/>` +
+          joint(knee[0], knee[1]) + joint(hip[0], hip[1]) + joint(sh[0], sh[1]) + head(hd[0], hd[1]) +
+          arrow(82, 92, 140, true);
+      } else if (family === "lunge") {
+        const fFoot = [194, 170], bFoot = [118, 166];
+        const fKnee = [lerp(186, 198, p), lerp(130, 134, p)];
+        const bKnee = [lerp(136, 136, p), lerp(132, 160, p)];
+        const hip = [lerp(156, 156, p), lerp(94, 128, p)];
+        const sh = [lerp(162, 166, p), lerp(48, 82, p)];
+        const hand = [sh[0] + 2, sh[1] + 44];
+        scene =
+          muscle(hip[0], hip[1], fKnee[0], fKnee[1], 15) +
+          seg(bFoot[0], bFoot[1], bKnee[0], bKnee[1], 8, limb2) +
+          seg(bKnee[0], bKnee[1], hip[0], hip[1], 9, limb2) +
+          seg(fFoot[0], fFoot[1], fKnee[0], fKnee[1], 8, skin) +
+          seg(fKnee[0], fKnee[1], hip[0], hip[1], 10, skin) +
+          seg(hip[0], hip[1], sh[0], sh[1], 11, skin) +
+          seg(sh[0], sh[1], hand[0], hand[1], 7, limb2) +
+          `<rect x="${(hand[0] - 9).toFixed(1)}" y="${(hand[1] - 4).toFixed(1)}" width="18" height="8" rx="3" fill="${eq}"/>` +
+          joint(fKnee[0], fKnee[1]) + joint(hip[0], hip[1]) + joint(sh[0], sh[1]) + head(sh[0] + 2, sh[1] - 18) +
+          arrow(254, 54, 124, true);
+      } else if (family === "hamIso") {
+        const hip = [148, 114], sh = [132, 68], knee = [194, 114];
+        const angle = lerp(0.12, 1.55, p);
+        const ankle = [knee[0] + Math.cos(angle) * 46, knee[1] + Math.sin(angle) * 46];
+        scene =
+          `<rect x="122" y="120" width="76" height="10" rx="5" fill="${bench}"/>` +
+          `<line x1="124" y1="62" x2="136" y2="122" stroke="${bench}" stroke-width="10" stroke-linecap="round"/>` +
+          `<rect x="148" y="130" width="8" height="42" rx="3" fill="${bench}"/>` +
+          muscle(hip[0] + 4, hip[1] + 5, knee[0] - 4, knee[1] + 5, 14) +
+          seg(hip[0], hip[1], sh[0], sh[1], 11, skin) +
+          seg(hip[0], hip[1], knee[0], knee[1], 10, skin) +
+          seg(knee[0], knee[1], ankle[0], ankle[1], 9, skin) +
+          `<circle cx="${ankle[0].toFixed(1)}" cy="${ankle[1].toFixed(1)}" r="7" fill="${eq}"/>` +
+          joint(hip[0], hip[1]) + joint(knee[0], knee[1]) + head(126, 48);
+      } else if (family === "deltLat") {
+        const cx = 160, shY = 66, hipY = 116;
+        const ang = lerp(1.38, 0.08, p);
+        const lSh = [cx - 20, shY], rSh = [cx + 20, shY];
+        const lHand = [lSh[0] - Math.cos(ang) * 52, lSh[1] + Math.sin(ang) * 52];
+        const rHand = [rSh[0] + Math.cos(ang) * 52, rSh[1] + Math.sin(ang) * 52];
+        scene =
+          muscle(lSh[0] - 6, lSh[1], lSh[0] + 6, lSh[1], 15) +
+          muscle(rSh[0] - 6, rSh[1], rSh[0] + 6, rSh[1], 15) +
+          seg(cx - 12, hipY, cx - 15, 170, 9, limb2) +
+          seg(cx + 12, hipY, cx + 15, 170, 9, limb2) +
+          `<polygon points="${cx - 20},${shY} ${cx + 20},${shY} ${cx + 13},${hipY} ${cx - 13},${hipY}" fill="${skin}" opacity="0.92"/>` +
+          seg(lSh[0], lSh[1], lHand[0], lHand[1], 8, skin) +
+          seg(rSh[0], rSh[1], rHand[0], rHand[1], 8, skin) +
+          `<circle cx="${lHand[0].toFixed(1)}" cy="${lHand[1].toFixed(1)}" r="6" fill="${eq}"/>` +
+          `<circle cx="${rHand[0].toFixed(1)}" cy="${rHand[1].toFixed(1)}" r="6" fill="${eq}"/>` +
+          joint(lSh[0], lSh[1]) + joint(rSh[0], rSh[1]) + head(cx, 44);
+      } else if (family === "rearDelt") {
+        const foot = [168, 170], hip = [174, 114], sh = [178, 66];
+        const hand = [lerp(108, 162, p), lerp(64, 52, p)];
+        const elbow = [lerp(144, 198, p), lerp(68, 56, p)];
+        scene =
+          `<rect x="64" y="20" width="8" height="152" rx="3" fill="${bench}"/>` +
+          `<line x1="72" y1="54" x2="${hand[0].toFixed(1)}" y2="${hand[1].toFixed(1)}" stroke="${eq}" stroke-width="2.5" stroke-dasharray="4 3"/>` +
+          muscle(sh[0] - 2, sh[1], sh[0] + 10, sh[1] + 4, 15) +
+          seg(foot[0], foot[1], hip[0], hip[1], 9, limb2) +
+          seg(hip[0], hip[1], sh[0], sh[1], 11, skin) +
+          seg(sh[0], sh[1], elbow[0], elbow[1], 8, skin) +
+          seg(elbow[0], elbow[1], hand[0], hand[1], 7, skin) +
+          `<circle cx="${hand[0].toFixed(1)}" cy="${hand[1].toFixed(1)}" r="5.5" fill="${eq}"/>` +
+          joint(sh[0], sh[1]) + joint(elbow[0], elbow[1]) + head(176, 46);
+      } else if (family === "arms") {
+        const hip = [156, 116], sh = [156, 66], elbow = [158, 102];
+        const ang = lerp(1.42, -0.82, p);
+        const hand = [elbow[0] + Math.cos(ang) * 38, elbow[1] + Math.sin(ang) * 38];
+        scene =
+          muscle(sh[0] + 3, sh[1] + 6, elbow[0] + 3, elbow[1] - 4, 14) +
+          seg(152, 170, hip[0], hip[1], 9, limb2) +
+          seg(hip[0], hip[1], sh[0], sh[1], 11, skin) +
+          seg(sh[0], sh[1], elbow[0], elbow[1], 8, skin) +
+          seg(elbow[0], elbow[1], hand[0], hand[1], 7.5, skin) +
+          `<circle cx="${hand[0].toFixed(1)}" cy="${hand[1].toFixed(1)}" r="6.5" fill="${eq}"/>` +
+          joint(sh[0], sh[1]) + joint(elbow[0], elbow[1]) + head(156, 46);
+      } else if (family === "core") {
+        const pulse = Math.sin(p * Math.PI) * 3;
+        const foot = [244, 166], hip = [174, 128 - pulse], sh = [108, 122], elbow = [104, 166], hand = [80, 166];
+        scene =
+          muscle(sh[0] + 12, sh[1] + 7, hip[0] - 6, hip[1] + 5, 16) +
+          seg(foot[0], foot[1], hip[0], hip[1], 9, limb2) +
+          seg(hip[0], hip[1], sh[0], sh[1], 11, skin) +
+          seg(sh[0], sh[1], elbow[0], elbow[1], 8, skin) +
+          seg(elbow[0], elbow[1], hand[0], hand[1], 7, skin) +
+          `<line x1="108" y1="112" x2="244" y2="156" stroke="rgba(16,185,129,0.35)" stroke-width="1.8" stroke-dasharray="5 4"/>` +
+          joint(sh[0], sh[1]) + joint(hip[0], hip[1]) + head(82, 114);
+      } else {
+        const s = Math.sin(p * Math.PI * 2);
+        const hip = [160, 108 - Math.abs(s) * 5], sh = [168, 62 - Math.abs(s) * 5];
+        const k1 = [160 + s * 28, 134 - Math.max(0, s) * 22];
+        const f1 = [k1[0] - 8, Math.min(170, k1[1] + 34)];
+        const k2 = [160 - s * 28, 134 - Math.max(0, -s) * 22];
+        const f2 = [k2[0] - 8, Math.min(170, k2[1] + 34)];
+        scene =
+          muscle(hip[0], hip[1], k1[0], k1[1], 13) +
+          muscle(hip[0], hip[1], k2[0], k2[1], 13) +
+          seg(hip[0], hip[1], k2[0], k2[1], 8, limb2) + seg(k2[0], k2[1], f2[0], f2[1], 7, limb2) +
+          seg(hip[0], hip[1], k1[0], k1[1], 9, skin) + seg(k1[0], k1[1], f1[0], f1[1], 8, skin) +
+          seg(hip[0], hip[1], sh[0], sh[1], 11, skin) +
+          seg(sh[0], sh[1], sh[0] - s * 24, sh[1] + 24, 7, eq) +
+          seg(sh[0], sh[1], sh[0] + s * 24, sh[1] + 24, 7, skin) +
+          joint(hip[0], hip[1]) + joint(sh[0], sh[1]) + head(sh[0] + 4, sh[1] - 18);
+      }
+
+      return `
+        <svg viewBox="0 0 320 192" role="img" aria-label="Animation biomécanique du mouvement">
+          <defs>
+            <pattern id="vfGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(148,163,184,0.08)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="320" height="192" fill="url(#vfGrid)"/>
+          <line x1="20" y1="173" x2="300" y2="173" stroke="${ground}" stroke-width="2" stroke-linecap="round"/>
+          ${scene}
+        </svg>`;
+    }
+
+    function stopDemoAnim() {
+      if (demoAnim.raf) { cancelAnimationFrame(demoAnim.raf); demoAnim.raf = null; }
+    }
+
+    function openExerciseDemo(cfg) {
+      stopDemoAnim();
+      const info = DEMO_LIBRARY[cfg.family] || DEMO_LIBRARY.quad;
+      const spec = parseTempoSpec(cfg.tempo);
+      const videoUrl = (APP_CONFIG.availableVideos && APP_CONFIG.availableVideos[cfg.family]) || "";
+      demoAnim.paused = false;
+      demoAnim.speed = 1;
+      demoAnim.elapsed = 0;
+      demoAnim.lastTs = performance.now();
+      demoAnim.cfg = { ...cfg, spec };
+
+      document.getElementById("demo-family-tag").textContent = `${info.label} · ${cfg.scheme || ""}`;
+      document.getElementById("demo-title").textContent = cfg.name;
+
+      document.getElementById("demo-body").innerHTML = `
+        ${videoUrl ? `
+          <div class="segmented" style="margin-bottom:10px;">
+            <button type="button" id="demo-mode-anim" class="active">📐 Schéma biomécanique</button>
+            <button type="button" id="demo-mode-vid">🎬 Vidéo MP4</button>
+          </div>` : ""}
+
+        <div class="demo-stage" id="demo-anim-stage">
+          <div id="demo-phase-badge" class="demo-phase-badge">↓ Descente</div>
+          <div id="demo-svg-slot">${renderBiomechanicalSVG(cfg.family, 0, 0.2)}</div>
+          <div class="demo-controls">
+            <button type="button" id="demo-speed-btn" class="demo-ctrl-btn">1×</button>
+            <button type="button" id="demo-play-btn" class="demo-ctrl-btn">⏸ Pause</button>
+          </div>
+        </div>
+
+        ${videoUrl ? `
+          <div class="demo-stage hidden" id="demo-video-stage">
+            <video src="${escapeHtml(videoUrl)}" autoplay loop muted playsinline controls></video>
+          </div>` : ""}
+
+        ${spec.mode === "rep" ? `
+          <div class="demo-tempo-strip">
+            <div class="demo-t-seg" id="dt-0"><strong>${spec.ecc} s</strong><span>Descente</span></div>
+            <div class="demo-t-seg" id="dt-1"><strong>${spec.pLow} s</strong><span>Pause bas</span></div>
+            <div class="demo-t-seg" id="dt-2"><strong>${spec.conc} s</strong><span>Montée</span></div>
+            <div class="demo-t-seg" id="dt-3"><strong>${spec.pHigh} s</strong><span>Haut</span></div>
+          </div>` : `
+          <div class="info-box" style="margin-bottom:12px;">
+            <strong>Rythme cible :</strong> ${escapeHtml(cfg.tempo)} · ${escapeHtml(info.breath)}
+          </div>`}
+
+        <div class="card">
+          <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:var(--text-muted);margin-bottom:7px;">Muscles sollicités</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+            ${info.primary.map((m) => `<span class="badge green">● ${escapeHtml(m)}</span>`).join("")}
+            ${info.synergists.map((m) => `<span class="badge sky">${escapeHtml(m)}</span>`).join("")}
+          </div>
+          <div style="font-size:12.5px;color:var(--accent-blue);background:#F8FAFB;border-radius:10px;padding:9px 11px;">
+            <strong>Respiration :</strong> ${escapeHtml(info.breath)}
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:8px;">Exécution & points clés</h3>
+          <div class="info-box" style="margin-bottom:10px;"><strong>Spécifique à cette variante :</strong> ${escapeHtml(cfg.cue)}</div>
+          <ul class="demo-list">
+            ${info.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
+          </ul>
+          <div class="demo-avoid">
+            <div class="demo-avoid-title">⚠ Erreurs à éviter</div>
+            <ul>${info.avoid.map((a) => `<li>${escapeHtml(a)}</li>`).join("")}</ul>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById("demo-modal");
+      const sheet = document.getElementById("demo-sheet");
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      if (sheet) sheet.scrollTop = 0;
+
+      const playBtn = document.getElementById("demo-play-btn");
+      const speedBtn = document.getElementById("demo-speed-btn");
+      playBtn.onclick = () => {
+        demoAnim.paused = !demoAnim.paused;
+        demoAnim.lastTs = performance.now();
+        playBtn.textContent = demoAnim.paused ? "▶ Lire" : "⏸ Pause";
+      };
+      speedBtn.onclick = () => {
+        demoAnim.speed = demoAnim.speed === 1 ? 0.5 : 1;
+        speedBtn.textContent = demoAnim.speed === 1 ? "1×" : "0.5× Ralenti";
+      };
+
+      if (videoUrl) {
+        const bAnim = document.getElementById("demo-mode-anim");
+        const bVid = document.getElementById("demo-mode-vid");
+        const sAnim = document.getElementById("demo-anim-stage");
+        const sVid = document.getElementById("demo-video-stage");
+        bAnim.onclick = () => { bAnim.classList.add("active"); bVid.classList.remove("active"); sAnim.classList.remove("hidden"); sVid.classList.add("hidden"); };
+        bVid.onclick = () => { bVid.classList.add("active"); bAnim.classList.remove("active"); sVid.classList.remove("hidden"); sAnim.classList.add("hidden"); };
+      }
+
+      const totalSec = Math.max(1.1, spec.ecc + spec.pLow + spec.conc + spec.pHigh);
+      const svgSlot = document.getElementById("demo-svg-slot");
+      const badgeEl = document.getElementById("demo-phase-badge");
+
+      function tick(now) {
+        if (!document.getElementById("demo-modal") || document.getElementById("demo-modal").classList.contains("hidden")) {
+          stopDemoAnim(); return;
+        }
+        const dt = Math.min(0.1, (now - demoAnim.lastTs) / 1000);
+        demoAnim.lastTs = now;
+        if (!demoAnim.paused) demoAnim.elapsed = (demoAnim.elapsed + dt * demoAnim.speed) % totalSec;
+        const t = demoAnim.elapsed;
+
+        let progress = 0, phaseIdx = 0, badgeTxt = "", badgeCls = "demo-phase-badge", tension = 0.5;
+        if (spec.mode === "iso") {
+          progress = t / totalSec;
+          tension = 0.65 + 0.35 * Math.sin(progress * Math.PI * 2);
+          badgeTxt = progress < 0.5 ? "🌬️ Expiration active · Gainage" : "🧘 Inspiration contrôlée";
+          badgeCls = "demo-phase-badge";
+        } else if (spec.mode === "cardio") {
+          progress = t / totalSec;
+          tension = 0.8;
+          badgeTxt = "⚡ Cadence soutenue · " + cfg.tempo;
+          badgeCls = "demo-phase-badge conc";
+        } else {
+          if (t < spec.ecc) {
+            phaseIdx = 0; progress = easeInOut(t / spec.ecc); tension = 0.4 + 0.5 * progress;
+            badgeTxt = `↓ Descente contrôlée · ${(spec.ecc - t).toFixed(1)} s`;
+            badgeCls = "demo-phase-badge";
+          } else if (t < spec.ecc + spec.pLow) {
+            phaseIdx = 1; progress = 1; tension = 1;
+            badgeTxt = `⏸ Pause étirée · ${(spec.ecc + spec.pLow - t).toFixed(1)} s`;
+            badgeCls = "demo-phase-badge pause";
+          } else if (t < spec.ecc + spec.pLow + spec.conc) {
+            phaseIdx = 2; const u = (t - spec.ecc - spec.pLow) / spec.conc;
+            progress = 1 - easeInOut(u); tension = 1 - 0.35 * u;
+            badgeTxt = `↑ Montée dynamique · ${(spec.ecc + spec.pLow + spec.conc - t).toFixed(1)} s`;
+            badgeCls = "demo-phase-badge conc";
+          } else {
+            phaseIdx = 3; progress = 0; tension = 0.55;
+            badgeTxt = `⏸ Contraction haute · ${(totalSec - t).toFixed(1)} s`;
+            badgeCls = "demo-phase-badge pause";
+          }
+          for (let i = 0; i < 4; i++) {
+            const segEl = document.getElementById(`dt-${i}`);
+            if (segEl) segEl.classList.toggle("active", i === phaseIdx);
+          }
+        }
+
+        badgeEl.textContent = badgeTxt;
+        badgeEl.className = badgeCls;
+        svgSlot.innerHTML = renderBiomechanicalSVG(cfg.family, progress, tension);
+        demoAnim.raf = requestAnimationFrame(tick);
+      }
+      demoAnim.raf = requestAnimationFrame(tick);
+    }
+
+    function closeExerciseDemo() {
+      stopDemoAnim();
+      document.getElementById("demo-modal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    // =========================================================================
     // MODALE RÉGLAGES (PROFIL, PRÉFÉRENCES, RESET & LICENCE)
     // =========================================================================
     function openSettings() {
@@ -3256,6 +3906,8 @@
       document.getElementById("open-settings-btn").addEventListener("click", openSettings);
       document.getElementById("close-settings-btn").addEventListener("click", closeSettings);
       document.getElementById("settings-modal").addEventListener("click", (e) => { if (e.target.id === "settings-modal") closeSettings(); });
+      document.getElementById("close-demo-btn").addEventListener("click", closeExerciseDemo);
+      document.getElementById("demo-modal").addEventListener("click", (e) => { if (e.target.id === "demo-modal") closeExerciseDemo(); });
 
       if (localStorage.getItem(STORAGE_KEYS.licenseValid) === "true") bootAfterLicense();
       else showScreen("license");
