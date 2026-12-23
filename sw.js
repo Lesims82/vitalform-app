@@ -1,4 +1,4 @@
-const CACHE_NAME = "vitalform-pwa-v2";
+const CACHE_NAME = "vitalform-pwa-v3";
 const ASSETS = ["./", "./index.html"];
 
 self.addEventListener("install", (event) => {
