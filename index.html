@@ -125,22 +125,36 @@
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .icon-btn:hover { background: var(--surface-soft); }
-    .main-content { flex: 1; padding: 14px 14px calc(var(--nav-height) + 22px); }
+    .main-content { flex: 1; padding: 14px 14px calc(var(--nav-height) + 34px); }
+    .tab-panel { animation: tabSlideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes tabSlideUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     /* Tableau de bord & Macros */
-    .hero-kcal { background: linear-gradient(135deg, #065F46 0%, #059669 65%, #10B981 100%); color: #fff; border: none; }
+    .hero-kcal {
+      background: linear-gradient(135deg, #064E3B 0%, #059669 60%, #14B8A6 100%);
+      color: #fff; border: none; position: relative; overflow: hidden;
+      box-shadow: 0 10px 26px rgba(5, 150, 105, 0.24);
+    }
+    .hero-kcal::after {
+      content: ""; position: absolute; right: -36px; top: -36px; width: 140px; height: 140px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.18), transparent 70%); pointer-events: none;
+    }
     .hero-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.9; font-weight: 600; }
     .hero-value { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; margin: 4px 0 8px; line-height: 1.1; }
     .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; }
-    .hero-pill { background: rgba(255, 255, 255, 0.16); padding: 4px 9px; border-radius: 999px; font-weight: 600; }
+    .hero-pill { background: rgba(255, 255, 255, 0.18); padding: 4px 10px; border-radius: 999px; font-weight: 600; backdrop-filter: blur(4px); }
 
     .macro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
     .macro-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
-      padding: 12px 10px; text-align: center; box-shadow: var(--shadow-sm);
+      padding: 13px 10px 11px; text-align: center; box-shadow: var(--shadow-sm);
+      border-top: 3.5px solid var(--primary); position: relative;
     }
+    .macro-card.c { border-top-color: #0284C7; }
+    .macro-card.f { border-top-color: #D97706; }
     .m-val { font-size: 20px; font-weight: 800; color: var(--text); }
     .m-lbl { font-size: 12px; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
+    .m-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 3px; font-weight: 600; opacity: 0.85; }
     .m-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
     .dot-p { background: #059669; } .dot-c { background: #0284C7; } .dot-f { background: #D97706; }
 
@@ -176,13 +190,17 @@
     .switch input:checked + .slider { background: var(--primary); }
     .switch input:checked + .slider:before { transform: translateX(19px); }
 
-    .day-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 12px; }
+    .day-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 12px; }
     .day-pill {
-      border: 1px solid var(--border); background: var(--surface); border-radius: 11px; padding: 8px 2px;
+      border: 1px solid var(--border); background: var(--surface); border-radius: 13px; padding: 9px 2px;
       text-align: center; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 700; color: var(--text-muted);
+      box-shadow: var(--shadow-sm); transition: all 0.18s ease;
     }
-    .day-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .day-dot { display: block; width: 5px; height: 5px; border-radius: 50%; margin: 4px auto 0; background: transparent; }
+    .day-pill.active {
+      background: linear-gradient(135deg, #059669, #0D9488); border-color: transparent; color: #fff;
+      box-shadow: 0 5px 14px rgba(5, 150, 105, 0.28); transform: translateY(-1px);
+    }
+    .day-dot { display: block; width: 6px; height: 6px; border-radius: 50%; margin: 4px auto 0; background: transparent; }
     .day-pill.done .day-dot { background: #10B981; }
     .day-pill.active.done .day-dot { background: #A7F3D0; }
 
@@ -191,7 +209,20 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
       padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow-sm);
     }
+    .meal-card { border-left: 4px solid var(--primary); }
+    .meal-card.slot-breakfast { border-left-color: #F59E0B; }
+    .meal-card.slot-lunch { border-left-color: #059669; }
+    .meal-card.slot-snack { border-left-color: #0284C7; }
+    .meal-card.slot-dinner { border-left-color: #4F46E5; }
     .meal-card.checked, .workout-card.done { border-color: var(--primary-border); background: #FAFFFD; }
+    .nutri-hero {
+      background: linear-gradient(135deg, #065F46 0%, #0D9488 100%); color: #fff; border: none;
+      padding: 15px 16px; box-shadow: 0 8px 22px rgba(13, 148, 136, 0.22);
+    }
+    .nutri-hero .progress-head { color: rgba(255,255,255,0.92); }
+    .nutri-hero .progress-track { background: rgba(255,255,255,0.2); }
+    .nutri-hero .progress-fill { background: #6EE7B7; }
+    .nutri-hero .progress-fill.sky { background: #7DD3FC; }
     .meal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .meal-slot { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); margin-bottom: 3px; }
     .meal-name { font-size: 15.5px; font-weight: 700; margin: 0; color: var(--text); }
@@ -251,31 +282,49 @@
       cursor: pointer; font-family: inherit; color: inherit;
     }
     .perf-box {
-      background: #F8FAFB; border: 1px solid #E5ECEA; border-radius: 11px; padding: 9px 10px;
+      background: #F8FAFB; border: 1px solid #E5ECEA; border-radius: 12px; padding: 10px;
     }
     .perf-prev {
       display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      font-size: 11.5px; color: var(--text-muted); margin-bottom: 7px; flex-wrap: wrap;
+      font-size: 11.5px; color: var(--text-muted); margin-bottom: 8px; flex-wrap: wrap;
     }
     .pr-badge {
       background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A;
       font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
     }
-    .perf-inputs { display: grid; grid-template-columns: 1fr 1fr 0.75fr auto; gap: 6px; align-items: end; }
-    .perf-inputs label { display: block; font-size: 10.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 3px; }
-    .perf-inputs input {
-      padding: 7px 7px; font-size: 13.5px; font-weight: 700; border-radius: 8px; text-align: center;
+    .sets-header {
+      display: grid; grid-template-columns: 36px 1fr 1fr 38px; gap: 6px;
+      font-size: 10.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;
+      padding: 0 2px 4px; text-align: center;
     }
-    .btn-log {
-      background: var(--primary); color: #fff; border: none; border-radius: 8px;
-      padding: 8px 10px; font-size: 12px; font-weight: 700; font-family: inherit; cursor: pointer; white-space: nowrap;
+    .set-row {
+      display: grid; grid-template-columns: 36px 1fr 1fr 38px; gap: 6px; align-items: center;
+      padding: 4px 2px; border-radius: 9px; transition: background 0.16s;
     }
-    .btn-log.saved { background: #065F46; }
+    .set-row.done { background: #ECFDF5; }
+    .set-num {
+      font-size: 11.5px; font-weight: 800; color: var(--accent-blue); background: #E9EFF1;
+      border-radius: 7px; padding: 6px 0; text-align: center;
+    }
+    .set-row.done .set-num { background: #A7F3D0; color: #065F46; }
+    .set-row input {
+      padding: 7px 5px; font-size: 13.5px; font-weight: 700; border-radius: 8px; text-align: center;
+      background: #fff;
+    }
+    .set-check-btn {
+      width: 34px; height: 34px; border-radius: 9px; border: 1.5px solid #CBD5E1; background: #fff;
+      color: #64748B; font-size: 14px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s;
+    }
+    .set-check-btn.done { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 3px 8px rgba(5,150,105,0.25); }
+    .sets-footer { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .xp-track { height: 6px; background: rgba(255,255,255,0.16); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .xp-fill { height: 100%; background: linear-gradient(90deg, #34D399, #A7F3D0); border-radius: 999px; transition: width 0.3s ease; }
 
     .rest-timer-bar {
-      position: fixed; bottom: calc(var(--nav-height) + 8px); left: 50%; transform: translateX(-50%);
+      position: fixed; bottom: calc(var(--nav-height) + 18px); left: 50%; transform: translateX(-50%);
       width: calc(100% - 24px); max-width: 456px; background: #0F172A; color: #fff;
-      border-radius: 15px; padding: 10px 13px; z-index: 55; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.32);
+      border-radius: 16px; padding: 10px 13px; z-index: 55; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.34);
     }
     .rest-timer-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .rest-timer-time { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; color: #34D399; }
@@ -287,11 +336,14 @@
     .rest-timer-track { height: 5px; background: rgba(255,255,255,0.15); border-radius: 999px; overflow: hidden; margin-top: 8px; }
     .rest-timer-fill { height: 100%; background: #10B981; transition: width 0.3s linear; }
 
-    .budget-banner { background: linear-gradient(135deg, #1E293B, #334155); color: #fff; border: none; }
+    .budget-banner {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 55%, #0F766E 100%);
+      color: #fff; border: none; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+    }
     .budget-total { font-size: 30px; font-weight: 800; margin: 4px 0; }
     .aisle-title {
-      font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
-      color: var(--primary); margin: 0 0 8px; display: flex; justify-content: space-between;
+      font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--primary); margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center;
     }
     .shop-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid #EEF2F1; cursor: pointer; }
     .shop-item:first-of-type { border-top: none; }
@@ -311,19 +363,29 @@
     .weight-table th, .weight-table td { text-align: left; padding: 7px 6px; border-bottom: 1px solid #EEF2F1; }
     .weight-table th { color: var(--text-muted); font-size: 11.5px; text-transform: uppercase; }
 
-    /* Navigation basse, Modale & Toast */
+    /* Navigation basse flottante (Dock moderne), Modale & Toast */
     .bottom-nav {
-      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px;
-      height: var(--nav-height); background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 6px env(safe-area-inset-bottom, 6px); z-index: 40;
+      position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 20px); max-width: 460px; height: 66px;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(203, 213, 225, 0.7); border-radius: 22px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.05);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px; z-index: 40;
     }
     .nav-btn {
-      border: none; background: transparent; color: var(--text-muted); font-family: inherit;
+      border: none; background: transparent; color: #64748B; font-family: inherit;
       font-size: 11px; font-weight: 700; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 4px; cursor: pointer; border-radius: 12px;
+      align-items: center; justify-content: center; gap: 3px; cursor: pointer;
+      border-radius: 16px; position: relative; transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .nav-btn.active { color: var(--primary); background: var(--primary-light); }
+    .nav-btn svg { transition: transform 0.2s ease; }
+    .nav-btn:hover:not(.active) { background: #F1F5F9; color: var(--text); }
+    .nav-btn.active {
+      color: #fff; background: linear-gradient(135deg, #059669 0%, #0D9488 100%);
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.32); transform: translateY(-1px);
+    }
+    .nav-btn.active svg { transform: scale(1.08); }
+    .brand-logo-img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
     .modal-sheet {
@@ -526,6 +588,7 @@
     // =========================================================================
     const APP_CONFIG = {
       brandName: "VitalForm", // Nom de marque neutre modifiable
+      customLogoDataUrl: "",  // Remplir avec un Data URL / chemin d'image pour remplacer le logo
       polarApiUrl: "https://api.polar.sh/v1/customer-portal/license-keys/validate",
       polarOrgId: "MON_ORG_ID_POLAR",           // Remplacer par votre organization_id Polar
       polarCheckoutUrl: "MON_LIEN_PAIEMENT_POLAR", // Remplacer par votre lien de paiement Polar
@@ -1201,47 +1264,75 @@
       return { variant: exoObj.variants[idx], idx, oKey };
     }
 
-    function getPerfHistoryStats(exoName, currentKey) {
-      let bestScore = -1, bestLog = null, lastLog = null;
-      Object.entries(state.perfLogs).forEach(([k, log]) => {
-        if (!log || log.exoName !== exoName) return;
-        const w = Number(log.weight) || 0, r = Number(log.reps) || 0;
-        const score = w > 0 ? w * r : r;
-        if (k !== currentKey) {
-          if (score > bestScore) { bestScore = score; bestLog = log; }
-          if (!lastLog || (log.ts || 0) > (lastLog.ts || 0)) lastLog = log;
+    function normalizeLogSets(log, defaultCount) {
+      if (log && Array.isArray(log.sets) && log.sets.length) {
+        return log.sets.map((s) => ({ w: s.w === "" || s.w === undefined ? "" : Number(s.w), r: s.r === "" || s.r === undefined ? "" : Number(s.r), done: !!s.done }));
+      }
+      if (log && (log.reps || log.weight)) {
+        const count = Math.max(1, Number(log.sets) || defaultCount || 3);
+        return Array.from({ length: count }, () => ({ w: Number(log.weight) || 0, r: Number(log.reps) || 0, done: true }));
+      }
+      return Array.from({ length: Math.max(1, defaultCount || 3) }, () => ({ w: "", r: "", done: false }));
+    }
+
+    function getLogMetrics(log) {
+      if (!log) return { tonnage: 0, bestSetScore: 0, doneSets: 0, summary: "" };
+      const list = normalizeLogSets(log, 1);
+      let tonnage = 0, bestSetScore = 0, doneSets = 0;
+      const parts = [];
+      list.forEach((s, idx) => {
+        const w = Number(s.w) || 0, r = Number(s.r) || 0;
+        if (s.done && r > 0) {
+          doneSets++;
+          tonnage += Math.round(w * r);
+          const sc = w > 0 ? w * r : r;
+          if (sc > bestSetScore) bestSetScore = sc;
+          parts.push(`S${idx + 1} ${w > 0 ? w + "×" + r : r + "r"}`);
         }
       });
-      return { bestScore, bestLog, lastLog };
+      return { tonnage, bestSetScore, doneSets, summary: parts.slice(0, 4).join(" · ") };
+    }
+
+    function getPerfHistoryStats(exoName, currentKey) {
+      let bestScore = -1, lastLog = null;
+      Object.entries(state.perfLogs).forEach(([k, log]) => {
+        if (!log || log.exoName !== exoName || k === currentKey) return;
+        const m = getLogMetrics(log);
+        if (m.bestSetScore > bestScore) bestScore = m.bestSetScore;
+        if (m.doneSets > 0 && (!lastLog || (log.ts || 0) > (lastLog.ts || 0))) lastLog = log;
+      });
+      return { bestScore, lastLog, lastSummary: lastLog ? getLogMetrics(lastLog).summary : "" };
     }
 
     function computeSportGamification(weekNum) {
-      let weekTonnage = 0, totalTonnage = 0, prCount = 0;
+      let weekTonnage = 0, totalTonnage = 0, prCount = 0, totalDoneSets = 0;
       const bestByExo = {};
       const entries = Object.entries(state.perfLogs).sort((a, b) => (a[1].ts || 0) - (b[1].ts || 0));
       entries.forEach(([k, log]) => {
         if (!log) return;
-        const w = Number(log.weight) || 0, r = Number(log.reps) || 0, s = Number(log.sets) || 1;
-        const ton = Math.round(w * r * s);
-        totalTonnage += ton;
-        if (k.startsWith(`w${weekNum}_`)) weekTonnage += ton;
-        const score = w > 0 ? w * r : r;
-        if (score > 0) {
-          if (bestByExo[log.exoName] !== undefined && score > bestByExo[log.exoName]) prCount++;
-          if (bestByExo[log.exoName] === undefined || score > bestByExo[log.exoName]) bestByExo[log.exoName] = score;
+        const m = getLogMetrics(log);
+        totalTonnage += m.tonnage;
+        totalDoneSets += m.doneSets;
+        if (k.startsWith(`w${weekNum}_`)) weekTonnage += m.tonnage;
+        if (m.bestSetScore > 0) {
+          if (bestByExo[log.exoName] !== undefined && m.bestSetScore > bestByExo[log.exoName]) prCount++;
+          if (bestByExo[log.exoName] === undefined || m.bestSetScore > bestByExo[log.exoName]) bestByExo[log.exoName] = m.bestSetScore;
         }
       });
       const totalSessionsDone = Object.values(state.workoutChecks).filter(Boolean).length;
-      const xp = totalSessionsDone * 100 + Object.keys(state.perfLogs).length * 20 + prCount * 50;
+      const xp = totalSessionsDone * 100 + totalDoneSets * 10 + prCount * 50;
       const level = Math.floor(xp / 250) + 1;
+      const xpInLevel = xp % 250;
+      const xpPct = Math.round((xpInLevel / 250) * 100);
       const ranks = ["Débutant motivé", "Régulier", "Athlète en progression", "Confirmé", "Force tranquille", "Expert"];
       const rank = ranks[Math.min(ranks.length - 1, level - 1)];
       const badges = [];
       if (totalSessionsDone >= 1) badges.push("🔥 Lancé");
+      if (totalDoneSets >= 12) badges.push(`⚡ ${totalDoneSets} séries validées`);
       if (prCount >= 1) badges.push(`🏆 ${prCount} PR battu${prCount > 1 ? "s" : ""}`);
-      if (totalTonnage >= 5000) badges.push(`💪 ${Math.round(totalTonnage / 1000)} t cumulées`);
+      if (totalTonnage >= 5000) badges.push(`💪 ${(totalTonnage / 1000).toFixed(1).replace(".", ",")} t cumulées`);
       if (totalSessionsDone >= 6) badges.push("⭐ Régularité");
-      return { weekTonnage, totalTonnage, prCount, totalSessionsDone, level, rank, xp, badges };
+      return { weekTonnage, totalTonnage, prCount, totalSessionsDone, totalDoneSets, level, xpInLevel, xpPct, rank, xp, badges };
     }
 
     // =========================================================================
@@ -1382,9 +1473,9 @@
         </div>
 
         <div class="macro-grid">
-          <div class="macro-card"><div class="m-val">${plan.proteinG} g</div><div class="m-lbl"><span class="m-dot dot-p"></span>Protéines</div></div>
-          <div class="macro-card"><div class="m-val">${plan.carbsG} g</div><div class="m-lbl"><span class="m-dot dot-c"></span>Glucides</div></div>
-          <div class="macro-card"><div class="m-val">${plan.fatG} g</div><div class="m-lbl"><span class="m-dot dot-f"></span>Lipides</div></div>
+          <div class="macro-card"><div class="m-val">${plan.proteinG} g</div><div class="m-lbl"><span class="m-dot dot-p"></span>Protéines</div><div class="m-sub">${Math.round((plan.proteinG * 400) / plan.targetKcal)}% kcal</div></div>
+          <div class="macro-card c"><div class="m-val">${plan.carbsG} g</div><div class="m-lbl"><span class="m-dot dot-c"></span>Glucides</div><div class="m-sub">${Math.round((plan.carbsG * 400) / plan.targetKcal)}% kcal</div></div>
+          <div class="macro-card f"><div class="m-val">${plan.fatG} g</div><div class="m-lbl"><span class="m-dot dot-f"></span>Lipides</div><div class="m-sub">${Math.round((plan.fatG * 900) / plan.targetKcal)}% kcal</div></div>
         </div>
 
         <div class="card">
@@ -1540,27 +1631,29 @@
         </div>
         <div class="day-strip">${dayButtons}</div>
 
-        <div class="card" style="padding:14px 15px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <strong style="font-size:14.5px;">${DAYS_FULL[state.selectedDay]} · Semaine ${state.selectedWeek}</strong>
-            <span class="badge green">Menu : ${plannedKcal} kcal · ${plannedProt} g P</span>
+        <div class="card nutri-hero">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;">
+            <strong style="font-size:15px;">${DAYS_FULL[state.selectedDay]} · Semaine ${state.selectedWeek}</strong>
+            <span class="hero-pill">${plannedKcal} kcal · ${plannedProt} g P</span>
           </div>
-          <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">${escapeHtml(plan.phaseNote)}</div>
+          <div style="font-size:12px;opacity:0.9;margin-bottom:10px;">${escapeHtml(plan.phaseNote)}</div>
           <div class="progress-row">
-            <div class="progress-head"><span>Validé : Calories</span><span>${consumedKcal} / ${plan.targetKcal} kcal</span></div>
+            <div class="progress-head"><span>Validé : Calories</span><span>${consumedKcal} / ${plan.targetKcal} kcal (${kcalPct}%)</span></div>
             <div class="progress-track"><div class="progress-fill" style="width:${kcalPct}%"></div></div>
           </div>
           <div class="progress-row">
-            <div class="progress-head"><span>Validé : Protéines</span><span>${consumedProt} / ${plan.proteinG} g</span></div>
+            <div class="progress-head"><span>Validé : Protéines</span><span>${consumedProt} / ${plan.proteinG} g (${protPct}%)</span></div>
             <div class="progress-track"><div class="progress-fill sky" style="width:${protPct}%"></div></div>
           </div>
         </div>
 
-        ${mealsData.map(({ slot, meal, stats, cKey, checked }) => `
-          <article class="meal-card ${checked ? "checked" : ""}">
+        ${mealsData.map(({ slot, meal, stats, cKey, checked }) => {
+          const slotIcons = { breakfast: "☀️", lunch: "🥗", snack: "🍎", dinner: "🌙" };
+          return `
+          <article class="meal-card slot-${slot.key} ${checked ? "checked" : ""}">
             <div class="meal-top">
               <div>
-                <div class="meal-slot">${slot.label} · ${escapeHtml(meal.prep)}</div>
+                <div class="meal-slot">${slotIcons[slot.key] || ""} ${slot.label} · ${escapeHtml(meal.prep)}</div>
                 <h3 class="meal-name">${escapeHtml(meal.name)}</h3>
               </div>
               <button type="button" class="meal-check ${checked ? "checked" : ""}" data-check-meal="${cKey}" aria-label="Valider ce repas">
@@ -1582,7 +1675,8 @@
               <span style="font-size:12px;color:${checked ? "var(--primary)" : "var(--text-muted)"};font-weight:600;">${checked ? "Repas validé" : "À consommer"}</span>
             </div>
           </article>
-        `).join("")}
+        `;
+        }).join("")}
       `;
 
       document.getElementById("nutri-week-select").onchange = (e) => { state.selectedWeek = Number(e.target.value); renderNutrition(); };
@@ -1642,11 +1736,13 @@
         <div class="card sport-hero">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <div>
-              <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;opacity:0.8;font-weight:700;">Niveau ${gamif.level} · ${escapeHtml(gamif.rank)}</div>
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;opacity:0.85;font-weight:700;">Niveau ${gamif.level} · ${escapeHtml(gamif.rank)}</div>
               <div style="font-size:19px;font-weight:800;margin-top:2px;">Carnet d'entraînement</div>
             </div>
             <span class="hero-pill">${gamif.xp} XP</span>
           </div>
+          <div class="xp-track"><div class="xp-fill" style="width:${gamif.xpPct}%"></div></div>
+          <div style="font-size:10.5px;opacity:0.78;margin-top:4px;">${gamif.xpInLevel} / 250 XP vers le niveau ${gamif.level + 1}</div>
           <div class="sport-kpi-grid">
             <div class="sport-kpi"><strong>${gamif.weekTonnage.toLocaleString("fr-FR")} kg</strong><span>Tonnage sem. ${state.selectedWeek}</span></div>
             <div class="sport-kpi"><strong>🏆 ${gamif.prCount}</strong><span>Records (PR)</span></div>
@@ -1694,20 +1790,21 @@
           const isDone = !!state.workoutChecks[wKey];
           const isOpen = state.openSessionKey === wKey;
 
-          let sessionTonnage = 0, loggedCount = 0;
-          session.exercises.forEach((_, eIdx) => {
+          let sessionTonnage = 0, loggedSetsTotal = 0, targetSetsTotal = 0;
+          session.exercises.forEach((ex, eIdx) => {
             const log = state.perfLogs[`${wKey}_e${eIdx}`];
-            if (log) {
-              loggedCount++;
-              sessionTonnage += Math.round((Number(log.weight) || 0) * (Number(log.reps) || 0) * (Number(log.sets) || 1));
-            }
+            const setsArr = normalizeLogSets(log, ex.sets);
+            targetSetsTotal += setsArr.length;
+            const m = getLogMetrics(log);
+            loggedSetsTotal += m.doneSets;
+            sessionTonnage += m.tonnage;
           });
 
           return `
             <article class="workout-card ${isDone ? "done" : ""}">
               <div class="meal-top">
                 <button type="button" class="session-toggle" data-toggle-session="${wKey}">
-                  <div class="meal-slot">${escapeHtml(session.day)} · ~${escapeHtml(session.duration)} · ${loggedCount}/${session.exercises.length} notés${sessionTonnage > 0 ? ` · ${sessionTonnage.toLocaleString("fr-FR")} kg` : ""}</div>
+                  <div class="meal-slot">${escapeHtml(session.day)} · ~${escapeHtml(session.duration)} · ${loggedSetsTotal}/${targetSetsTotal} séries${sessionTonnage > 0 ? ` · ${sessionTonnage.toLocaleString("fr-FR")} kg` : ""}</div>
                   <h3 class="meal-name">${isOpen ? "▾ " : "▸ "}${escapeHtml(session.title)}</h3>
                 </button>
                 <button type="button" class="meal-check ${isDone ? "checked" : ""}" data-check-workout="${wKey}" aria-label="Valider cette séance">
@@ -1722,13 +1819,11 @@
                     const pKey = `${wKey}_e${eIdx}`;
                     const saved = state.perfLogs[pKey] || null;
                     const hist = getPerfHistoryStats(variant.name, pKey);
-
-                    const curW = saved ? saved.weight : (hist.lastLog ? hist.lastLog.weight : "");
-                    const curR = saved ? saved.reps : (hist.lastLog ? hist.lastLog.reps : "");
-                    const curS = saved ? saved.sets : ex.sets;
-                    const curScore = saved ? ((Number(saved.weight) || 0) > 0 ? Number(saved.weight) * Number(saved.reps) : Number(saved.reps)) : 0;
-                    const isPR = saved && hist.bestScore > 0 && curScore > hist.bestScore;
-                    const exoTon = saved ? Math.round((Number(saved.weight) || 0) * (Number(saved.reps) || 0) * (Number(saved.sets) || 1)) : 0;
+                    const prevSets = hist.lastLog ? normalizeLogSets(hist.lastLog, ex.sets) : [];
+                    const setList = normalizeLogSets(saved, ex.sets);
+                    const curMetrics = getLogMetrics(saved);
+                    const isPR = curMetrics.bestSetScore > 0 && hist.bestScore > 0 && curMetrics.bestSetScore > hist.bestScore;
+                    const repPlaceholder = String(ex.reps).split("-")[0];
 
                     return `
                       <li class="exo-item">
@@ -1745,23 +1840,34 @@
 
                         <div class="perf-box">
                           <div class="perf-prev">
-                            <span>${hist.lastLog ? `Dernière perf : <strong>${hist.lastLog.weight} kg × ${hist.lastLog.reps}</strong>` : "Notez votre charge & reps pour suivre vos records"}</span>
-                            ${isPR ? `<span class="pr-badge">🏆 Nouveau record !</span>` : (exoTon > 0 ? `<span style="font-weight:700;color:var(--primary);">${exoTon.toLocaleString("fr-FR")} kg</span>` : "")}
+                            <span>${hist.lastSummary ? `Dernière fois : <strong>${escapeHtml(hist.lastSummary)}</strong>` : "Notez chaque série indépendamment (poids & reps)"}</span>
+                            ${isPR ? `<span class="pr-badge">🏆 Nouveau record !</span>` : (curMetrics.tonnage > 0 ? `<span style="font-weight:700;color:var(--primary);">${curMetrics.tonnage.toLocaleString("fr-FR")} kg</span>` : "")}
                           </div>
-                          <div class="perf-inputs">
-                            <div>
-                              <label for="w_${pKey}">Poids (kg)</label>
-                              <input id="w_${pKey}" type="number" step="0.5" min="0" max="500" placeholder="0" value="${curW}" />
+
+                          <div class="sets-header">
+                            <span>Série</span><span>Poids (kg)</span><span>Reps</span><span>OK</span>
+                          </div>
+
+                          ${setList.map((st, idx) => {
+                            const prevSt = prevSets[idx] || prevSets[prevSets.length - 1] || null;
+                            const phW = prevSt && prevSt.w !== "" ? prevSt.w : "0";
+                            const phR = prevSt && prevSt.r !== "" ? prevSt.r : repPlaceholder;
+                            return `
+                              <div class="set-row ${st.done ? "done" : ""}">
+                                <span class="set-num">S${idx + 1}</span>
+                                <input type="number" step="0.5" min="0" max="500" placeholder="${escapeHtml(String(phW))}" value="${st.w}" data-set-input="w" data-pkey="${pKey}" data-sidx="${idx}" data-exo-name="${escapeHtml(variant.name)}" data-def-sets="${ex.sets}" aria-label="Poids série ${idx + 1}" />
+                                <input type="number" step="1" min="1" max="200" placeholder="${escapeHtml(String(phR))}" value="${st.r}" data-set-input="r" data-pkey="${pKey}" data-sidx="${idx}" data-exo-name="${escapeHtml(variant.name)}" data-def-sets="${ex.sets}" aria-label="Reps série ${idx + 1}" />
+                                <button type="button" class="set-check-btn ${st.done ? "done" : ""}" data-toggle-set="${pKey}" data-sidx="${idx}" data-exo-name="${escapeHtml(variant.name)}" data-def-sets="${ex.sets}" data-rest-sec="${ex.restSec}" aria-label="Valider série ${idx + 1}">✓</button>
+                              </div>`;
+                          }).join("")}
+
+                          <div class="sets-footer">
+                            <div style="display:flex;gap:5px;">
+                              <button type="button" class="btn-mini" data-copy-s1="${pKey}" data-exo-name="${escapeHtml(variant.name)}" data-def-sets="${ex.sets}">📋 Copier S1</button>
+                              <button type="button" class="btn-mini" data-add-set="${pKey}" data-exo-name="${escapeHtml(variant.name)}" data-def-sets="${ex.sets}">+ Série</button>
+                              ${setList.length > 1 ? `<button type="button" class="btn-mini" data-del-set="${pKey}" data-exo-name="${escapeHtml(variant.name)}" data-def-sets="${ex.sets}">−</button>` : ""}
                             </div>
-                            <div>
-                              <label for="r_${pKey}">Reps</label>
-                              <input id="r_${pKey}" type="number" step="1" min="1" max="200" placeholder="${escapeHtml(String(ex.reps).split('-')[0])}" value="${curR}" />
-                            </div>
-                            <div>
-                              <label for="s_${pKey}">Séries</label>
-                              <input id="s_${pKey}" type="number" step="1" min="1" max="20" value="${curS}" />
-                            </div>
-                            <button type="button" class="btn-log ${saved ? "saved" : ""}" data-save-perf="${pKey}" data-exo-name="${escapeHtml(variant.name)}">${saved ? "✓ Sauvé" : "Noter"}</button>
+                            <span style="font-size:11px;color:var(--text-muted);font-weight:600;">${curMetrics.doneSets}/${setList.length} validées</span>
                           </div>
                         </div>
                       </li>`;
@@ -1771,6 +1877,14 @@
             </article>`;
         }).join("")}
       `;
+
+      function ensureExoLog(pKey, exoName, defSets) {
+        const cur = state.perfLogs[pKey];
+        const sets = normalizeLogSets(cur, defSets);
+        const log = { exoName, ts: Date.now(), sets };
+        state.perfLogs[pKey] = log;
+        return log;
+      }
 
       document.getElementById("sport-week-select").onchange = (e) => {
         state.selectedWeek = Number(e.target.value);
@@ -1818,24 +1932,95 @@
       el.querySelectorAll("[data-start-timer]").forEach((btn) => {
         btn.onclick = () => startRestTimer(btn.getAttribute("data-start-timer"), btn.getAttribute("data-timer-label"));
       });
-      el.querySelectorAll("[data-save-perf]").forEach((btn) => {
+      el.querySelectorAll("[data-set-input]").forEach((inp) => {
+        inp.onchange = () => {
+          const field = inp.getAttribute("data-set-input");
+          const pKey = inp.getAttribute("data-pkey");
+          const sIdx = Number(inp.getAttribute("data-sidx"));
+          const exoName = inp.getAttribute("data-exo-name");
+          const defSets = Number(inp.getAttribute("data-def-sets")) || 3;
+          const log = ensureExoLog(pKey, exoName, defSets);
+          const num = parseFloat(inp.value);
+          log.sets[sIdx][field] = isNaN(num) ? "" : Math.max(0, num);
+          saveJSON(STORAGE_KEYS.perfLogs, state.perfLogs);
+        };
+      });
+      el.querySelectorAll("[data-toggle-set]").forEach((btn) => {
         btn.onclick = () => {
-          const pKey = btn.getAttribute("data-save-perf");
+          const pKey = btn.getAttribute("data-toggle-set");
+          const sIdx = Number(btn.getAttribute("data-sidx"));
           const exoName = btn.getAttribute("data-exo-name");
-          const wVal = parseFloat(document.getElementById(`w_${pKey}`).value);
-          const rVal = parseInt(document.getElementById(`r_${pKey}`).value, 10);
-          const sVal = parseInt(document.getElementById(`s_${pKey}`).value, 10) || 1;
-          const weight = isNaN(wVal) ? 0 : Math.max(0, wVal);
-          if (isNaN(rVal) || rVal <= 0) return showToast("Indiquez le nombre de répétitions réalisées");
+          const defSets = Number(btn.getAttribute("data-def-sets")) || 3;
+          const restSec = Number(btn.getAttribute("data-rest-sec")) || 60;
+          const row = btn.closest(".set-row");
+          const wInp = row.querySelector('[data-set-input="w"]');
+          const rInp = row.querySelector('[data-set-input="r"]');
+          const log = ensureExoLog(pKey, exoName, defSets);
+
+          const wRaw = parseFloat(wInp.value);
+          const rRaw = parseInt(rInp.value, 10);
+          const wFallback = parseFloat(wInp.placeholder);
+          const rFallback = parseInt(rInp.placeholder, 10);
+
+          const nextDone = !log.sets[sIdx].done;
+          if (nextDone) {
+            log.sets[sIdx].w = isNaN(wRaw) ? (isNaN(wFallback) ? 0 : wFallback) : Math.max(0, wRaw);
+            log.sets[sIdx].r = isNaN(rRaw) ? (isNaN(rFallback) ? 10 : rFallback) : Math.max(1, rRaw);
+          }
+          log.sets[sIdx].done = nextDone;
+          saveJSON(STORAGE_KEYS.perfLogs, state.perfLogs);
 
           const hist = getPerfHistoryStats(exoName, pKey);
-          const score = weight > 0 ? weight * rVal : rVal;
-          const beatPR = hist.bestScore > 0 && score > hist.bestScore;
+          const sc = log.sets[sIdx].w > 0 ? log.sets[sIdx].w * log.sets[sIdx].r : log.sets[sIdx].r;
+          const beatPR = nextDone && hist.bestScore > 0 && sc > hist.bestScore;
 
-          state.perfLogs[pKey] = { weight, reps: rVal, sets: sVal, exoName, ts: Date.now() };
+          renderSport();
+          if (nextDone) {
+            startRestTimer(restSec, `${exoName} · S${sIdx + 1}`);
+            showToast(beatPR ? `🏆 Nouveau record sur S${sIdx + 1} !` : `✓ Série ${sIdx + 1} validée · Repos lancé`);
+          }
+        };
+      });
+      el.querySelectorAll("[data-copy-s1]").forEach((btn) => {
+        btn.onclick = () => {
+          const pKey = btn.getAttribute("data-copy-s1");
+          const exoName = btn.getAttribute("data-exo-name");
+          const defSets = Number(btn.getAttribute("data-def-sets")) || 3;
+          const log = ensureExoLog(pKey, exoName, defSets);
+          const s1 = log.sets[0];
+          if (s1.w === "" && s1.r === "") return showToast("Renseignez d'abord la Série 1");
+          for (let i = 1; i < log.sets.length; i++) {
+            log.sets[i].w = s1.w;
+            log.sets[i].r = s1.r;
+          }
           saveJSON(STORAGE_KEYS.perfLogs, state.perfLogs);
           renderSport();
-          showToast(beatPR ? "🏆 Nouveau record personnel enregistré ! +50 XP" : "Performance enregistrée (+20 XP)");
+          showToast("Valeurs de S1 copiées sur toutes les séries");
+        };
+      });
+      el.querySelectorAll("[data-add-set]").forEach((btn) => {
+        btn.onclick = () => {
+          const pKey = btn.getAttribute("data-add-set");
+          const exoName = btn.getAttribute("data-exo-name");
+          const defSets = Number(btn.getAttribute("data-def-sets")) || 3;
+          const log = ensureExoLog(pKey, exoName, defSets);
+          if (log.sets.length >= 10) return;
+          const last = log.sets[log.sets.length - 1] || { w: "", r: "" };
+          log.sets.push({ w: last.w, r: last.r, done: false });
+          saveJSON(STORAGE_KEYS.perfLogs, state.perfLogs);
+          renderSport();
+        };
+      });
+      el.querySelectorAll("[data-del-set]").forEach((btn) => {
+        btn.onclick = () => {
+          const pKey = btn.getAttribute("data-del-set");
+          const exoName = btn.getAttribute("data-exo-name");
+          const defSets = Number(btn.getAttribute("data-def-sets")) || 3;
+          const log = ensureExoLog(pKey, exoName, defSets);
+          if (log.sets.length <= 1) return;
+          log.sets.pop();
+          saveJSON(STORAGE_KEYS.perfLogs, state.perfLogs);
+          renderSport();
         };
       });
     }
@@ -1871,14 +2056,16 @@
             <span>Soit ~${formatEuro(grandTotal / 7)} / jour</span>
             <span>${checkedItems}/${totalItems} articles dans le panier</span>
           </div>
+          <div class="xp-track"><div class="xp-fill" style="width:${totalItems ? Math.round((checkedItems / totalItems) * 100) : 0}%"></div></div>
         </div>
         ${AISLES.map((aisle) => {
           const list = byAisle[aisle];
           if (!list.length) return "";
+          const aisleIcons = { "Protéines": "🥩", "Féculents": "🌾", "Fruits & Légumes": "🥦", "Produits laitiers / Œufs": "🥛", "Épicerie": "🫒" };
           const aisleSum = list.reduce((acc, it) => acc + it.cost, 0);
           return `
             <div class="card" style="padding:14px 15px;">
-              <div class="aisle-title"><span>${escapeHtml(aisle)}</span><span style="color:var(--text-muted);font-weight:700;">~${formatEuro(aisleSum)}</span></div>
+              <div class="aisle-title"><span>${aisleIcons[aisle] || ""} ${escapeHtml(aisle)}</span><span style="color:var(--text-muted);font-weight:700;">~${formatEuro(aisleSum)}</span></div>
               ${list.map((it) => {
                 const sKey = `w${state.selectedWeek}_${it.id}`, checked = !!state.shopChecks[sKey];
                 return `
@@ -2089,13 +2276,26 @@
       updateTopbarContext(); showScreen("app"); switchTab("home");
     }
 
+    function applyBrandLogo() {
+      if (!APP_CONFIG.customLogoDataUrl) return;
+      document.querySelectorAll(".brand-icon, .topbar-logo").forEach((box) => {
+        box.style.background = "transparent";
+        box.style.overflow = "hidden";
+        box.innerHTML = `<img src="${APP_CONFIG.customLogoDataUrl}" alt="${escapeHtml(APP_CONFIG.brandName)}" class="brand-logo-img" />`;
+      });
+      const fav = document.createElement("link");
+      fav.rel = "icon"; fav.href = APP_CONFIG.customLogoDataUrl;
+      document.head.appendChild(fav);
+    }
+
     function injectInlineManifest() {
       try {
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#059669"/><path d="M22 68h22l14-34 16 60 14-26h18" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        const iconSrc = APP_CONFIG.customLogoDataUrl || ("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg));
         const manifest = {
           name: APP_CONFIG.brandName, short_name: APP_CONFIG.brandName, start_url: ".",
           display: "standalone", background_color: "#F5F7F8", theme_color: "#059669",
-          icons: [{ src: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg), sizes: "128x128", type: "image/svg+xml" }]
+          icons: [{ src: iconSrc, sizes: "192x192", type: APP_CONFIG.customLogoDataUrl ? "image/png" : "image/svg+xml" }]
         };
         const link = document.createElement("link");
         link.rel = "manifest";
@@ -2108,6 +2308,7 @@
       document.title = APP_CONFIG.brandName + " — Nutrition & Entraînement";
       document.querySelectorAll("[data-brand-name]").forEach((el) => (el.textContent = APP_CONFIG.brandName));
       document.getElementById("polar-checkout-link").href = APP_CONFIG.polarCheckoutUrl;
+      applyBrandLogo();
       injectInlineManifest();
 
       document.querySelectorAll("[data-radio-group]").forEach((group) => {
