@@ -217,11 +217,75 @@
     }
 
     .exo-list { margin: 10px 0 0; padding: 0; list-style: none; }
-    .exo-item { padding: 9px 0; border-top: 1px solid #EEF2F1; }
-    .exo-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .exo-name { font-size: 14px; font-weight: 700; color: var(--text); }
-    .exo-scheme { font-size: 12.5px; font-weight: 700; color: var(--primary); white-space: nowrap; }
-    .exo-cue { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+    .exo-item { padding: 11px 0; border-top: 1px solid #EEF2F1; }
+    .exo-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .exo-name { font-size: 14.5px; font-weight: 700; color: var(--text); }
+    .exo-meta { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; align-items: center; }
+    .exo-cue { font-size: 12px; color: var(--text-muted); margin: 4px 0 8px; }
+    .btn-mini {
+      border: 1px solid var(--border); background: #F1F5F9; color: var(--accent-blue);
+      border-radius: 8px; padding: 4px 8px; font-size: 11.5px; font-weight: 700;
+      font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn-mini.timer { background: #ECFDF5; border-color: var(--primary-border); color: #065F46; }
+    .btn-mini:active { transform: scale(0.97); }
+
+    .sport-hero { background: linear-gradient(135deg, #0F172A 0%, #1E293B 55%, #065F46 100%); color: #fff; border: none; }
+    .sport-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .sport-kpi { background: rgba(255, 255, 255, 0.11); border-radius: 11px; padding: 8px 6px; text-align: center; }
+    .sport-kpi strong { display: block; font-size: 16px; font-weight: 800; }
+    .sport-kpi span { font-size: 11px; opacity: 0.85; }
+    .medal-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .medal-pill { background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(167, 243, 208, 0.35); color: #D1FAE5; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+
+    .block-box {
+      background: var(--primary-light); border: 1px solid var(--primary-border); color: #065F46;
+      border-radius: var(--radius-md); padding: 12px 13px; font-size: 12.5px; margin-bottom: 12px;
+    }
+    .tempo-legend {
+      margin-top: 8px; padding: 8px 10px; background: rgba(255,255,255,0.78);
+      border-radius: 9px; font-size: 11.5px; color: var(--accent-blue); line-height: 1.45;
+    }
+    .session-toggle {
+      width: 100%; background: none; border: none; padding: 0; text-align: left;
+      cursor: pointer; font-family: inherit; color: inherit;
+    }
+    .perf-box {
+      background: #F8FAFB; border: 1px solid #E5ECEA; border-radius: 11px; padding: 9px 10px;
+    }
+    .perf-prev {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      font-size: 11.5px; color: var(--text-muted); margin-bottom: 7px; flex-wrap: wrap;
+    }
+    .pr-badge {
+      background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A;
+      font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+    }
+    .perf-inputs { display: grid; grid-template-columns: 1fr 1fr 0.75fr auto; gap: 6px; align-items: end; }
+    .perf-inputs label { display: block; font-size: 10.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 3px; }
+    .perf-inputs input {
+      padding: 7px 7px; font-size: 13.5px; font-weight: 700; border-radius: 8px; text-align: center;
+    }
+    .btn-log {
+      background: var(--primary); color: #fff; border: none; border-radius: 8px;
+      padding: 8px 10px; font-size: 12px; font-weight: 700; font-family: inherit; cursor: pointer; white-space: nowrap;
+    }
+    .btn-log.saved { background: #065F46; }
+
+    .rest-timer-bar {
+      position: fixed; bottom: calc(var(--nav-height) + 8px); left: 50%; transform: translateX(-50%);
+      width: calc(100% - 24px); max-width: 456px; background: #0F172A; color: #fff;
+      border-radius: 15px; padding: 10px 13px; z-index: 55; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.32);
+    }
+    .rest-timer-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .rest-timer-time { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; color: #34D399; }
+    .rest-timer-btns { display: flex; gap: 5px; }
+    .rest-timer-btns button {
+      border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff;
+      border-radius: 8px; padding: 5px 8px; font-size: 11.5px; font-weight: 700; font-family: inherit; cursor: pointer;
+    }
+    .rest-timer-track { height: 5px; background: rgba(255,255,255,0.15); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .rest-timer-fill { height: 100%; background: #10B981; transition: width 0.3s linear; }
 
     .budget-banner { background: linear-gradient(135deg, #1E293B, #334155); color: #fff; border: none; }
     .budget-total { font-size: 30px; font-weight: 800; margin: 4px 0; }
@@ -449,6 +513,7 @@
       </div>
     </div>
 
+    <div id="rest-timer-bar" class="rest-timer-bar hidden" role="status" aria-live="polite"></div>
     <div id="toast" class="toast hidden"></div>
   </div>
 
@@ -475,6 +540,8 @@
       mealOverrides: "vf_meal_overrides_v1",
       mealChecks: "vf_meal_checks_v1",
       workoutChecks: "vf_workout_checks_v1",
+      exoOverrides: "vf_exo_overrides_v1",
+      perfLogs: "vf_perf_logs_v1",
       shopChecks: "vf_shop_checks_v1",
       weights: "vf_weight_history_v1"
     };
@@ -632,7 +699,9 @@
     // =========================================================================
     const state = {
       activeTab: "home", selectedWeek: 1, selectedDay: 0,
-      profile: null, mealOverrides: {}, mealChecks: {}, workoutChecks: {}, shopChecks: {}, weights: []
+      profile: null, mealOverrides: {}, mealChecks: {}, workoutChecks: {},
+      exoOverrides: {}, perfLogs: {}, shopChecks: {}, weights: [],
+      openSessionKey: null, tempoHelpOpen: false
     };
 
     function loadJSON(key, fallback) {
@@ -775,121 +844,478 @@
     }
 
     // =========================================================================
-    // PROGRAMME D'ENTRAÎNEMENT INTÉGRÉ (3, 4 OU 5 SÉANCES / SEMAINE)
+    // PROGRAMME D'ENTRAÎNEMENT INTÉGRÉ : 3 BLOCS DE 4 SEMAINES + VARIANTES + TEMPOS
     // =========================================================================
+    function makeExo(primary, alts, sets, reps, restSec) {
+      return { variants: [primary, ...alts], sets, reps, scheme: `${sets} × ${reps}`, restSec, rest: `${restSec} s` };
+    }
+
     function getWeeklyWorkouts(profile, weekNum) {
       const freq = Number(profile.freq) || 3;
+      const block = weekNum <= 4 ? 1 : (weekNum <= 8 ? 2 : 3);
       const isMetabolic = weekNum % 2 === 0;
       const goal = profile.goal;
-      const sMain = isMetabolic ? (goal === "bulk" ? "4 × 10-12" : "4 × 12-15") : (goal === "bulk" ? "4 × 6-8" : "4 × 8-10");
-      const rMain = isMetabolic ? "75 s" : "120 s";
-      const sIso = isMetabolic ? "3 × 15-18" : "3 × 10-12";
-      const rIso = isMetabolic ? "45 s" : "60-75 s";
-      const phaseLabel = isMetabolic
-        ? "Semaine Métabolique · Tension continue & densité"
+
+      const setsMain = block === 3 ? 4 : 4;
+      const repsMain = isMetabolic ? (goal === "bulk" ? "10-12" : "12-15") : (goal === "bulk" ? "6-8" : "8-10");
+      const restMain = isMetabolic ? 75 : 120;
+
+      const setsIso = 3;
+      const repsIso = isMetabolic ? "15-18" : "10-12";
+      const restIso = isMetabolic ? 45 : 65;
+
+      const blockInfo = {
+        1: { title: "Bloc 1 (Sem. 1–4) · Fondations & Maîtrise", desc: "Mouvements de base stables pour ancrer la technique et installer la surcharge progressive." },
+        2: { title: "Bloc 2 (Sem. 5–8) · Nouveaux Angles & Variantes", desc: "Renouvellement des angles, prises et exercices unilatéraux pour stimuler de nouvelles fibres." },
+        3: { title: "Bloc 3 (Sem. 9–12) · Intensification & Finition", desc: "Pauses en position étirée, tempos lents contrôlés et finitions ciblées pour franchir un palier." }
+      }[block];
+
+      const cycleLabel = isMetabolic
+        ? "Semaine Métabolique · Densité & tension continue"
         : "Semaine Mécanique · Progression des charges & contrôle";
 
-      const sessions3 = [
+      // Catalogue d'exercices évoluant à chaque bloc de 4 semaines (avec 2 alternatives chacun)
+      const E = {
+        quad: [
+          [
+            { name: "Presse à cuisses inclinée", tempo: "3-0-1-0", cue: "Descente contrôlée 3 s sans décoller le bas du dos du dossier." },
+            { name: "Squat gobelet haltère", tempo: "3-1-1-0", cue: "Buste droit, talons ancrés, amplitude adaptée à votre mobilité." },
+            { name: "Squat libre ou guidé", tempo: "3-0-1-0", cue: "Arrêter la descente avant toute bascule du bassin." }
+          ],
+          [
+            { name: "Hack squat ou squat talons surélevés", tempo: "3-1-1-0", cue: "Cibler fortement les quadriceps avec une pause courte en bas." },
+            { name: "Fentes bulgares haltères", tempo: "3-0-1-0", cue: "Genou aligné dans l'axe du pied, poussée franche dans le talon." },
+            { name: "Presse à cuisses unilatérale", tempo: "3-0-1-0", cue: "Corriger les déséquilibres droite/gauche, 30 s de repos entre jambes." }
+          ],
+          [
+            { name: "Presse à cuisses (pause étirée 2 s)", tempo: "3-2-1-0", cue: "Marquer 2 s immobiles en bas pour supprimer l'élan et maximiser le recrutement." },
+            { name: "Squat bulgare lent (excentrique 4 s)", tempo: "4-0-1-0", cue: "Freiner fortement la descente sur 4 s puis remonter dynamiquement." },
+            { name: "Squat guidé pieds légèrement avancés", tempo: "3-1-1-0", cue: "Tension continue sur les cuisses sans verrouiller complètement les genoux." }
+          ]
+        ][block - 1],
+
+        pushH: [
+          [
+            { name: "Développé couché haltères", tempo: "3-0-1-0", cue: "Omoplates serrées, trajectoire convergente, 1-2 reps en réserve." },
+            { name: "Développé machine convergente", tempo: "3-0-1-1", cue: "Excellent confort articulaire et forte concentration sur les pectoraux." },
+            { name: "Pompes pieds surélevés ou lestées", tempo: "3-1-1-0", cue: "Gainage strict, poitrine proche du sol sans cambrer les lombaires." }
+          ],
+          [
+            { name: "Développé incliné haltères (25-30°)", tempo: "3-1-1-0", cue: "Angle modéré pour cibler le haut des pectoraux sans surcharger l'épaule." },
+            { name: "Développé couché prise neutre haltères", tempo: "3-0-1-0", cue: "Prise marteau très douce pour les épaules et forte implication triceps." },
+            { name: "Dips buste penché (assistés ou lestés)", tempo: "3-0-1-0", cue: "Descendre jusqu'à l'étirement confortable sans forcer sur l'avant d'épaule." }
+          ],
+          [
+            { name: "Développé couché haltères (pause étirée)", tempo: "3-2-1-0", cue: "2 s en position basse étirée pour relancer l'hypertrophie sans surcharger." },
+            { name: "Développé incliné guidé", tempo: "4-0-1-0", cue: "Descente lente 4 s, montée explosive contrôlée." },
+            { name: "Écartés-développés haltères sur banc", tempo: "3-1-1-1", cue: "Tension continue maximale sur toute l'amplitude." }
+          ]
+        ][block - 1],
+
+        pushIncline: [
+          [
+            { name: "Développé incliné haltères (25-30°)", tempo: "3-0-1-0", cue: "Trajectoire fluide, épaules basses et fixées sur le banc." },
+            { name: "Pompes inclinées mains sur banc", tempo: "3-0-1-1", cue: "Option maison progressive en gardant le corps parfaitement aligné." },
+            { name: "Écartés poulie vis-à-vis basse", tempo: "2-1-1-1", cue: "Remonter les mains vers le haut pour cibler la portion claviculaire." }
+          ],
+          [
+            { name: "Écartés poulie vis-à-vis hauteur poitrine", tempo: "2-1-1-1", cue: "Épaules en retrait, croiser légèrement les mains en fin de contraction." },
+            { name: "Développé machine inclinée", tempo: "3-0-1-0", cue: "Contrôle complet sur la descente, poussée fluide sans à-coup." },
+            { name: "Écartés haltères banc incliné", tempo: "3-1-1-0", cue: "Coudes légèrement fléchis, arrêt dès l'étirement pectoral ressenti." }
+          ],
+          [
+            { name: "Écartés poulie vis-à-vis (tension continue)", tempo: "3-1-1-2", cue: "Tenir 2 s en contraction maximale mains serrées." },
+            { name: "Dips machine ou barres parallèles", tempo: "3-1-1-0", cue: "Amplitude maîtrisée et épaules abaissées." },
+            { name: "Pompes tempo lent + pause basse", tempo: "4-1-1-0", cue: "Contrôle absolu du buste sur chaque répétition." }
+          ]
+        ][block - 1],
+
+        pullH: [
+          [
+            { name: "Rowing unilatéral haltère sur banc", tempo: "2-1-1-1", cue: "Tirer le coude vers la hanche, marquer 1 s en contraction dorsale." },
+            { name: "Rowing poulie basse prise neutre", tempo: "2-0-1-1", cue: "Cage ouverte, amener la poignée au nombril sans balancer le buste." },
+            { name: "Rowing inversé au poids du corps", tempo: "2-0-1-1", cue: "Corps gainé, tirer la poitrine vers la barre ou les sangles." }
+          ],
+          [
+            { name: "Rowing buste soutenu haltères ou machine", tempo: "3-0-1-1", cue: "Décharge totalement les lombaires pour isoler l'épaisseur du dos." },
+            { name: "Rowing poulie basse prise large pronation", tempo: "2-0-1-1", cue: "Coudes écartés pour cibler les trapèzes moyens et l'arrière d'épaule." },
+            { name: "Rowing buste penché barre EZ ou haltères", tempo: "3-0-1-0", cue: "Dos plat verrouillé, tirer vers le bas du ventre." }
+          ],
+          [
+            { name: "Rowing unilatéral poulie basse (étirement)", tempo: "3-1-1-1", cue: "Laisser l'épaule s'étirer légèrement en avant puis tirer coude collé." },
+            { name: "Rowing machine prise neutre (pause 2 s)", tempo: "2-0-1-2", cue: "Resserrer les omoplates 2 s pleines sur chaque rep." },
+            { name: "Seal row haltères sur banc incliné", tempo: "3-1-1-1", cue: "Zéro triche possible : recrutement pur du dos." }
+          ]
+        ][block - 1],
+
+        pullV: [
+          [
+            { name: "Tirage vertical poitrine prise largeur épaules", tempo: "3-0-1-1", cue: "Amener les coudes vers le bas, étirement contrôlé en haut." },
+            { name: "Tractions assistées machine ou élastique", tempo: "3-0-1-0", cue: "Poitrine vers la barre, contrôler intégralement la descente." },
+            { name: "Tirage vertical unilatéral poulie", tempo: "3-1-1-1", cue: "Excellente connexion avec le grand dorsal." }
+          ],
+          [
+            { name: "Tirage vertical prise serrée neutre", tempo: "3-1-1-1", cue: "Position très naturelle pour les épaules et fort étirement dorsal." },
+            { name: "Tractions supination (assistées ou libres)", tempo: "3-0-1-0", cue: "Recrute fortement le grand dorsal et les biceps en longueur optimale." },
+            { name: "Pull-over poulie haute à la corde", tempo: "3-1-1-1", cue: "Bras quasi tendus, tirer vers les hanches en gardant les abdos gainés." }
+          ],
+          [
+            { name: "Tirage vertical prise large (pause basse)", tempo: "3-0-1-2", cue: "Maintenir la barre sous le menton 2 s en abaissant bien les épaules." },
+            { name: "Tractions excentriques lentes ou lestées", tempo: "4-0-1-0", cue: "Freiner la descente sur 4 s pour une tension mécanique maximale." },
+            { name: "Pull-over poulie + Tirage vertical", tempo: "3-0-1-1", cue: "Pré-activation du grand dorsal pour une sensation immédiate." }
+          ]
+        ][block - 1],
+
+        hinge: [
+          [
+            { name: "Soulevé de terre jambes semi-tendues (haltères)", tempo: "3-1-1-0", cue: "Reculer les hanches, dos parfaitement neutre, ressentir l'étirement ischios." },
+            { name: "Hip thrust barre ou haltère", tempo: "2-0-1-2", cue: "Poussée dans les talons, contraction fessière tenue 2 s en haut." },
+            { name: "Extensions de hanches au banc", tempo: "3-0-1-1", cue: "Monter jusqu'à l'alignement du buste sans cambrer excessivement." }
+          ],
+          [
+            { name: "Hip thrust barre ou machine", tempo: "2-0-1-2", cue: "Rétroversion du bassin en haut pour un recrutement maximal des fessiers." },
+            { name: "Soulevé de terre roumain barre", tempo: "3-1-1-0", cue: "Barre collée aux cuisses, stopper dès que les hanches ne reculent plus." },
+            { name: "Pont fessier unilatéral lesté", tempo: "2-1-1-1", cue: "Option maison redoutable pour les fessiers et ischios." }
+          ],
+          [
+            { name: "Soulevé de terre roumain lent (4 s)", tempo: "4-1-1-0", cue: "Excentrique 4 s ultra contrôlé + pause 1 s en étirement ischio." },
+            { name: "Hip thrust (pause 2 s + tempo lent)", tempo: "3-0-1-2", cue: "Brûlure ciblée fessiers sans surcharger les lombaires." },
+            { name: "Good morning léger ou banc lombaires", tempo: "3-1-1-0", cue: "Charge modérée et maîtrise parfaite de la charnière de hanche." }
+          ]
+        ][block - 1],
+
+        lunge: [
+          [
+            { name: "Fentes arrière alternées haltères", tempo: "3-0-1-0", cue: "Plus douces pour les genoux que les fentes avant, buste légèrement penché." },
+            { name: "Fentes marchées", tempo: "2-0-1-0", cue: "Pas réguliers et stables, contrôle complet du genou arrière." },
+            { name: "Step-up sur box ou banc", tempo: "3-0-1-1", cue: "Pousser uniquement avec la jambe haute sans rebond au sol." }
+          ],
+          [
+            { name: "Fentes bulgares haltères", tempo: "3-1-1-0", cue: "Pied arrière sur banc, pause 1 s en bas pour un travail profond." },
+            { name: "Fentes glissées (slider ou serviette)", tempo: "3-0-1-0", cue: "Tension continue remarquable sur fessiers et ischios." },
+            { name: "Presse à cuisses pieds hauts", tempo: "3-0-1-0", cue: "Pieds placés en haut du plateau pour transférer l'effort sur fessiers/ischios." }
+          ],
+          [
+            { name: "Fentes bulgares (pause basse 2 s)", tempo: "3-2-1-0", cue: "Intensité élevée avec charge modérée, zéro élan." },
+            { name: "Fentes marchées en tension continue", tempo: "2-0-1-0", cue: "Enchaîner sans jamais tendre totalement le genou." },
+            { name: "Split squat surélevé avant (deficit)", tempo: "3-1-1-0", cue: "Amplitude étirée accrue pour les fessiers et quadriceps." }
+          ]
+        ][block - 1],
+
+        hamIso: [
+          [
+            { name: "Leg curl assis (buste légèrement penché)", tempo: "3-0-1-1", cue: "Se pencher légèrement en avant maintient l'ischio en longueur optimale." },
+            { name: "Leg curl allongé machine", tempo: "3-0-1-1", cue: "Garder les hanches plaquées au banc pendant la flexion." },
+            { name: "Leg curl glissé au sol (serviette/slider)", tempo: "3-0-1-1", cue: "Option maison très efficace : ramener les talons hanches levées." }
+          ],
+          [
+            { name: "Leg curl allongé + Mollets debout", tempo: "3-0-1-1", cue: "Étirement marqué sur les mollets, genoux très légèrement déverrouillés." },
+            { name: "Leg curl assis unilatéral", tempo: "3-1-1-1", cue: "Focus maximal sur chaque jambe, contrôle complet du retour." },
+            { name: "Nordic curl assisté (élastique)", tempo: "4-0-1-0", cue: "Freiner la descente le plus longtemps possible sur les ischios." }
+          ],
+          [
+            { name: "Leg curl assis (excentrique 4 s)", tempo: "4-0-1-1", cue: "Contraction franche 1 s puis retour freiné sur 4 s." },
+            { name: "Leg extension (pause 2 s en haut)", tempo: "3-0-1-2", cue: "Dossier reculé pour recruter l'intégralité du droit de la cuisse." },
+            { name: "Mollets presse ou debout (pause étirée)", tempo: "3-2-1-1", cue: "2 s d'étirement en bas pour supprimer le rebond tendineux." }
+          ]
+        ][block - 1],
+
+        deltLat: [
+          [
+            { name: "Élévations latérales haltères", tempo: "2-0-1-1", cue: "Buste légèrement incliné, monter dans le plan scapulaire sans hausser les trapèzes." },
+            { name: "Élévations latérales poulie basse unilatérale", tempo: "3-0-1-1", cue: "Résistance constante dès le bas du mouvement." },
+            { name: "Élévations latérales élastique", tempo: "2-0-1-1", cue: "Option maison fluide avec résistance progressive." }
+          ],
+          [
+            { name: "Élévations latérales poulie unilatérale", tempo: "3-0-1-1", cue: "Câble passant devant ou derrière la cuisse, zéro élan." },
+            { name: "Développé épaules haltères assis", tempo: "3-0-1-0", cue: "Coudes ramenés à 30° vers l'avant pour préserver l'épaule." },
+            { name: "Rowing menton prise large haltères", tempo: "2-0-1-1", cue: "Monter les coudes hauteur épaules uniquement, jamais plus haut." }
+          ],
+          [
+            { name: "Élévations latérales assis (strictes)", tempo: "3-1-1-1", cue: "Assis sur banc droit pour éliminer tout élan des jambes." },
+            { name: "Élévations latérales poulie (pause haute)", tempo: "3-0-1-2", cue: "Tenir 2 s en haut sur chaque répétition." },
+            { name: "Développé Arnold haltères", tempo: "3-0-1-0", cue: "Rotation fluide sollicitant faisceau antérieur et latéral." }
+          ]
+        ][block - 1],
+
+        rearDelt: [
+          [
+            { name: "Face-pull poulie haute (corde)", tempo: "2-0-1-2", cue: "Tirer vers le front en écartant les poignets : santé des épaules & arrière d'épaule." },
+            { name: "Oiseau buste penché haltères", tempo: "2-0-1-1", cue: "Coudes légèrement fléchis, isoler l'arrière d'épaule sans serrer les omoplates." },
+            { name: "Rotations externes poulie/élastique", tempo: "3-0-1-1", cue: "Renforcement ciblé de la coiffe des rotateurs, charge légère." }
+          ],
+          [
+            { name: "Oiseau poulie haute croisée", tempo: "3-0-1-1", cue: "Tension continue parfaite sur tout l'arrière d'épaule." },
+            { name: "Pec-deck inversé machine", tempo: "2-0-1-2", cue: "Bras allongés, pause 2 s en arrière sans hausser les épaules." },
+            { name: "Band pull-apart élastique", tempo: "2-0-1-2", cue: "Option maison rapide et redoutable pour la posture." }
+          ],
+          [
+            { name: "Oiseau sur banc incliné + Rotations externes", tempo: "3-0-1-1", cue: "Buste plaqué sur banc pour un isolement absolu de l'arrière d'épaule." },
+            { name: "Face-pull + élévation Y (corde)", tempo: "2-0-1-2", cue: "Active arrière d'épaule, coiffe des rotateurs et trapèzes inférieurs." },
+            { name: "Oiseau unilatéral poulie basse", tempo: "3-0-1-1", cue: "Travail précis côté par côté en tension continue." }
+          ]
+        ][block - 1],
+
+        arms: [
+          [
+            { name: "Curl incliné haltères + Extensions triceps corde", tempo: "3-0-1-1", cue: "Enchaînement antagoniste : tension continue sans tendre totalement les coudes." },
+            { name: "Curl barre EZ + Barre au front haltères", tempo: "3-0-1-0", cue: "Prise ergonomique respectueuse des poignets et coudes." },
+            { name: "Curl élastique + Dips sur banc", tempo: "2-0-1-1", cue: "Alternative maison rapide et congestionnante." }
+          ],
+          [
+            { name: "Curl marteau corde + Extensions nuque corde", tempo: "3-1-1-0", cue: "Brachioradial + étirement complet de la longue portion du triceps." },
+            { name: "Curl haltères assis + Pushdown barre V", tempo: "3-0-1-1", cue: "Coudes collés au buste, contrôle total de la descente." },
+            { name: "Curl pupitre unilatéral + Kickback poulie", tempo: "3-0-1-1", cue: "Isolation précise de la courte portion biceps et chef latéral triceps." }
+          ],
+          [
+            { name: "Curl poulie basse (pause basse) + Extensions corde", tempo: "3-1-1-1", cue: "Tension constante de la poulie du début à la fin du mouvement." },
+            { name: "Curl concentré + Extensions unilatérales haltère", tempo: "3-0-1-2", cue: "Connexion cerveau-muscle maximale sur chaque bras." },
+            { name: "Curl marteau lent + Pompes serrées", tempo: "4-0-1-0", cue: "Excentrique 4 s pour relancer la congestion sans douleur articulaire." }
+          ]
+        ][block - 1],
+
+        core: [
+          [
+            { name: "Gainage planche (expiration active)", tempo: "Iso 40 s", cue: "Expirer doucement en rentrant le nombril, zéro cambrure lombaire." },
+            { name: "Relevés de bassin inversés au sol", tempo: "2-0-1-1", cue: "Enrouler le bas du dos en expirant pour cibler le bas des abdos." },
+            { name: "Crunchs poulie haute à genoux", tempo: "2-0-1-1", cue: "Enrouler la colonne vertébrale sans fléchir les hanches." }
+          ],
+          [
+            { name: "Relevés de bassin inversés + Gainage latéral", tempo: "2-0-1-1", cue: "Travail complet bas des abdos et obliques sans solliciter le psoas." },
+            { name: "Pallof press (anti-rotation poulie/élastique)", tempo: "2-2-1-0", cue: "Tenir 2 s bras tendus en résistant à la rotation du buste." },
+            { name: "Dead bug contrôlé au sol", tempo: "3-1-1-0", cue: "Bas du dos collé au sol en permanence." }
+          ],
+          [
+            { name: "Crunchs enroulés poulie + Rotations poulie", tempo: "3-0-1-1", cue: "40% bas, 30% haut, 30% obliques avec expiration sur l'effort." },
+            { name: "Gainage planche dynamique + Décompression barre", tempo: "Iso 45 s", cue: "Terminer par 30 s de suspension douce pour soulager les disques." },
+            { name: "Relevés de genoux suspendu (bassin enroulé)", tempo: "3-0-1-1", cue: "Monter les genoux en enroulant le bassin, jamais par balancier." }
+          ]
+        ][block - 1],
+
+        hiit: [
+          { name: "Fractionné vélo ou PDC (20 s vif / 20 s repos)", tempo: "20s / 20s", cue: "Effort intense mais propre, sans choc articulaire excessif." },
+          { name: "Fractionné rameur ou corde (30 s / 30 s)", tempo: "30s / 30s", cue: "Rythme soutenu et régulier sur tous les tours." },
+          { name: "Marche inclinée rapide (pente 10-12%)", tempo: "Continu", cue: "Option très douce pour les articulations tout en brûlant efficacement." }
+        ]
+      };
+
+      const s3 = [
         {
-          day: "Lundi", title: "Séance 1 — Corps complet (Poussée & cuisses)", duration: "50 min",
+          day: "Lundi", title: `Séance 1 — Corps complet (Poussée & cuisses)`, duration: "50 min",
           exercises: [
-            { name: "Squat gobelet ou presse à cuisses", scheme: sMain, rest: rMain, cue: "Descente contrôlée 2-3 s, amplitude adaptée sans arrondir le bas du dos." },
-            { name: "Développé couché haltères (ou pompes lestées)", scheme: sMain, rest: rMain, cue: "Omoplates fixées, 1-2 répétitions en réserve pour progresser durablement." },
-            { name: "Rowing unilatéral haltère sur banc", scheme: sMain, rest: rMain, cue: "Tirer le coude vers la hanche, pause 1 s en contraction." },
-            { name: "Élévations latérales haltères ou poulie", scheme: sIso, rest: rIso, cue: "Buste légèrement incliné, monter sans hausser les trapèzes." },
-            { name: "Gainage planche ou relevés de bassin contrôlés", scheme: "3 × 40 s", rest: "45 s", cue: "Expirer doucement en rentrant le nombril, zéro cambrure lombaire." }
+            makeExo(E.quad[0], E.quad.slice(1), setsMain, repsMain, restMain),
+            makeExo(E.pushH[0], E.pushH.slice(1), setsMain, repsMain, restMain),
+            makeExo(E.pullH[0], E.pullH.slice(1), setsMain, repsMain, restMain),
+            makeExo(E.deltLat[0], E.deltLat.slice(1), setsIso, repsIso, restIso),
+            makeExo(E.core[0], E.core.slice(1), 3, "15-20", 45)
           ]
         },
         {
-          day: "Mercredi", title: "Séance 2 — Corps complet (Chaîne postérieure & tirage)", duration: "50 min",
+          day: "Mercredi", title: `Séance 2 — Corps complet (Chaîne postérieure & tirage)`, duration: "50 min",
           exercises: [
-            { name: "Soulevé de terre jambes semi-tendues (haltères)", scheme: sMain, rest: rMain, cue: "Hanches vers l'arrière, tension ressentie sur les ischios, dos neutre." },
-            { name: "Tirage vertical poitrine (ou tractions assistées)", scheme: sMain, rest: rMain, cue: "Coudes vers le bas, étirement contrôlé en haut sans relâcher les épaules." },
-            { name: "Fentes marchées ou bulgares", scheme: "3 × 10/jambe", rest: "75 s", cue: "Genou aligné avec le pied, poussée franche dans le talon." },
-            { name: "Oiseau buste penché ou face-pull poulie", scheme: sIso, rest: rIso, cue: "Cibler l'arrière d'épaule et la stabilité scapulaire en séries fluides." },
-            { name: "Curl incliné haltères + Extensions triceps corde", scheme: sIso, rest: "60 s", cue: "Enchaînement antagoniste : tension continue sans verrouiller brutalement les coudes." }
+            makeExo(E.hinge[0], E.hinge.slice(1), setsMain, repsMain, restMain),
+            makeExo(E.pullV[0], E.pullV.slice(1), setsMain, repsMain, restMain),
+            makeExo(E.lunge[0], E.lunge.slice(1), 3, "10/j", 75),
+            makeExo(E.rearDelt[0], E.rearDelt.slice(1), setsIso, repsIso, restIso),
+            makeExo(E.arms[0], E.arms.slice(1), setsIso, repsIso, 60)
           ]
         },
         {
-          day: "Vendredi", title: goal === "cut" ? "Séance 3 — Renforcement complet & Finisher métabolique" : "Séance 3 — Corps complet (Équilibre & volume)", duration: "55 min",
+          day: "Vendredi", title: goal === "cut" ? "Séance 3 — Complet & Finisher métabolique" : "Séance 3 — Corps complet (Angles & équilibre)", duration: "55 min",
           exercises: [
-            { name: "Développé incliné haltères (angle doux 25-30°)", scheme: sMain, rest: rMain, cue: "Trajectoire fluide pour solliciter le haut des pectoraux sans surcharger l'épaule." },
-            { name: "Rowing poulie basse prise neutre", scheme: sMain, rest: rMain, cue: "Tirer vers le nombril en gardant la cage ouverte." },
-            { name: "Leg curl assis + Mollets debout", scheme: sIso, rest: rIso, cue: "Contraction complète sur les ischios ; légère flexion de genou sur les mollets." },
-            { name: "Rotations externes d'épaule (élastique/poulie)", scheme: "3 × 18-20", rest: "45 s", cue: "Renforcement préventif de la coiffe des rotateurs, charge légère et stricte." },
-            {
-              name: goal === "cut" ? "Fractionné court vélo ou poids du corps (20 s / 20 s)" : "Crunchs enroulés poulie ou sol",
-              scheme: goal === "cut" ? "10 tours (7 min)" : "3 × 20-25",
-              rest: goal === "cut" ? "20 s" : "45 s",
-              cue: goal === "cut" ? "Effort vif mais propre, sans impact articulaire excessif." : "Enrouler le buste en expirant, éviter de tirer sur la nuque."
-            }
+            makeExo(E.pushIncline[0], E.pushIncline.slice(1), setsMain, repsMain, restMain),
+            makeExo(E.pullH[1], [E.pullH[0], E.pullH[2]], setsMain, repsMain, restMain),
+            makeExo(E.hamIso[0], E.hamIso.slice(1), setsIso, repsIso, restIso),
+            makeExo(E.rearDelt[1], [E.rearDelt[0], E.rearDelt[2]], 3, "18-20", 45),
+            goal === "cut"
+              ? makeExo(E.hiit[0], E.hiit.slice(1), 10, "tours", 20)
+              : makeExo(E.core[1], [E.core[0], E.core[2]], 3, "20", 45)
           ]
         }
       ];
 
-      const sessions4 = [
+      const s4 = [
         {
-          day: "Lundi", title: "Séance 1 — Haut du corps (Force & poussée)", duration: "50 min",
+          day: "Lundi", title: "Séance 1 — Haut du corps (Poussée & dos)", duration: "50 min",
           exercises: [
-            { name: "Développé couché haltères", scheme: sMain, rest: rMain, cue: "Contrôle excentrique 2-3 s, arrêt dès perte de tension sur le muscle cible." },
-            { name: "Tirage vertical prise largeur d'épaules", scheme: sMain, rest: rMain, cue: "Amener les coudes près du corps, poitrine sortie." },
-            { name: "Développé épaules haltères assis", scheme: "3 × 8-10", rest: "90 s", cue: "Coudes légèrement ramenés vers l'avant pour protéger l'articulation." },
-            { name: "Écartés poulie vis-à-vis", scheme: sIso, rest: rIso, cue: "Épaules basses et en arrière, croiser légèrement les mains en fin de course." },
-            { name: "Extensions triceps au-dessus de la tête (corde)", scheme: sIso, rest: rIso, cue: "Étirement optimal de la longue portion, coudes stables." }
+            makeExo(E.pushH[0], E.pushH.slice(1), setsMain, repsMain, restMain),
+            makeExo(E.pullV[0], E.pullV.slice(1), setsMain, repsMain, restMain),
+            makeExo(E.pushIncline[0], E.pushIncline.slice(1), 3, repsIso, restIso),
+            makeExo(E.deltLat[0], E.deltLat.slice(1), setsIso, repsIso, restIso),
+            makeExo(E.arms[0], E.arms.slice(1), setsIso, repsIso, 60)
           ]
         },
         {
-          day: "Mardi", title: "Séance 2 — Bas du corps (Dominante quadriceps)", duration: "50 min",
+          day: "Mardi", title: "Séance 2 — Bas du corps (Quadriceps & gainage)", duration: "50 min",
           exercises: [
-            { name: "Presse à cuisses ou hack squat", scheme: sMain, rest: rMain, cue: "Profondeur jusqu'au point de stabilité du bassin, poussée fluide." },
-            { name: "Fentes bulgares ou fentes arrière", scheme: "3 × 10/jambe", rest: "75 s", cue: "Contrôle de la descente, repos 30 s entre les deux jambes si besoin." },
-            { name: "Leg extension (pause 1 s en haut)", scheme: sIso, rest: rIso, cue: "Dossier légèrement reculé pour recruter l'ensemble du quadriceps." },
-            { name: "Mollets debout ou à la presse", scheme: "4 × 15-20", rest: "45 s", cue: "Étirement marqué en bas, montée contrôlée sans rebond brusque." },
-            { name: "Relevés de bassin inversés", scheme: "3 × 20", rest: "45 s", cue: "Enrouler le bas du dos en expirant pour cibler le bas des abdominaux." }
+            makeExo(E.quad[0], E.quad.slice(1), setsMain, repsMain, restMain),
+            makeExo(E.lunge[0], E.lunge.slice(1), 3, "10/j", 75),
+            makeExo(E.hamIso[1], [E.hamIso[0], E.hamIso[2]], setsIso, repsIso, restIso),
+            makeExo(E.core[0], E.core.slice(1), 3, "20", 45)
           ]
         },
         {
-          day: "Jeudi", title: "Séance 3 — Haut du corps (Dos, épaules & bras)", duration: "50 min",
+          day: "Jeudi", title: "Séance 3 — Haut du corps (Épaisseur, épaules & bras)", duration: "50 min",
           exercises: [
-            { name: "Rowing buste soutenu haltères ou machine", scheme: sMain, rest: rMain, cue: "Décharger les lombaires pour se concentrer pleinement sur le dos." },
-            { name: "Développé incliné haltères (25-30°)", scheme: sMain, rest: rMain, cue: "Descente contrôlée, trajectoire convergente en haut." },
-            { name: "Élévations latérales unilatérales poulie", scheme: sIso, rest: rIso, cue: "Tension continue dès le début du mouvement." },
-            { name: "Oiseau / Face-pull + Rotations externes", scheme: sIso, rest: "45 s", cue: "Équilibre postural et santé articulaire des épaules." },
-            { name: "Curl marteau + Curl incliné haltères", scheme: sIso, rest: "60 s", cue: "Prise neutre puis supination contrôlée pour un développement harmonieux du bras." }
+            makeExo(E.pullH[0], E.pullH.slice(1), setsMain, repsMain, restMain),
+            makeExo(E.pushIncline[1], [E.pushIncline[0], E.pushIncline[2]], setsMain, repsMain, restMain),
+            makeExo(E.deltLat[1], [E.deltLat[0], E.deltLat[2]], setsIso, repsIso, restIso),
+            makeExo(E.rearDelt[0], E.rearDelt.slice(1), setsIso, "15-20", 45),
+            makeExo(E.arms[1], [E.arms[0], E.arms[2]], setsIso, repsIso, 60)
           ]
         },
         {
-          day: "Vendredi", title: "Séance 4 — Bas du corps (Ischios, fessiers & gainage)", duration: "50 min",
+          day: "Vendredi", title: "Séance 4 — Bas du corps (Ischios, fessiers & rappel)", duration: "50 min",
           exercises: [
-            { name: "Soulevé de terre roumain haltères ou barre", scheme: sMain, rest: rMain, cue: "Amplitude arrêtée dès que les hanches ne reculent plus, dos verrouillé." },
-            { name: "Leg curl assis (buste légèrement penché)", scheme: sMain, rest: "75 s", cue: "Position optimale d'étirement des ischio-jambiers." },
-            { name: "Hip thrust barre ou haltère", scheme: "4 × 10-12", rest: "90 s", cue: "Rétroversion du bassin en haut, contraction marquée 1 s." },
-            { name: "Extensions lombaires au banc", scheme: "3 × 15", rest: "60 s", cue: "Monter à l'horizontale sans hyperextension excessive." },
-            {
-              name: goal === "cut" ? "Fractionné vélo 30 s vif / 60 s doux" : "Gainage planche + rotations poulie",
-              scheme: goal === "cut" ? "8 tours (12 min)" : "3 × 15/côté", rest: "45 s",
-              cue: goal === "cut" ? "Cardio sans choc compatible avec la récupération musculaire." : "Maintenir le bassin fixe et la respiration fluide."
-            }
+            makeExo(E.hinge[0], E.hinge.slice(1), setsMain, repsMain, restMain),
+            makeExo(E.hamIso[0], E.hamIso.slice(1), setsMain, repsIso, 75),
+            makeExo(E.lunge[1], [E.lunge[0], E.lunge[2]], 3, "12/j", 75),
+            goal === "cut"
+              ? makeExo(E.hiit[0], E.hiit.slice(1), 8, "tours", 45)
+              : makeExo(E.core[1], [E.core[0], E.core[2]], 3, "20", 45)
           ]
         }
       ];
 
-      const sessions5 = [
-        ...sessions4,
+      const s5 = [
+        ...s4,
         {
           day: "Samedi",
           title: goal === "cut" ? "Séance 5 — Cardio fractionné & Rappel postural" : "Séance 5 — Rappel ciblé & Conditionnement",
           duration: "40 min",
           exercises: [
-            { name: "Échauffement articulaire complet", scheme: "5 min", rest: "-", cue: "Mobilité épaules, hanches et chevilles avant effort." },
-            { name: "Circuit métabolique (Squats, Pompes, Rowing élastique, Mountain climbers)", scheme: "4 tours · 30 s / 20 s", rest: "90 s / tour", cue: "Exécution propre à rythme soutenu, priorité constante à la technique." },
-            { name: "Rappel congestion léger (Épaules latérales + Arrière épaule)", scheme: "3 × 20-25", rest: "45 s", cue: "Charge légère non traumatisante favorisant la récupération locale." },
-            { name: "Décompression dorsale (suspension barre ou étirement doux)", scheme: "2 × 30 s", rest: "30 s", cue: "Toujours en fin de séance pour relâcher les tensions vertébrales." }
+            makeExo(E.hiit[0], E.hiit.slice(1), 8, "tours", 30),
+            makeExo(E.deltLat[2], [E.deltLat[0], E.deltLat[1]], 3, "20", 45),
+            makeExo(E.rearDelt[2], [E.rearDelt[0], E.rearDelt[1]], 3, "20", 45),
+            makeExo(E.core[2], [E.core[0], E.core[1]], 3, "30 s", 30)
           ]
         }
       ];
 
-      return { phaseLabel, sessions: freq === 5 ? sessions5 : (freq === 4 ? sessions4 : sessions3) };
+      return { block, blockInfo, cycleLabel, phaseLabel: `${blockInfo.title} · ${cycleLabel}`, sessions: freq === 5 ? s5 : (freq === 4 ? s4 : s3) };
+    }
+
+    function getExoVariant(block, freq, sIdx, eIdx, exoObj) {
+      const oKey = `b${block}_f${freq}_s${sIdx}_e${eIdx}`;
+      const idx = (state.exoOverrides[oKey] || 0) % exoObj.variants.length;
+      return { variant: exoObj.variants[idx], idx, oKey };
+    }
+
+    function getPerfHistoryStats(exoName, currentKey) {
+      let bestScore = -1, bestLog = null, lastLog = null;
+      Object.entries(state.perfLogs).forEach(([k, log]) => {
+        if (!log || log.exoName !== exoName) return;
+        const w = Number(log.weight) || 0, r = Number(log.reps) || 0;
+        const score = w > 0 ? w * r : r;
+        if (k !== currentKey) {
+          if (score > bestScore) { bestScore = score; bestLog = log; }
+          if (!lastLog || (log.ts || 0) > (lastLog.ts || 0)) lastLog = log;
+        }
+      });
+      return { bestScore, bestLog, lastLog };
+    }
+
+    function computeSportGamification(weekNum) {
+      let weekTonnage = 0, totalTonnage = 0, prCount = 0;
+      const bestByExo = {};
+      const entries = Object.entries(state.perfLogs).sort((a, b) => (a[1].ts || 0) - (b[1].ts || 0));
+      entries.forEach(([k, log]) => {
+        if (!log) return;
+        const w = Number(log.weight) || 0, r = Number(log.reps) || 0, s = Number(log.sets) || 1;
+        const ton = Math.round(w * r * s);
+        totalTonnage += ton;
+        if (k.startsWith(`w${weekNum}_`)) weekTonnage += ton;
+        const score = w > 0 ? w * r : r;
+        if (score > 0) {
+          if (bestByExo[log.exoName] !== undefined && score > bestByExo[log.exoName]) prCount++;
+          if (bestByExo[log.exoName] === undefined || score > bestByExo[log.exoName]) bestByExo[log.exoName] = score;
+        }
+      });
+      const totalSessionsDone = Object.values(state.workoutChecks).filter(Boolean).length;
+      const xp = totalSessionsDone * 100 + Object.keys(state.perfLogs).length * 20 + prCount * 50;
+      const level = Math.floor(xp / 250) + 1;
+      const ranks = ["Débutant motivé", "Régulier", "Athlète en progression", "Confirmé", "Force tranquille", "Expert"];
+      const rank = ranks[Math.min(ranks.length - 1, level - 1)];
+      const badges = [];
+      if (totalSessionsDone >= 1) badges.push("🔥 Lancé");
+      if (prCount >= 1) badges.push(`🏆 ${prCount} PR battu${prCount > 1 ? "s" : ""}`);
+      if (totalTonnage >= 5000) badges.push(`💪 ${Math.round(totalTonnage / 1000)} t cumulées`);
+      if (totalSessionsDone >= 6) badges.push("⭐ Régularité");
+      return { weekTonnage, totalTonnage, prCount, totalSessionsDone, level, rank, xp, badges };
+    }
+
+    // =========================================================================
+    // CHRONO DE REPOS INTÉGRÉ (WEB AUDIO + VIBRATION)
+    // =========================================================================
+    const restTimer = { interval: null, remaining: 0, total: 0, label: "" };
+
+    function playSoftBeep() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        [0, 0.18].forEach((delay) => {
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = "sine"; osc.frequency.value = 880;
+          gain.gain.setValueAtTime(0.12, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.15);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + 0.16);
+        });
+      } catch (e) {}
+    }
+
+    function renderRestTimerBar() {
+      const bar = document.getElementById("rest-timer-bar");
+      if (!bar) return;
+      if (restTimer.remaining <= 0 && !restTimer.interval) { bar.classList.add("hidden"); return; }
+      const mins = Math.floor(restTimer.remaining / 60);
+      const secs = String(restTimer.remaining % 60).padStart(2, "0");
+      const pct = restTimer.total > 0 ? Math.max(0, Math.min(100, Math.round((restTimer.remaining / restTimer.total) * 100))) : 0;
+      bar.classList.remove("hidden");
+      bar.innerHTML = `
+        <div class="rest-timer-top">
+          <div>
+            <div style="font-size:11px;opacity:0.75;font-weight:600;">Repos · ${escapeHtml(restTimer.label)}</div>
+            <div class="rest-timer-time">${mins}:${secs}</div>
+          </div>
+          <div class="rest-timer-btns">
+            <button type="button" id="rt-minus">-15s</button>
+            <button type="button" id="rt-plus">+15s</button>
+            <button type="button" id="rt-stop">✕</button>
+          </div>
+        </div>
+        <div class="rest-timer-track"><div class="rest-timer-fill" style="width:${pct}%"></div></div>
+      `;
+      document.getElementById("rt-minus").onclick = () => { restTimer.remaining = Math.max(1, restTimer.remaining - 15); renderRestTimerBar(); };
+      document.getElementById("rt-plus").onclick = () => { restTimer.remaining += 15; restTimer.total = Math.max(restTimer.total, restTimer.remaining); renderRestTimerBar(); };
+      document.getElementById("rt-stop").onclick = stopRestTimer;
+    }
+
+    function startRestTimer(seconds, label) {
+      stopRestTimer();
+      restTimer.total = Math.max(10, Number(seconds) || 60);
+      restTimer.remaining = restTimer.total;
+      restTimer.label = label || "Série suivante";
+      renderRestTimerBar();
+      restTimer.interval = setInterval(() => {
+        restTimer.remaining--;
+        if (restTimer.remaining <= 0) {
+          stopRestTimer();
+          playSoftBeep();
+          if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
+          showToast("⏱️ Repos terminé — à vous de jouer !");
+        } else {
+          renderRestTimerBar();
+        }
+      }, 1000);
+    }
+
+    function stopRestTimer() {
+      if (restTimer.interval) { clearInterval(restTimer.interval); restTimer.interval = null; }
+      restTimer.remaining = 0;
+      const bar = document.getElementById("rest-timer-bar");
+      if (bar) bar.classList.add("hidden");
     }
 
     // =========================================================================
@@ -1189,74 +1615,227 @@
     }
 
     // =========================================================================
-    // RENDU ONGLET 3 : SPORT
+    // RENDU ONGLET 3 : SPORT (LUDIQUE, BLOCS, TEMPOS, PERFS, PR & CHRONO)
     // =========================================================================
     function renderSport() {
       const p = state.profile;
+      const freq = Number(p.freq) || 3;
       const totalWeeks = Number(p.duration) || 8;
       const wk = getWeeklyWorkouts(p, state.selectedWeek);
+      const gamif = computeSportGamification(state.selectedWeek);
       const doneCount = wk.sessions.filter((_, i) => state.workoutChecks[`w${state.selectedWeek}_s${i}`]).length;
       const pct = Math.round((doneCount / wk.sessions.length) * 100);
-      const weekOptions = Array.from({ length: totalWeeks }, (_, i) =>
-        `<option value="${i + 1}" ${i + 1 === state.selectedWeek ? "selected" : ""}>Semaine ${i + 1} sur ${totalWeeks}</option>`
-      ).join("");
+
+      // Ouvrir automatiquement la prochaine séance non terminée si aucune n'est sélectionnée
+      if (!state.openSessionKey || !state.openSessionKey.startsWith(`w${state.selectedWeek}_`)) {
+        const firstTodo = wk.sessions.findIndex((_, i) => !state.workoutChecks[`w${state.selectedWeek}_s${i}`]);
+        state.openSessionKey = `w${state.selectedWeek}_s${firstTodo >= 0 ? firstTodo : 0}`;
+      }
+
+      const weekOptions = Array.from({ length: totalWeeks }, (_, i) => {
+        const w = i + 1, b = w <= 4 ? 1 : (w <= 8 ? 2 : 3);
+        return `<option value="${w}" ${w === state.selectedWeek ? "selected" : ""}>Semaine ${w} / ${totalWeeks} · Bloc ${b}</option>`;
+      }).join("");
 
       const el = document.getElementById("tab-sport");
       el.innerHTML = `
+        <div class="card sport-hero">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;opacity:0.8;font-weight:700;">Niveau ${gamif.level} · ${escapeHtml(gamif.rank)}</div>
+              <div style="font-size:19px;font-weight:800;margin-top:2px;">Carnet d'entraînement</div>
+            </div>
+            <span class="hero-pill">${gamif.xp} XP</span>
+          </div>
+          <div class="sport-kpi-grid">
+            <div class="sport-kpi"><strong>${gamif.weekTonnage.toLocaleString("fr-FR")} kg</strong><span>Tonnage sem. ${state.selectedWeek}</span></div>
+            <div class="sport-kpi"><strong>🏆 ${gamif.prCount}</strong><span>Records (PR)</span></div>
+            <div class="sport-kpi"><strong>${doneCount}/${wk.sessions.length}</strong><span>Séances sem.</span></div>
+          </div>
+          ${gamif.badges.length ? `<div class="medal-row">${gamif.badges.map((b) => `<span class="medal-pill">${b}</span>`).join("")}</div>` : ""}
+        </div>
+
         <div class="control-bar">
           <select id="sport-week-select" aria-label="Semaine sport" style="flex:1;">${weekOptions}</select>
-          <select id="sport-freq-select" aria-label="Fréquence" style="width:138px;">
-            <option value="3" ${Number(p.freq) === 3 ? "selected" : ""}>3 séances</option>
-            <option value="4" ${Number(p.freq) === 4 ? "selected" : ""}>4 séances</option>
-            <option value="5" ${Number(p.freq) === 5 ? "selected" : ""}>5 séances</option>
+          <select id="sport-freq-select" aria-label="Fréquence" style="width:132px;">
+            <option value="3" ${freq === 3 ? "selected" : ""}>3 séances</option>
+            <option value="4" ${freq === 4 ? "selected" : ""}>4 séances</option>
+            <option value="5" ${freq === 5 ? "selected" : ""}>5 séances</option>
           </select>
         </div>
-        <div class="info-box">
-          <strong>${escapeHtml(wk.phaseLabel)}</strong><br/>
-          Échauffez-vous 5 à 8 min avant la première série. Privilégiez une technique maîtrisée avec 1 à 2 répétitions en réserve sur les exercices principaux.
+
+        <div class="block-box">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+            <div>
+              <strong>${escapeHtml(wk.blockInfo.title)}</strong><br/>
+              <span style="font-weight:600;">${escapeHtml(wk.cycleLabel)}</span><br/>
+              <span style="opacity:0.9;">${escapeHtml(wk.blockInfo.desc)}</span>
+            </div>
+            <button type="button" id="toggle-tempo-help" class="btn-mini" style="background:#fff;flex-shrink:0;">? Tempo</button>
+          </div>
+          ${state.tempoHelpOpen ? `
+            <div class="tempo-legend">
+              <strong>Lire un tempo (ex. 3-1-1-0) :</strong><br/>
+              • <strong>1er chiffre (3 s)</strong> : descente / freinage contrôlé<br/>
+              • <strong>2e chiffre (1 s)</strong> : pause en position basse (étirée)<br/>
+              • <strong>3e chiffre (1 s)</strong> : montée / poussée dynamique<br/>
+              • <strong>4e chiffre (0 s)</strong> : pause en haut (contraction)
+            </div>
+          ` : ""}
         </div>
+
         <div class="card" style="padding:13px 15px;">
           <div class="progress-head"><span>Progression Semaine ${state.selectedWeek}</span><span>${doneCount} / ${wk.sessions.length} séances (${pct}%)</span></div>
           <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
         </div>
-        ${wk.sessions.map((session, idx) => {
-          const wKey = `w${state.selectedWeek}_s${idx}`, isDone = !!state.workoutChecks[wKey];
+
+        ${wk.sessions.map((session, sIdx) => {
+          const wKey = `w${state.selectedWeek}_s${sIdx}`;
+          const isDone = !!state.workoutChecks[wKey];
+          const isOpen = state.openSessionKey === wKey;
+
+          let sessionTonnage = 0, loggedCount = 0;
+          session.exercises.forEach((_, eIdx) => {
+            const log = state.perfLogs[`${wKey}_e${eIdx}`];
+            if (log) {
+              loggedCount++;
+              sessionTonnage += Math.round((Number(log.weight) || 0) * (Number(log.reps) || 0) * (Number(log.sets) || 1));
+            }
+          });
+
           return `
             <article class="workout-card ${isDone ? "done" : ""}">
               <div class="meal-top">
-                <div>
-                  <div class="meal-slot">${escapeHtml(session.day)} · ~${escapeHtml(session.duration)}</div>
-                  <h3 class="meal-name">${escapeHtml(session.title)}</h3>
-                </div>
+                <button type="button" class="session-toggle" data-toggle-session="${wKey}">
+                  <div class="meal-slot">${escapeHtml(session.day)} · ~${escapeHtml(session.duration)} · ${loggedCount}/${session.exercises.length} notés${sessionTonnage > 0 ? ` · ${sessionTonnage.toLocaleString("fr-FR")} kg` : ""}</div>
+                  <h3 class="meal-name">${isOpen ? "▾ " : "▸ "}${escapeHtml(session.title)}</h3>
+                </button>
                 <button type="button" class="meal-check ${isDone ? "checked" : ""}" data-check-workout="${wKey}" aria-label="Valider cette séance">
                   ${isDone ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ""}
                 </button>
               </div>
-              <ul class="exo-list">
-                ${session.exercises.map((ex) => `
-                  <li class="exo-item">
-                    <div class="exo-head"><span class="exo-name">${escapeHtml(ex.name)}</span><span class="exo-scheme">${escapeHtml(ex.scheme)} · Repos ${escapeHtml(ex.rest)}</span></div>
-                    <div class="exo-cue">${escapeHtml(ex.cue)}</div>
-                  </li>
-                `).join("")}
-              </ul>
+
+              ${isOpen ? `
+                <ul class="exo-list">
+                  ${session.exercises.map((ex, eIdx) => {
+                    const { variant, oKey } = getExoVariant(wk.block, freq, sIdx, eIdx, ex);
+                    const pKey = `${wKey}_e${eIdx}`;
+                    const saved = state.perfLogs[pKey] || null;
+                    const hist = getPerfHistoryStats(variant.name, pKey);
+
+                    const curW = saved ? saved.weight : (hist.lastLog ? hist.lastLog.weight : "");
+                    const curR = saved ? saved.reps : (hist.lastLog ? hist.lastLog.reps : "");
+                    const curS = saved ? saved.sets : ex.sets;
+                    const curScore = saved ? ((Number(saved.weight) || 0) > 0 ? Number(saved.weight) * Number(saved.reps) : Number(saved.reps)) : 0;
+                    const isPR = saved && hist.bestScore > 0 && curScore > hist.bestScore;
+                    const exoTon = saved ? Math.round((Number(saved.weight) || 0) * (Number(saved.reps) || 0) * (Number(saved.sets) || 1)) : 0;
+
+                    return `
+                      <li class="exo-item">
+                        <div class="exo-head">
+                          <span class="exo-name">${escapeHtml(variant.name)}</span>
+                          <button type="button" class="btn-mini" data-swap-exo="${oKey}" data-swap-len="${ex.variants.length}">🔄 Remplacer</button>
+                        </div>
+                        <div class="exo-meta">
+                          <span class="badge green">${escapeHtml(ex.scheme)}</span>
+                          <span class="badge sky">Tempo ${escapeHtml(variant.tempo)}</span>
+                          <button type="button" class="btn-mini timer" data-start-timer="${ex.restSec}" data-timer-label="${escapeHtml(variant.name)}">⏱️ Repos ${escapeHtml(ex.rest)}</button>
+                        </div>
+                        <div class="exo-cue">${escapeHtml(variant.cue)}</div>
+
+                        <div class="perf-box">
+                          <div class="perf-prev">
+                            <span>${hist.lastLog ? `Dernière perf : <strong>${hist.lastLog.weight} kg × ${hist.lastLog.reps}</strong>` : "Notez votre charge & reps pour suivre vos records"}</span>
+                            ${isPR ? `<span class="pr-badge">🏆 Nouveau record !</span>` : (exoTon > 0 ? `<span style="font-weight:700;color:var(--primary);">${exoTon.toLocaleString("fr-FR")} kg</span>` : "")}
+                          </div>
+                          <div class="perf-inputs">
+                            <div>
+                              <label for="w_${pKey}">Poids (kg)</label>
+                              <input id="w_${pKey}" type="number" step="0.5" min="0" max="500" placeholder="0" value="${curW}" />
+                            </div>
+                            <div>
+                              <label for="r_${pKey}">Reps</label>
+                              <input id="r_${pKey}" type="number" step="1" min="1" max="200" placeholder="${escapeHtml(String(ex.reps).split('-')[0])}" value="${curR}" />
+                            </div>
+                            <div>
+                              <label for="s_${pKey}">Séries</label>
+                              <input id="s_${pKey}" type="number" step="1" min="1" max="20" value="${curS}" />
+                            </div>
+                            <button type="button" class="btn-log ${saved ? "saved" : ""}" data-save-perf="${pKey}" data-exo-name="${escapeHtml(variant.name)}">${saved ? "✓ Sauvé" : "Noter"}</button>
+                          </div>
+                        </div>
+                      </li>`;
+                  }).join("")}
+                </ul>
+              ` : ""}
             </article>`;
         }).join("")}
       `;
 
-      document.getElementById("sport-week-select").onchange = (e) => { state.selectedWeek = Number(e.target.value); renderSport(); };
+      document.getElementById("sport-week-select").onchange = (e) => {
+        state.selectedWeek = Number(e.target.value);
+        state.openSessionKey = null;
+        renderSport();
+      };
       document.getElementById("sport-freq-select").onchange = (e) => {
         state.profile.freq = Number(e.target.value);
+        state.openSessionKey = null;
         saveJSON(STORAGE_KEYS.profile, state.profile);
         renderSport();
         showToast(`Programme mis à jour (${state.profile.freq} séances/semaine)`);
       };
+      document.getElementById("toggle-tempo-help").onclick = () => {
+        state.tempoHelpOpen = !state.tempoHelpOpen;
+        renderSport();
+      };
+      el.querySelectorAll("[data-toggle-session]").forEach((btn) => {
+        btn.onclick = () => {
+          const k = btn.getAttribute("data-toggle-session");
+          state.openSessionKey = state.openSessionKey === k ? null : k;
+          renderSport();
+        };
+      });
       el.querySelectorAll("[data-check-workout]").forEach((btn) => {
         btn.onclick = () => {
           const k = btn.getAttribute("data-check-workout");
-          state.workoutChecks[k] = !state.workoutChecks[k];
+          const next = !state.workoutChecks[k];
+          state.workoutChecks[k] = next;
           saveJSON(STORAGE_KEYS.workoutChecks, state.workoutChecks);
           renderSport();
+          if (next) showToast("🎉 Séance validée ! +100 XP");
+        };
+      });
+      el.querySelectorAll("[data-swap-exo]").forEach((btn) => {
+        btn.onclick = () => {
+          const k = btn.getAttribute("data-swap-exo");
+          const len = Number(btn.getAttribute("data-swap-len")) || 3;
+          state.exoOverrides[k] = ((state.exoOverrides[k] || 0) + 1) % len;
+          saveJSON(STORAGE_KEYS.exoOverrides, state.exoOverrides);
+          renderSport();
+          showToast("Exercice remplacé par une variante équivalente");
+        };
+      });
+      el.querySelectorAll("[data-start-timer]").forEach((btn) => {
+        btn.onclick = () => startRestTimer(btn.getAttribute("data-start-timer"), btn.getAttribute("data-timer-label"));
+      });
+      el.querySelectorAll("[data-save-perf]").forEach((btn) => {
+        btn.onclick = () => {
+          const pKey = btn.getAttribute("data-save-perf");
+          const exoName = btn.getAttribute("data-exo-name");
+          const wVal = parseFloat(document.getElementById(`w_${pKey}`).value);
+          const rVal = parseInt(document.getElementById(`r_${pKey}`).value, 10);
+          const sVal = parseInt(document.getElementById(`s_${pKey}`).value, 10) || 1;
+          const weight = isNaN(wVal) ? 0 : Math.max(0, wVal);
+          if (isNaN(rVal) || rVal <= 0) return showToast("Indiquez le nombre de répétitions réalisées");
+
+          const hist = getPerfHistoryStats(exoName, pKey);
+          const score = weight > 0 ? weight * rVal : rVal;
+          const beatPR = hist.bestScore > 0 && score > hist.bestScore;
+
+          state.perfLogs[pKey] = { weight, reps: rVal, sets: sVal, exoName, ts: Date.now() };
+          saveJSON(STORAGE_KEYS.perfLogs, state.perfLogs);
+          renderSport();
+          showToast(beatPR ? "🏆 Nouveau record personnel enregistré ! +50 XP" : "Performance enregistrée (+20 XP)");
         };
       });
     }
@@ -1413,10 +1992,12 @@
         showToast("Profil et calculs mis à jour");
       };
       document.getElementById("st-reset-plan").onclick = () => {
-        if (!confirm("Réinitialiser vos repas remplacés et toutes vos cases cochées ?")) return;
-        state.mealOverrides = {}; state.mealChecks = {}; state.workoutChecks = {}; state.shopChecks = {};
+        if (!confirm("Réinitialiser vos remplacements, performances sport et cases cochées ?")) return;
+        state.mealOverrides = {}; state.mealChecks = {}; state.workoutChecks = {};
+        state.exoOverrides = {}; state.perfLogs = {}; state.shopChecks = {};
         saveJSON(STORAGE_KEYS.mealOverrides, {}); saveJSON(STORAGE_KEYS.mealChecks, {});
-        saveJSON(STORAGE_KEYS.workoutChecks, {}); saveJSON(STORAGE_KEYS.shopChecks, {});
+        saveJSON(STORAGE_KEYS.workoutChecks, {}); saveJSON(STORAGE_KEYS.exoOverrides, {});
+        saveJSON(STORAGE_KEYS.perfLogs, {}); saveJSON(STORAGE_KEYS.shopChecks, {});
         closeSettings(); renderCurrentTab(); showToast("Planning réinitialisé");
       };
       document.getElementById("st-logout-license").onclick = () => {
@@ -1500,6 +2081,8 @@
       state.mealOverrides = loadJSON(STORAGE_KEYS.mealOverrides, {});
       state.mealChecks = loadJSON(STORAGE_KEYS.mealChecks, {});
       state.workoutChecks = loadJSON(STORAGE_KEYS.workoutChecks, {});
+      state.exoOverrides = loadJSON(STORAGE_KEYS.exoOverrides, {});
+      state.perfLogs = loadJSON(STORAGE_KEYS.perfLogs, {});
       state.shopChecks = loadJSON(STORAGE_KEYS.shopChecks, {});
       state.weights = loadJSON(STORAGE_KEYS.weights, []);
       if (!state.profile) return showScreen("onboarding");
