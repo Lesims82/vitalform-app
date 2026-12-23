@@ -97,9 +97,12 @@
     .btn-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #FECACA; width: 100%; }
 
     .alert-error {
-      background: var(--danger-bg); color: var(--danger); border: 1px solid #FECACA;
-      border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13.5px; font-weight: 600; margin-bottom: 12px;
+      background: var(--danger-bg); color: #991B1B; border: 1.5px solid #FCA5A5;
+      border-left: 4px solid var(--danger);
+      border-radius: var(--radius-sm); padding: 11px 13px; font-size: 13.5px; font-weight: 700; margin-bottom: 12px;
+      animation: errShake 0.28s ease;
     }
+    @keyframes errShake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
     .license-footer { text-align: center; margin-top: 18px; font-size: 13px; color: var(--text-muted); }
     .license-footer a { color: var(--primary); font-weight: 600; text-decoration: none; }
     .license-footer a:hover { text-decoration: underline; }
@@ -125,7 +128,7 @@
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .icon-btn:hover { background: var(--surface-soft); }
-    .main-content { flex: 1; padding: 14px 14px calc(var(--nav-height) + 34px); }
+    .main-content { flex: 1; padding: 14px 14px calc(var(--nav-height) + 64px); }
     .tab-panel { animation: tabSlideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
     @keyframes tabSlideUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -345,7 +348,8 @@
       font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
       color: var(--primary); margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center;
     }
-    .shop-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid #EEF2F1; cursor: pointer; }
+    .shop-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 4px; border-top: 1px solid #EEF2F1; cursor: pointer; border-radius: 8px; }
+    .shop-item:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
     .shop-item:first-of-type { border-top: none; }
     .shop-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .shop-check {
@@ -397,13 +401,20 @@
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
     .modal-sheet {
       width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; background: var(--bg);
-      border-radius: 22px 22px 0 0; padding: 18px 16px 32px; box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.2);
+      border-radius: 22px 22px 0 0; padding: 0 16px 32px; box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.2);
+    }
+    .modal-header {
+      position: sticky; top: 0; z-index: 6; background: var(--bg);
+      padding: 16px 0 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
     }
     .toast {
-      position: fixed; bottom: calc(var(--nav-height) + 14px); left: 50%; transform: translateX(-50%);
-      background: #0F172A; color: #fff; padding: 10px 16px; border-radius: 999px;
-      font-size: 13px; font-weight: 600; z-index: 80; box-shadow: var(--shadow-md); max-width: 90%; text-align: center;
+      position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.94); color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; z-index: 85; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24);
+      max-width: 90%; text-align: center; pointer-events: none; backdrop-filter: blur(8px);
+      animation: toastIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    @keyframes toastIn { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
     .info-box {
       background: var(--primary-light); border: 1px solid var(--primary-border); color: #065F46;
       border-radius: var(--radius-md); padding: 11px 13px; font-size: 12.5px; margin-bottom: 12px;
@@ -426,7 +437,7 @@
       <div class="card">
         <h1 class="card-title" style="font-size:19px; margin-bottom:6px;">Activer votre accès</h1>
         <p class="card-subtitle" style="margin-bottom:16px;">Saisissez votre clé de licence personnelle pour déverrouiller votre programme sur cet appareil.</p>
-        <div id="license-error" class="alert-error hidden"></div>
+        <div id="license-error" class="alert-error hidden" role="alert"></div>
         <form id="license-form">
           <div class="field-group">
             <label class="field-label" for="license-input">Clé de licence</label>
@@ -571,8 +582,8 @@
 
     <!-- MODALE RÉGLAGES -->
     <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
-      <div class="modal-sheet">
-        <div class="card-header" style="margin-bottom:14px;">
+      <div class="modal-sheet" id="settings-sheet">
+        <div class="card-header modal-header">
           <h2 id="settings-title" class="card-title" style="font-size:18px;">Réglages & Profil</h2>
           <button id="close-settings-btn" class="icon-btn" aria-label="Fermer">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -582,8 +593,9 @@
       </div>
     </div>
 
+    <input id="import-backup-input" type="file" accept="application/json,.json" class="hidden" />
     <div id="rest-timer-bar" class="rest-timer-bar hidden" role="status" aria-live="polite"></div>
-    <div id="toast" class="toast hidden"></div>
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
   </div>
 
   <script>
@@ -614,7 +626,8 @@
       exoOverrides: "vf_exo_overrides_v1",
       perfLogs: "vf_perf_logs_v1",
       shopChecks: "vf_shop_checks_v1",
-      weights: "vf_weight_history_v1"
+      weights: "vf_weight_history_v1",
+      autoTimer: "vf_auto_timer_v1"
     };
 
     const DAYS_SHORT = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
@@ -768,11 +781,13 @@
     // =========================================================================
     // ÉTAT GLOBAL & UTILITAIRES
     // =========================================================================
+    function getTodayDayIndex() { return (new Date().getDay() + 6) % 7; }
+
     const state = {
-      activeTab: "home", selectedWeek: 1, selectedDay: 0,
+      activeTab: "home", selectedWeek: 1, selectedDay: getTodayDayIndex(),
       profile: null, mealOverrides: {}, mealChecks: {}, workoutChecks: {},
       exoOverrides: {}, perfLogs: {}, shopChecks: {}, weights: [],
-      openSessionKey: null, tempoHelpOpen: false
+      openSessionKey: null, tempoHelpOpen: false, autoTimer: true
     };
 
     function loadJSON(key, fallback) {
@@ -1525,9 +1540,10 @@
               <p class="card-subtitle">Actuel : <strong>${latestW.toFixed(1).replace(".", ",")} kg</strong> · Évolution : <strong>${deltaStr}</strong></p>
             </div>
           </div>
-          <form id="weight-form" style="display:flex;gap:8px;margin-bottom:10px;">
-            <input id="weight-input" type="number" step="0.1" min="35" max="220" placeholder="Ex : ${latestW.toFixed(1)}" required style="flex:1;" />
-            <button type="submit" class="btn btn-primary btn-sm" style="width:auto;padding:0 16px;">Ajouter</button>
+          <form id="weight-form" style="display:flex;gap:6px;margin-bottom:10px;align-items:center;">
+            <input id="weight-date" type="date" value="${new Date().toISOString().slice(0, 10)}" max="${new Date().toISOString().slice(0, 10)}" aria-label="Date de pesée" style="width:134px;padding:10px 8px;font-size:13px;" required />
+            <input id="weight-input" type="number" step="0.1" min="35" max="220" placeholder="Ex : ${latestW.toFixed(1)}" aria-label="Poids en kg" required style="flex:1;min-width:74px;padding:10px 9px;" />
+            <button type="submit" class="btn btn-primary btn-sm" style="width:auto;padding:11px 13px;">Ajouter</button>
           </form>
           ${renderWeightChartSVG(weights)}
           ${renderWeightTable(weights)}
@@ -1541,15 +1557,18 @@
       document.getElementById("weight-form").onsubmit = (e) => {
         e.preventDefault();
         const val = parseFloat(document.getElementById("weight-input").value);
+        const dateStr = document.getElementById("weight-date").value || new Date().toISOString().slice(0, 10);
         if (isNaN(val) || val < 35 || val > 220) return;
-        const today = new Date().toISOString().slice(0, 10);
-        const ex = state.weights.find((x) => x.date === today);
-        if (ex) ex.weight = val; else state.weights.push({ date: today, weight: val });
-        state.profile.weight = val;
+        const ex = state.weights.find((x) => x.date === dateStr);
+        const wasUpdate = !!ex;
+        if (ex) ex.weight = val; else state.weights.push({ date: dateStr, weight: val });
+        state.weights.sort((a, b) => a.date.localeCompare(b.date));
+        state.profile.weight = state.weights[state.weights.length - 1].weight;
         saveJSON(STORAGE_KEYS.weights, state.weights);
         saveJSON(STORAGE_KEYS.profile, state.profile);
         renderHome();
-        showToast("Pesée enregistrée (" + val.toFixed(1).replace(".", ",") + " kg)");
+        const frDate = dateStr.split("-").reverse().slice(0, 2).join("/");
+        showToast((wasUpdate ? `Pesée du ${frDate} mise à jour` : `Pesée du ${frDate} enregistrée`) + ` (${val.toFixed(1).replace(".", ",")} kg)`);
       };
       el.querySelectorAll("[data-del-weight]").forEach((btn) => {
         btn.onclick = () => {
@@ -1775,7 +1794,10 @@
               <span style="font-weight:600;">${escapeHtml(wk.cycleLabel)}</span><br/>
               <span style="opacity:0.9;">${escapeHtml(wk.blockInfo.desc)}</span>
             </div>
-            <button type="button" id="toggle-tempo-help" class="btn-mini" style="background:#fff;flex-shrink:0;">? Tempo</button>
+            <div style="display:flex;flex-direction:column;gap:5px;flex-shrink:0;align-items:flex-end;">
+              <button type="button" id="toggle-tempo-help" class="btn-mini" style="background:#fff;">? Tempo</button>
+              <button type="button" id="toggle-auto-timer" class="btn-mini ${state.autoTimer ? "timer" : ""}" style="${state.autoTimer ? "" : "background:#fff;"}">${state.autoTimer ? "⏱️ Auto : ON" : "⏱️ Auto : OFF"}</button>
+            </div>
           </div>
           ${state.tempoHelpOpen ? `
             <div class="tempo-legend">
@@ -1831,7 +1853,11 @@
                     const setList = normalizeLogSets(saved, ex.sets);
                     const curMetrics = getLogMetrics(saved);
                     const isPR = curMetrics.bestSetScore > 0 && hist.bestScore > 0 && curMetrics.bestSetScore > hist.bestScore;
-                    const repPlaceholder = String(ex.reps).split("-")[0];
+                    const isRounds = /tour/i.test(String(ex.reps));
+                    const isTimed = !isRounds && (/iso|s\b/i.test(variant.tempo) || /s\b/i.test(String(ex.reps)));
+                    const parsedTarget = parseInt(String(ex.reps).match(/\d+/)?.[0] || (isTimed ? "40" : (isRounds ? "1" : "10")), 10);
+                    const repPlaceholder = String(isNaN(parsedTarget) ? 10 : parsedTarget);
+                    const col2Label = isTimed ? "Sec." : (isRounds ? "Tours" : "Reps");
 
                     return `
                       <li class="exo-item">
@@ -1848,12 +1874,12 @@
 
                         <div class="perf-box">
                           <div class="perf-prev">
-                            <span>${hist.lastSummary ? `Dernière fois : <strong>${escapeHtml(hist.lastSummary)}</strong>` : "Notez chaque série indépendamment (poids & reps)"}</span>
+                            <span>${hist.lastSummary ? `Dernière fois : <strong>${escapeHtml(hist.lastSummary)}</strong>` : "Notez chaque série indépendamment"}</span>
                             ${isPR ? `<span class="pr-badge">🏆 Nouveau record !</span>` : (curMetrics.tonnage > 0 ? `<span style="font-weight:700;color:var(--primary);">${curMetrics.tonnage.toLocaleString("fr-FR")} kg</span>` : "")}
                           </div>
 
                           <div class="sets-header">
-                            <span>Série</span><span>Poids (kg)</span><span>Reps</span><span>OK</span>
+                            <span>Série</span><span>${isTimed || isRounds ? "Charge (kg)" : "Poids (kg)"}</span><span>${col2Label}</span><span>OK</span>
                           </div>
 
                           ${setList.map((st, idx) => {
@@ -1909,6 +1935,12 @@
       document.getElementById("toggle-tempo-help").onclick = () => {
         state.tempoHelpOpen = !state.tempoHelpOpen;
         renderSport();
+      };
+      document.getElementById("toggle-auto-timer").onclick = () => {
+        state.autoTimer = !state.autoTimer;
+        saveJSON(STORAGE_KEYS.autoTimer, state.autoTimer);
+        renderSport();
+        showToast(state.autoTimer ? "Auto-chrono activé à la validation" : "Auto-chrono désactivé");
       };
       el.querySelectorAll("[data-toggle-session]").forEach((btn) => {
         btn.onclick = () => {
@@ -1984,8 +2016,8 @@
 
           renderSport();
           if (nextDone) {
-            startRestTimer(restSec, `${exoName} · S${sIdx + 1}`);
-            showToast(beatPR ? `🏆 Nouveau record sur S${sIdx + 1} !` : `✓ Série ${sIdx + 1} validée · Repos lancé`);
+            if (state.autoTimer) startRestTimer(restSec, `${exoName} · S${sIdx + 1}`);
+            showToast(beatPR ? `🏆 Nouveau record sur S${sIdx + 1} !` : (state.autoTimer ? `✓ Série ${sIdx + 1} validée · Repos lancé` : `✓ Série ${sIdx + 1} validée`));
           }
         };
       });
@@ -2077,7 +2109,7 @@
               ${list.map((it) => {
                 const sKey = `w${state.selectedWeek}_${it.id}`, checked = !!state.shopChecks[sKey];
                 return `
-                  <div class="shop-item ${checked ? "checked" : ""}" data-shop-check="${sKey}">
+                  <div class="shop-item ${checked ? "checked" : ""}" role="checkbox" aria-checked="${checked ? "true" : "false"}" tabindex="0" data-shop-check="${sKey}">
                     <div class="shop-left">
                       <div class="shop-check">${checked ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ""}</div>
                       <div><div class="shop-name">${escapeHtml(it.name)}</div><div class="shop-qty">${formatQty(it.unit, it.qty)}</div></div>
@@ -2106,12 +2138,14 @@
         showToast("Cases de la semaine réinitialisées");
       };
       el.querySelectorAll("[data-shop-check]").forEach((row) => {
-        row.onclick = () => {
+        const toggleShop = () => {
           const k = row.getAttribute("data-shop-check");
           state.shopChecks[k] = !state.shopChecks[k];
           saveJSON(STORAGE_KEYS.shopChecks, state.shopChecks);
           renderShopping();
         };
+        row.onclick = toggleShop;
+        row.onkeydown = (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggleShop(); } };
       });
     }
 
@@ -2141,30 +2175,65 @@
               <option value="very" ${p.activity === "very" ? "selected" : ""}>Très actif</option>
             </select>
           </div>
-          <div class="field-row field-group">
-            <div><label class="field-label" for="st-goal">Objectif</label><select id="st-goal"><option value="cut" ${p.goal === "cut" ? "selected" : ""}>Perte de gras / Sèche</option><option value="bulk" ${p.goal === "bulk" ? "selected" : ""}>Prise de muscle</option><option value="recomp" ${p.goal === "recomp" ? "selected" : ""}>Maintien / Recomp</option></select></div>
-            <div><label class="field-label" for="st-duration">Durée</label><select id="st-duration"><option value="4" ${Number(p.duration) === 4 ? "selected" : ""}>4 semaines</option><option value="8" ${Number(p.duration) === 8 ? "selected" : ""}>8 semaines</option><option value="12" ${Number(p.duration) === 12 ? "selected" : ""}>12 semaines</option></select></div>
+          <div class="field-group">
+            <label class="field-label" for="st-goal">Objectif principal</label>
+            <select id="st-goal">
+              <option value="cut" ${p.goal === "cut" ? "selected" : ""}>Perte de gras / Sèche</option>
+              <option value="bulk" ${p.goal === "bulk" ? "selected" : ""}>Prise de muscle</option>
+              <option value="recomp" ${p.goal === "recomp" ? "selected" : ""}>Maintien / Recomposition</option>
+            </select>
           </div>
           <div class="field-row field-group">
-            <div><label class="field-label" for="st-diet">Préférence alimentaire</label><select id="st-diet"><option value="standard" ${p.diet === "standard" ? "selected" : ""}>Standard</option><option value="no_pork" ${p.diet === "no_pork" ? "selected" : ""}>Sans porc</option><option value="vegetarian" ${p.diet === "vegetarian" ? "selected" : ""}>Végétarien</option></select></div>
+            <div><label class="field-label" for="st-duration">Durée</label><select id="st-duration"><option value="4" ${Number(p.duration) === 4 ? "selected" : ""}>4 semaines</option><option value="8" ${Number(p.duration) === 8 ? "selected" : ""}>8 semaines</option><option value="12" ${Number(p.duration) === 12 ? "selected" : ""}>12 semaines</option></select></div>
             <div><label class="field-label" for="st-freq">Sport / semaine</label><select id="st-freq"><option value="3" ${Number(p.freq) === 3 ? "selected" : ""}>3 séances</option><option value="4" ${Number(p.freq) === 4 ? "selected" : ""}>4 séances</option><option value="5" ${Number(p.freq) === 5 ? "selected" : ""}>5 séances</option></select></div>
           </div>
-          <div class="field-row field-group">
-            <div><label class="field-label" for="st-budget">Budget alimentaire</label><select id="st-budget"><option value="budget" ${p.budget === "budget" ? "selected" : ""}>Budget modéré</option><option value="premium" ${p.budget === "premium" ? "selected" : ""}>Amélioré / Varié</option></select></div>
-            <div><label class="field-label" for="st-variety">Variété menus</label><select id="st-variety"><option value="vary" ${p.variety === "vary" ? "selected" : ""}>Varier chaque semaine</option><option value="repeat" ${p.variety === "repeat" ? "selected" : ""}>Répéter Semaine 1</option></select></div>
+          <div class="field-group">
+            <label class="field-label" for="st-diet">Préférence alimentaire</label>
+            <select id="st-diet">
+              <option value="standard" ${p.diet === "standard" ? "selected" : ""}>Standard</option>
+              <option value="no_pork" ${p.diet === "no_pork" ? "selected" : ""}>Sans porc</option>
+              <option value="vegetarian" ${p.diet === "vegetarian" ? "selected" : ""}>Végétarien</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="st-budget">Budget alimentaire</label>
+            <select id="st-budget">
+              <option value="budget" ${p.budget === "budget" ? "selected" : ""}>Budget modéré (aliments courants)</option>
+              <option value="premium" ${p.budget === "premium" ? "selected" : ""}>Amélioré / Varié</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="st-variety">Variété des menus</label>
+            <select id="st-variety">
+              <option value="vary" ${p.variety === "vary" ? "selected" : ""}>Varier chaque semaine</option>
+              <option value="repeat" ${p.variety === "repeat" ? "selected" : ""}>Répéter la Semaine 1</option>
+            </select>
           </div>
           <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
         </form>
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:6px;">Sauvegarde des données</h3>
+          <p class="card-subtitle" style="margin-bottom:12px;">Conservez une copie de votre profil, vos pesées et vos performances sportives.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button type="button" id="st-export-json" class="btn btn-secondary btn-sm">Exporter (.json)</button>
+            <button type="button" id="st-import-json" class="btn btn-secondary btn-sm">Importer (.json)</button>
+          </div>
+        </div>
         <div class="card">
           <h3 class="card-title" style="margin-bottom:8px;">Maintenance & Licence</h3>
           <p class="card-subtitle" style="margin-bottom:12px;">Licence enregistrée : <strong>${escapeHtml(maskedKey)}</strong></p>
           <div style="display:flex;flex-direction:column;gap:8px;">
             <button type="button" id="st-reset-plan" class="btn btn-secondary" style="width:100%;">Réinitialiser le planning & coches</button>
+            <button type="button" id="st-reset-onboarding" class="btn btn-secondary" style="width:100%;">Refaire le questionnaire de profil</button>
             <button type="button" id="st-logout-license" class="btn btn-danger">Se déconnecter / Changer de clé de licence</button>
           </div>
         </div>
       `;
-      document.getElementById("settings-modal").classList.remove("hidden");
+      const modalEl = document.getElementById("settings-modal");
+      const sheetEl = document.getElementById("settings-sheet");
+      modalEl.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      if (sheetEl) sheetEl.scrollTop = 0;
 
       document.getElementById("settings-form").onsubmit = (e) => {
         e.preventDefault();
@@ -2186,6 +2255,68 @@
         closeSettings(); updateTopbarContext(); renderCurrentTab();
         showToast("Profil et calculs mis à jour");
       };
+      document.getElementById("st-export-json").onclick = () => {
+        const payload = {
+          app: APP_CONFIG.brandName,
+          exportedAt: new Date().toISOString(),
+          profile: state.profile,
+          mealOverrides: state.mealOverrides,
+          mealChecks: state.mealChecks,
+          workoutChecks: state.workoutChecks,
+          exoOverrides: state.exoOverrides,
+          perfLogs: state.perfLogs,
+          shopChecks: state.shopChecks,
+          weights: state.weights,
+          autoTimer: state.autoTimer
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `vitalform-sauvegarde-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("Sauvegarde téléchargée (.json)");
+      };
+      document.getElementById("st-import-json").onclick = () => {
+        const inp = document.getElementById("import-backup-input");
+        inp.value = "";
+        inp.onchange = (ev) => {
+          const file = ev.target.files && ev.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const data = JSON.parse(String(reader.result || "{}"));
+              if (!data || !data.profile || typeof data.profile !== "object") throw new Error("invalid");
+              state.profile = data.profile;
+              state.mealOverrides = data.mealOverrides || {};
+              state.mealChecks = data.mealChecks || {};
+              state.workoutChecks = data.workoutChecks || {};
+              state.exoOverrides = data.exoOverrides || {};
+              state.perfLogs = data.perfLogs || {};
+              state.shopChecks = data.shopChecks || {};
+              state.weights = Array.isArray(data.weights) ? data.weights : [];
+              state.autoTimer = data.autoTimer !== undefined ? !!data.autoTimer : true;
+              saveJSON(STORAGE_KEYS.profile, state.profile);
+              saveJSON(STORAGE_KEYS.mealOverrides, state.mealOverrides);
+              saveJSON(STORAGE_KEYS.mealChecks, state.mealChecks);
+              saveJSON(STORAGE_KEYS.workoutChecks, state.workoutChecks);
+              saveJSON(STORAGE_KEYS.exoOverrides, state.exoOverrides);
+              saveJSON(STORAGE_KEYS.perfLogs, state.perfLogs);
+              saveJSON(STORAGE_KEYS.shopChecks, state.shopChecks);
+              saveJSON(STORAGE_KEYS.weights, state.weights);
+              saveJSON(STORAGE_KEYS.autoTimer, state.autoTimer);
+              closeSettings(); updateTopbarContext(); renderCurrentTab();
+              showToast("Sauvegarde restaurée avec succès");
+            } catch (err) {
+              showToast("Fichier de sauvegarde invalide");
+            }
+          };
+          reader.readAsText(file);
+        };
+        inp.click();
+      };
       document.getElementById("st-reset-plan").onclick = () => {
         if (!confirm("Réinitialiser vos remplacements, performances sport et cases cochées ?")) return;
         state.mealOverrides = {}; state.mealChecks = {}; state.workoutChecks = {};
@@ -2195,6 +2326,12 @@
         saveJSON(STORAGE_KEYS.perfLogs, {}); saveJSON(STORAGE_KEYS.shopChecks, {});
         closeSettings(); renderCurrentTab(); showToast("Planning réinitialisé");
       };
+      document.getElementById("st-reset-onboarding").onclick = () => {
+        if (!confirm("Revenir au questionnaire initial pour reconfigurer votre profil ?")) return;
+        localStorage.removeItem(STORAGE_KEYS.profile);
+        state.profile = null;
+        closeSettings(); showScreen("onboarding");
+      };
       document.getElementById("st-logout-license").onclick = () => {
         if (!confirm("Déconnecter cette clé de licence sur cet appareil ?")) return;
         localStorage.removeItem(STORAGE_KEYS.licenseValid);
@@ -2202,7 +2339,10 @@
         closeSettings(); showScreen("license");
       };
     }
-    function closeSettings() { document.getElementById("settings-modal").classList.add("hidden"); }
+    function closeSettings() {
+      document.getElementById("settings-modal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
 
     // =========================================================================
     // VALIDATION LICENCE POLAR & ROUTAGE
@@ -2240,10 +2380,12 @@
         } else {
           errEl.textContent = "Clé de licence invalide ou expirée";
           errEl.classList.remove("hidden");
+          errEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
         }
       } catch (err) {
         errEl.textContent = "Clé de licence invalide ou expirée (vérifiez votre connexion internet)";
         errEl.classList.remove("hidden");
+        errEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
       } finally {
         btn.disabled = false; btn.textContent = "Valider ma clé d'accès";
       }
@@ -2280,6 +2422,8 @@
       state.perfLogs = loadJSON(STORAGE_KEYS.perfLogs, {});
       state.shopChecks = loadJSON(STORAGE_KEYS.shopChecks, {});
       state.weights = loadJSON(STORAGE_KEYS.weights, []);
+      state.autoTimer = loadJSON(STORAGE_KEYS.autoTimer, true);
+      state.selectedDay = getTodayDayIndex();
       if (!state.profile) return showScreen("onboarding");
       updateTopbarContext(); showScreen("app"); switchTab("home");
     }
@@ -2364,7 +2508,7 @@
         saveJSON(STORAGE_KEYS.profile, state.profile);
         state.weights = [{ date: new Date().toISOString().slice(0, 10), weight: wVal }];
         saveJSON(STORAGE_KEYS.weights, state.weights);
-        state.selectedWeek = 1; state.selectedDay = 0;
+        state.selectedWeek = 1; state.selectedDay = getTodayDayIndex();
         updateTopbarContext(); showScreen("app"); switchTab("home");
         showToast("Programme personnalisé prêt !");
       });
@@ -2376,6 +2520,12 @@
 
       if (localStorage.getItem(STORAGE_KEYS.licenseValid) === "true") bootAfterLicense();
       else showScreen("license");
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
     }
 
     document.addEventListener("DOMContentLoaded", init);
