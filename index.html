@@ -62,7 +62,7 @@
     .field-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     input[type="text"], input[type="number"], input[type="date"], select {
       width: 100%; padding: 12px 13px; border-radius: var(--radius-md); border: 1.5px solid var(--border);
-      background: #FAFBFB; color: var(--text); font-size: 15px; font-family: inherit;
+      background: #FAFBFB; color: var(--text); font-size: 16px; font-family: inherit;
       outline: none; transition: border-color 0.18s, background 0.18s;
     }
     input:focus, select:focus { border-color: var(--primary); background: #fff; }
@@ -342,12 +342,12 @@
       font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
     }
     .sets-header {
-      display: grid; grid-template-columns: 36px 1fr 1fr 38px; gap: 6px;
+      display: grid; grid-template-columns: 34px 1fr 1fr 44px; gap: 6px;
       font-size: 10.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;
       padding: 0 2px 4px; text-align: center;
     }
     .set-row {
-      display: grid; grid-template-columns: 36px 1fr 1fr 38px; gap: 6px; align-items: center;
+      display: grid; grid-template-columns: 34px 1fr 1fr 44px; gap: 6px; align-items: center;
       padding: 4px 2px; border-radius: 9px; transition: background 0.16s;
     }
     .set-row.done { background: #ECFDF5; }
@@ -357,11 +357,11 @@
     }
     .set-row.done .set-num { background: #A7F3D0; color: #065F46; }
     .set-row input {
-      padding: 7px 5px; font-size: 13.5px; font-weight: 700; border-radius: 8px; text-align: center;
+      padding: 7px 5px; min-height: 44px; font-size: 16px; font-weight: 700; border-radius: 8px; text-align: center;
       background: #fff;
     }
     .set-check-btn {
-      width: 34px; height: 34px; border-radius: 9px; border: 1.5px solid #CBD5E1; background: #fff;
+      width: 44px; height: 44px; border-radius: 9px; border: 1.5px solid #CBD5E1; background: #fff;
       color: #64748B; font-size: 14px; font-weight: 800; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s;
     }
@@ -456,12 +456,12 @@
     .lex-input-wrap { position: relative; flex: 1; min-width: 0; height: 38px; display: flex; align-items: center; }
     .lex-ghost {
       position: absolute; inset: 0; display: flex; align-items: center; pointer-events: none;
-      font-size: 14.5px; font-family: inherit; font-weight: 500; white-space: pre; overflow: hidden;
+      font-size: 16px; font-family: inherit; font-weight: 500; white-space: pre; overflow: hidden;
       color: #94A3B8; z-index: 1;
     }
     .lex-input-wrap input {
       position: relative; z-index: 2; width: 100%; border: none !important; background: transparent !important;
-      padding: 6px 0 !important; font-size: 14.5px; font-weight: 500; color: var(--text); outline: none;
+      padding: 6px 0 !important; font-size: 16px; font-weight: 500; color: var(--text); outline: none;
     }
     .lex-input-wrap input::-webkit-search-cancel-button { display: none; }
     .lex-clear-btn {
@@ -573,6 +573,15 @@
       background: var(--primary-light); border: 1px solid var(--primary-border); color: #065F46;
       border-radius: var(--radius-md); padding: 11px 13px; font-size: 12.5px; margin-bottom: 12px;
     }
+
+    /* Cibles tactiles, focus clavier, options et avertissements */
+    .btn-mini, .btn-swap, .rest-timer-btns button { min-height: 44px; }
+    .meal-check, .icon-btn { width: 44px; height: 44px; }
+    button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .check-line { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 8px 0; font-size: 13.5px; line-height: 1.4; cursor: pointer; }
+    .check-line input { width: 20px; height: 20px; margin: 0; flex-shrink: 0; accent-color: var(--primary); }
+    .check-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; }
+    .hint { font-size: 12px; color: var(--text-muted); margin: 4px 0 0; }
   </style>
 </head>
 <body>
@@ -601,7 +610,8 @@
         </form>
       </div>
       <div class="license-footer">
-        Pas encore de clé ? <a id="polar-checkout-link" href="MON_LIEN_PAIEMENT_POLAR" target="_blank" rel="noopener">Obtenir un accès</a>
+        Pas encore de clé ? <a id="polar-checkout-link" target="_blank" rel="noopener">Obtenir un accès</a>
+        <div style="margin-top:12px;"><a href="legal.html">Mentions légales, confidentialité & santé</a></div>
       </div>
     </section>
 
@@ -673,6 +683,16 @@
           </div>
         </div>
         <div class="field-group">
+          <span class="field-label" style="display:block;font-size:13px;font-weight:600;">Aliments à éviter</span>
+          <div class="check-grid">
+            <label class="check-line"><input type="checkbox" data-ob-excl="lactose" /> Lactose</label>
+            <label class="check-line"><input type="checkbox" data-ob-excl="gluten" /> Gluten</label>
+            <label class="check-line"><input type="checkbox" data-ob-excl="nuts" /> Arachides & fruits à coque</label>
+            <label class="check-line"><input type="checkbox" data-ob-excl="fish" /> Poisson & crustacés</label>
+          </div>
+          <p class="hint">Aide au choix des menus, sans garantie en cas d'allergie : vérifiez les étiquettes et les traces. « Lactose » propose des versions sans lactose, qui ne conviennent pas à une allergie au lait.</p>
+        </div>
+        <div class="field-group">
           <label class="field-label">Type de planning / Budget</label>
           <div class="choice-grid" data-radio-group="budget">
             <button type="button" class="choice-btn active" data-value="budget"><strong>Budget modéré</strong><span>Poulet, œufs, thon, riz, avoine, légumes courants</span></button>
@@ -686,6 +706,10 @@
             <button type="button" class="choice-btn" data-value="repeat"><strong>Répéter la semaine</strong><span>Idéal batch cooking & courses simples</span></button>
           </div>
         </div>
+        <label class="check-line" style="margin-bottom:10px;">
+          <input id="ob-health" type="checkbox" required />
+          <span>J'ai compris que VitalForm donne des conseils généraux et ne remplace pas un avis médical. Je consulte un médecin avant de commencer en cas de maladie, blessure, grossesse, allaitement, trouble alimentaire ou traitement.</span>
+        </label>
         <button type="submit" class="btn btn-primary">Générer mon programme</button>
       </form>
     </section>
@@ -786,14 +810,14 @@
       customLogoFullDataUrl: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUExIQEhIUFx0ZFBYcFhISGiMaHB4fISEhFBkkJyQgJh0gISD/2wBDAQUGBggHCA8ICA8gFRIVICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICD/wAARCAFZAbgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6+ooorQzCkpaKLgFFFFAB3ooo7UALSUUUgCiiigQUUuKMUAJRS4oxTGJRinUUgExRiiloATFJTqKAEoxS0UCG4paWkoKEopcUYoEJS4paKBCYox70UtMYmPejApaKQgpM0GkoGFFLRQAUUUlABRRRQAUUtFACA0ppKCcjpTEFFAopDCiiigQUtJRTKCiiloATFFLRQISiiikAUUUUDCiiimIKKKKBhRRRSEFOxRSE0ALSE0maXFMYClpKWkIKSikpgLSd6KKAFBpaQUtIAoppop2GLS0n4UtAgoopCaACkzzRRQAClpKWkAUUlFABRRRQMWiiimIKSjrUc8sVvbyXE8ixRRqXd2OAoHUmgG0ldklFY3hzXI/EGlyahAhSHz3ijB6lVIwT7nrW12oMqVaFamqtN3i9UJS0UlI1DrRiilFMYlFBFFAgooopAFFFFABRRRTGJRS0UAHNFFHNAgooooAKKKKBhzRRRSFcKUUCigANJRRimMKXpRSUCFz70UlFIAooooAKWkooAWiiigBKKKKAFpaSimAUnNFFAwpaSlpCEooooAKKKWgBKKWkoAWkNGeelYOv+LNH8PRkXU3m3WMrbRYLn6/3R9aDGvXpYeDqVpKMV1ZsXFzBZ20lzczJDDGNzyOcBR6k1414x8cP4hc6fp5aLS0PJPDXBHc+i+g/E1h+JvFeqeJLjF0/k2inMdrGflHuf7x9zWArFaylK+iPy3POJJYxPD4bSn1fWX+S/Pr2PbPhbz4Pm54W8kH6LXdjpXBfCglvBMrn+O8kI/JRXedq1Wx+g5J/yLqP+FBRRRQeuFLSUo6UwA9KSlPTikFIAooooAKKKKYBRRRSAKKKKACiiigQUUUUDDvQeuKO9HemAUUUUgF7UdaTtS0AFFFJTAKKKXtSASlxR0FIWpgLRijNLSEJRRSZ5oGLRRRQAUUZooASilFJTAXvRxQKWkIKQ0GkoGFFFLQAmcUZqre6hZ6dF5t7cpAvbceT9B1NcjqPjtV3JploZD/z0m4H/fI5qlFvY8zG5phMEv8AaJpPtu/uR3ODgnsK53VvGOg6SGSS7FzOP+WNv85/E9B+deZav4h1bUVIvb9/K/55qdiD8B/WuWnvoF4j/eH24FDXLufGY3jBtWwkLecv8l/mdhrfxD1vUA0VgRplseD5ZzIR7t2/CuFluN7MdxZmOSxOST6+9V5Z5JW+Y4HoOlR5rCTufCYzH18XLnrzcn/Wy2RIWzSO2I2PtSK3rUdy+2PA5J5qUtTz46ux758MYDb/AA9sSRjznkl/NyB/KuzrK8OWP9m+FtLsSMNDbIrD3xk/qTWrXQf0JgKTo4WlSfSKX4BRRR3pHYLRSUUxi0lLSd6QBRRRQIUUUlFMoKKKKQgooooAKKKKACiiigAo7UUU0AfjSUtFAwpaSlFIQUlONNNMYfSiiigDJ8Ry6vB4eu59CMf2+FPMRZE3iQDkrj1I6e9eJxfF7xO/Mklsnv8AZwRX0EBzmvnD4m+F/wDhH/Fj3FtHt0/UczxYHCNn50/M5HsaVj4viZYqlCOJw9SUUtGk38n+n3GynxS8VyLujubNl9Rbinj4oeLQP9faf+Awry1ZGiO5GKn2q5BqCyEJN8revY1Ek0fnks0zNaqvK3qz0dPip4pVgX+xTL6NBj+RroNM+LkDuqaxpTwg8GW2beB/wE8/rXktPUVPM0aUOIsyou6qt+uv5n07perabrVp9q0y8juYx97afmX2IPIq8a+Y9O1W+0e+S+065a3nT+JejD0I7j2Ne5eEPGNr4ps2VlW31GEfvoAeCP76+o/lVxlc/Rsk4jpZg/Y1Vy1Pwfp/kdTRSUVZ9aFLRRQAvSkopM0CFpKKgvby206wmvr2ZYbeFdzu3b/E+1IUpKKcm7JD554beB57iVIooxlnc4Cj3NcFqvxA812ttDTC9DcuOT/uqf5n8q4fxN4uvPEl6QSbfTYjmKDPX/af1P8AKuTudfZcxWHHrKR/If1raMUleR+a5vxJVqydHBO0f5ur9Oy/H0OzvdSRHa51G7LSNzl23O30HWubvvEsjZSzhCj+/JyfyrnWneVi8js7t1ZjkmgHd70pVG9j4ebu7y1ZPLcT3Lb55WkPueB+FIG96S3trm6m8m0t5J5MZKxrnA9T6D3NLIhibYzozDrsbcB+I4/KsGZyg+XmtoOzRmo1bmpBzUNHNYXmr3hmxOueNNN00DKSTqX9kX5m/QGsyeTyov8AaPAr034M6GWmv/EUqfKo+ywE9ycFz/IfiaqK6nt5LgfreMpwtpfX0Wr/AMj2g8k9hRikWlNaH7qJRRR+FAB9KBQKUUDDpSUppKQgooooGFFFFMQUUUUgCiiigYUUUUCCiiigQUtJRnimUFFFFIQopabTqAENFLSUwEpaSl5oADXM+OfDi+J/CVxYooN5F++tWPaQDp+IyPxrpu1NNIxr0YV6UqVRXUlY+NHLB2VlKspwVPUH0pvUV6J8W/DB0bxQusWse2y1QljgcJMPvD8fvfnXnYFUfi2LwssJXlQnuv6TNCyvNhEUxyh6E/w//WrXb5RXNFsVp6bd+f8A6HI3zAZjJ7+1Zyh1R5NWh9tF/dmrWmald6RqlvqdhJsuIG3D0Yd1PsRxVA5BIxyKcvHWszKnKVOSlF2a2PqDR9Ttta0a11S1/wBVcJux3Q91PuDkVeNeO/CvxF9l1KXw/cviG7PmQZ/hlA5X8QPzHvXsVap3P3PKMwWPwka32tn6r+rhRRSd6o9dB9KKUUGgBK8M8feL/wC3tWbTrKb/AIldkxAIPEzjq59h0H5967n4neJToHhZre3l2XuoEwREHlFx87fkcfU186z3RCC3jOFH3sfyq4rqfC8TZhK31Om/OX6L9X8i5e3puB5UZIiH/j1Uh8tMV8113hDwJq3i+bzIR9l05GxJduvHuEH8R/Qd6b7s+FoYepXqKlRjeTObs7e6vryOzsbaS5uJDhYolLMa9It/A2l+HNMTV/HWoeWW/wBVptqwMkp9C388cD1rptU1Hwx8KtJ+waTaLcavMmQrnMj/AO3K3ZfRRjPb1rxvUdX1HWtSk1HU7lri4k7ngKOyqOwHpWZ69fDYXLdKtqlbt9mPr3flt3NzWfEkupQmwsbSLStKB+WzthgN7yN1c/XisD7vAqMPTs5pWPna1WdaXNUd3/W3ZeQ7rUittGWOAKhztGSeKpXF1v4U4Qd/WpUbmEaTmy/bW11rGqQWNnGXnuHEUSe5/wA5NfUug6Nb+H/D9no9tylsm0t/fbqzfic1558JPBz2FoPE+qQlLu4TFpGw5jjPVz6Fu3t9a9Wq35H6vw1lf1Wi8RUXvS28l/wd/uAUGiikfXiUUtFMApaSlpANooooAKB1opaAE70UtJTAKKKKQBRRRQAUUUUAFFFFABR2oooAO/SiiimAUopKUUDFpKWkoEJS0lFAC9aSlopAYXivw7B4o8L3mkSYEki74HP8Eo5U/wBD7E18o3ME1rcy21xG0U0LlJEbqrA4I/OvsvOK8E+M/hn7FrEPia0jxb3x8u5AHCygcH/gQH5j3qkfGcTZf7SmsXBax0fp/wAD9TyYtmhZGjkWSNsOhyp9DUbcNigHnmtLHwSirHX/AC3VhFqMYwr/ACuP7rVAWqHwzdx/an0u4bEN2MKT/C/b8/8ACpLlHtriS3lGHjO01lKB5kqXLNxFjuZbaaO4t3Mc0TB0cHlWByDX0v4Z12HxH4ctNViwGkXbKg/gkHDD8+foRXy6X969C+FHiMaX4ibRrmTFpqRATJ4SYfd/McfXFK1j6zhvHfVMT7Kb92enz6P9D3o0lL35opn6uA6UYzxSVW1C9TTdLu9QkOEtoXmOf9lSf6UhNpK7PnX4p63/AGr47u0R90GnD7JEO24cuf8Avon8q89LY6mpZ7mS6meeUlpJWMjE92Jyf516P8M/h1/wkc413WYT/ZEDYjibj7U4/wDZB39Tx610NcqPyRU62Y4tqCu5O/ov8kO+HPw3l1/y9a1xXh0jOYoej3Xv7J79T29a9O8a+NrDwVpUelaTFD/aLR4gt0UBLZOzMB+g71N458YWvgzQ1MaJJqE67LS3xgDHG4jsq/r0r5tub67vr2a9vp3uLmdi8kjnliaytc97GV6WTUfquE1qv4pdV/XRdNye7uri+vJry7mee4mYvJK5yzH1NQA4oBprvHGMuwWix8I05O71bJg1Seaka5c4/rWXJfY4iX/gRp2m2Wpa1qSWOmWk19dv0SNckD1PYD3PFPl7mkMJKbtYnmuDLx91PT/GvUPhz8NJr6aDX/ElsUslw9taSDmc9mcdl9B3+nXpvBHwltNIaLVPEhjvr9cNHar80MJ9T/fb9B716m2ScnrUtrZH3uUcPclq2KXpH/P/AC+/sNUYp1JQak+4FpKKKAFopKXNMBaaTSk0lIAooooAKWkopgKaTvRRSAKKKKACiiigAooooAKKXFJQFwooooAKSlxRTGFFFFIQppO9FFABRilGaWmAgopaSgBDWV4g0W28Q+H7zRrviO5QqG/uN1Vh9Dg1q0YFIicIzi4SV0z401HTbrTb+50+8jKXNrI0ci+4Pb271QLV7n8Z/DG1oPFdpHw2Le7x6/wOf/QT+FeFXI8qTjo3IraOp+Q4vCyweJlh5dNvNdAMrKwZGKspyCOoPrXZXlwusaJba5GB5q/uLpR2YdD+P9RXBlua3fDGopbahJY3J/0O+XynB6Bv4W/p+NW46HHXo3jzLdf0yxmlWV43Do5R1IZWB5UjkEUXML2txJbyfeQ4+voarF8VFjmUb6o+p/BfiRPFHhS21Ekfak/c3KjtIByfoRg/jXRV83fC3xSNB8XLZXUu2w1PEMmTwkn8DfmcH6+1fSOMcGs2rM/Xcnx31zDKUn7y0f8An8wrjfiddNZ/DHXXU4LwCIH/AHmVf5Guyrhfi1a3F78N7qzs4mlubi5t4o416sxkAA/OiO53Y1tYapbflf5HhXw+8Iz+MvES2jbo9OtsSXcy9l7ID/ebp7DJ7V9OajqGk+FPDT3kqJbafYxBY4oxjOOFRR6npWX4K8K2/hDwxb6TFte4P7y5mH/LWU9T9B0HsK8W+KHjb/hJNd/szT5d2laexVSp4ml6M/uB0H4nvVSfOz5yPJkuCdRr97L8+3oupy/iLXr3xLrtxq+oN+9lOFQH5YkHRB7D/wCvWO8iRrudtoHeo5J1hQu/PoPU1a8PeFPEfjbUDDpFkZVQ4eZzthh/3m9fYZPtWijpfofE0qNXFVLu7bfzbM2TUWPEXyr/AHj1rR0Pw7r/AImn8vRdLuL45w0ir8i/VzwPzr3Lwx8EfDmj7LjXnOuXg52uCluh9k6t/wACP4V3Os+JPC/grSUm1zVbHRLFBiNHYR59kQcn8BSc0tIn1mF4cbV6z5V2W/37fmeX+H/gSx2T+KdTAHU2lkefo0hH8h+Neq6fpPh/wnpEiWVta6VYxLulkJCDA/id26/UmvCvFv7U+l26vbeCNEkv5egvdQzFEPcRj5m/ErXz34u8f+L/AB1ceb4l1ua7iU5S1X93BH9Ixx+JyfekoSlqz6bD4LDYRfuY69+v3/5H034l+PS6p4htfBPwriTVNZv5hbLqcqZt4CerIp/1m0ZOTheO9e36dZf2dpVrYG6mu2gjCvcTtueZv4nY+pOT+NfNv7MHgMxwXnxB1CDDS7rPTgw6L/y1kH1PyD6N619NjpUzsnZHoRberFopQKMVmUJS0lOoASkpcUlMAooxRSAKKKMUwA0UUUDCiiikIKKMUfhQAUUUUAOopM0ZoEBpKKKBhSikooAdTfwpc0n40wEpaOtFAwpRSUDrSEOpKWigBKSloxTAWkpRQaQilqen2uraTdaXepvt7qMxuPY9x7jr+FfIfiHRbvR9YvdGvB/pFpIVB7OOxHsRg/jX2PXkXxl8L/arCDxRaRZltcQ3WByYyflb8CcfQ+1XF2Z8rxHgXWoLEwXvQ/Lr92/3nzjuJpQ2O9TahD5M29R8snP0Pes9n966lqfHU7VIqSOuN9/aWnxXTHNxEPKl9/Q1VLViafeG1ufmP7qQbXHt61qSNtYrnOKlxOSdHklZbD3fj+or6h+G3ir/AISrwfDNNJu1Czxb3Q7lgPlf/gQ5+ua+VS+a7T4Z+LB4V8ZwyXEm3T77FtdZPCgn5X/4Cf0JqZwuj28mxf1TELm+GWj/AEfy/I+qegpGVH2h0VtrBhkZwR0I96UkZxmop54raGS4nkWKGJS7u3RVAySfwrmP0t26nn3xb8WN4c8M/wBnWUm3UtTDRoVPMUXR3+vOB9T6V80+YsMeSdqqOa6Hxh4nl8W+KrzV2JELt5duh/giH3R/U+5rW+Hfw+fxprRudRRhoNiwNxjj7S/URA+ndj6YHeulR5VqfnGLqTzXG8lPbZenf9Sx8Ofhld+NpE13WfMs9BB/dqPlkusHovovq3foPUfQl5eeGfA3hY3F3PaaFolkuNzfIi+w7sx9OSTWP448deHPhl4ObWdXKxwRAQ2llAAHuHA+WKMdhjqegHNfB3j34j+JviX4g/tLXLgiFCfsthCT5Nqp7KO7erHk+w4rPWb8j7fBYKlgqfLBa9/66HtPxB/ah1O/aXTvh7anTLXlTqd0gaeQeqIchB7nJ9hXzxqGpahq+oyajrGoXGoXkhy89zKZHP4n+VNisnODK232HWriW8KY2oCfU81vGFtjocrlSJXb7qkj1rp/B/hS88X+L9M8OWRPnX0oRmA4iQcu5+igmsY9Pavq39mbwR/Z+hXXjrUIcXOpA29iGHKwKfmcf77DH0X3pyfLG4R95nvWl6VY6Ho1lo+mQiGysoVghQdlUYH49/rVyilAriOkWkopM0CFzS00c06mMTNJRRSAKKKKAFFBpKKYBRRRSEFFFFAxc+lFFGaAFopAaKBCUUUUDCijvRQAUUUUAFFFFMYUUdKKBBRRRSAM06m0UxjqTNFJSELRRSUwFqG5tre9s5rO6jEtvOhjkQ9GUjBFS+9FANJqzPkbxh4cl0PW7/Qp8kwtmGQ/xoeUb8Rwfxrz1mIYhhgg4I9K+rPjD4Z/tLQI/EFrHm604YlwOXhJ5/75PP0Jr5g1u2MU63SD5JOG9m/+vXTSlfRn5dXwv1HGSw32XrH0/rQoF60rO6M0XlsfnQY+orFzTo5mhkEi9R+tdHKXUo8ysdAXx3qF3DKR2NV1uFmQOh4Pb0pS2KaRxqDT1Pqv4QeKz4l8FJa3cu/UtL2282Ty6Y/dv+QwfdazPjb4oGneGovDlrLi71QZmweUgB5/76PH0Brw3wB4ybwb41tdTmZvsEv+j3iLzujY9QO5U4I+lN8U+JLnxT4svtauMqsz7YUJ/wBXEOEX8v1JrndK079D6atmj/s9U/tvT5d/u0Kuj6be61rdno+nruubuURp6Lnqx9gMk/SvrqxtdE8EeC/KaZLXS9Lt2lnuJOMgDc8je55P6V5f8DvCgS0ufF95F88ubazyOi5+dx9T8v4GuI/an8fSRW1j8NdLn2vdqt5qjKfuxA/uoz/vEFiPRV9azm+aXKj0Mjwao0fbzXvS/L/g7/ceDfE/x9qnxT8dT6zNvh0yDMOn2rHi3hz1I/vt1Y/QdAK5y3hjgXCDnux6mkjVUjCIMAfrT81tFJHtt3Jg1SxK0kgjXqarA1qRJ9m003TjEk/yx59O5rRGM5cq82bngvwlc+OfHeneGbQskc75nlX/AJZQrzI/5cD3Ir9AbGxtdN0+20+xhWC0tYlhhjXoiKMAfkK8V/Zv8Df2F4Mk8W30O3UNbA8jcOY7UH5f++z830C17pXJVlzOx1U48sQ706kozWJqLTTSk02mAo9KU0gooAKKKKQBRRRTGLSUtJQIKKKKQBRRRQMKWkpaBCd6KKKBhRilop2EFJS5ooGJRRS4osAlFLikpCCiiimAUUUUAFFFKOtIBaKKKAEpKdSUwEpaKKQDJI45oXhmQSRyKUdG6MCMEflXyh448KNoWv32hygm3b95bSHvGeVP1HQ/SvrE9a89+K/hsax4WOqW6ZvNMBk4HLxfxj8PvfgapOx85xBgXicN7Wn8cNV6dV+p8czK8Erwyja6Eqw96hLZFdF4l012xqcK5AAWbH6N/T8q5gtivQhLmVz5nC1Y4ikpx+fqTxzPEdyNj+tTf2g5H3VzVAtmn2ttLd3PlodiKN0kmOEX1/wHrV3tqdEoQtzSNSxSS4k+0Sn5U+6O2fWuk8PaLd+JPE1joVkSJbqQKXx/q0HLMfYAE1lRlAioi7UUYUegr6J+BvhAWWjT+LryLFxfgw2uR92EH5m/4Ew/JfesakrK5jhKDxmJVO2nX0PS7q90XwT4Lmu5yLbSNGtCx9QiDge7E8e5Nfnd4o8QXvi3xdqnibUuLrUZzMy5yI16Ig9lUAfhX0L+1N49K/Yfh3p03Lbb3Utp7f8ALKM/+hn/AIDXy+GrCmras/QZWSUVsiUGng1CDShsc1sRY09K0+XVNTis4+A3Lt/dUdTXb+B/C7fEn4o2Ph62Vl0qH57h1/gtkI3H6scKP94VmRxr4b+Hxu5cJqeujbED1itx1b2z/UV9S/s7+Af+ES+Hw1y/g2atrwWdgw+aK3H+qT2yCWP+8PSolKyucWHf1irKp9mOi8+7+/T5M9lhhht7eO3t4lihiURxxqMBFAwAPYCpBSUtch6oUlLRTGIQaMU6igBtFL3pKQBRRRQAdetFLikpgFFFLQMSgUYoxQAUUtJjmgQUUGigYZNFFFFxXDJPaiiikAUUd6KAClpKKAClxSUtACUUUUDCiiigQUo60lGaYWHUUgpaQCUUtJQIO1FFJQMXtTSFZSrqGUjBBGQR6U6koA+VfHWkx+CPGVzpNxGf7KugZ7KQjIEbHmM+u05H0xXnl/4WW5c3Gj3CeW3IjY5A+jD+tfVPxg8HHxd4Fla0i36ppmbm2x1cAfPH+IH5gV8jQs0eGjdkzz8pIrrpxclzRdn1PzfMMtlgsVKphpcqlrbdEkXhW8iYPqV3b2kI6kNuY/QVcmazSBbTT4zHbqclm+9K395v6DtVKR2kbc7Fj6sc0qN2rdRd/edzjkqk7Sqyvbpsjf8ACPh668VeLrDQrbKid8zSD/lnEOXb8v1Ir6913WtH8DeBrzWLpRBpmj2uViXjIUYRB7k4Ue5rz74G+EBpXheTxNdxYvNVAEORyluDx/30efoBXkX7VPxBNxq1l8OtNnzDZlbzUip+9KR+6jP+6DuPuy+lctR88uVdD7jKML7Cj7SS96X5dP8AM+f9f1y/8S+JNR8Q6rJ5l7qE7TynsCTwo9gMAewFZ4aod3vSg1oerYsA1v8AhLQx4g8Rw2cx2WcQM93IeAkS8nn36fjXNhwBk12klz/wjXgA2MZ2ajrfzzn+KO3HRfx/qaDixc5qHs6fxS0Xl3fyR2XgXQ3+MHxviR4SPD+n4mlUDCpaxnCJ7F2x+BPpX3MAoACqFUDAAGAB6V5R8Bfh+fAvw1glvofL1nWNt5eZHzRgj93F/wABU8+7GvWK5pyuztoUY0aapw2QoozRxQag3CiilpgFJnFLTaQBRRRQAUUUUALmikooAM0tJRTAMcUYNFLQAlFFAoAXNHFJRQAZooopCCilFGeaBiYpcUtFMBuKKdSUAJRRS5osMSig+1FABRRRRYAoopcUAA6UtFFIQU2lzSUwClpBS0AJS0UUgEHBB7ivkT4xeER4S8cyy2sWzTNU3XNtgcI2f3kf4E5Hswr67rivid4OXxp4Fu7CKMHULb/SbJu/mKPu/wDAhlfxFbUZ8kjzsxwqxFFpLVao+Ngcjmui8D+F5vGPjaw0NNwgdvNupB/BCvLH6noPciuYDlCVkBQqSGDDBUjqDX1d8EvBbeHvCLa3fwGPUtXAcKww0UA5RfbP3j9R6V21pckbnymBwrxFdRey1Z2Xi/xRpfgDwBqPiG6RUtNMt8QwDje2NscS/U4Ffmvq2q32ua1fa1qcxnvr6ZrieQ/xOxyfw7D2Ar3z9qz4hHVPFVp8P9OmzZ6QRcXxU8PcsPlQ/wC4h/N/avnENniuKCsrn3L7EwNPDe9Qg1NBFJPKI4hk9z2Hua0Ibsrs1NHtI7m+825OLS3HmzE9MDt+Nep/BPwnP8Tvi/8A2rqcBfRdHK3dwrD5Wwf3MP4kZI9FPrXmdql1qtxaeFvDtrJeXV3KsapGMtcSHoB7D8uPavv34U/Du0+GvgK20NGSbUJT9o1C4Uf62cjkD/ZUYUewz3qZystDGnByn7WS8l6f8E7zOTk9TRQKK5zsFpKWimAd6WkooADTaWlFADcGlpcCjFIBKKKKACijFLigBKKXFGKAEo/GgUUxhj3oFFFDAKKKKQhDRS/hRVDHYoooqSQopKKBhRRRQAYFLikozQIWikzSUDFoxiiimAtFJR7UgCikooAXvRRR+NAC0lLSUCDvQRRRQMSl+lFFAjy2T4J+HJ/iRd+LbxzPayyC4TTNmIxN1ZmP8Sk87fUnPpVz4tfFPS/hd4Olv5njm1m6Vo9NsieZZMffI7IvUn8Opr0KdZpLaRLecQSspCSlA+w+u09a8B8Tfsv6b4w1+fXvEfxE8QahqM/3pZI4cKOyqoXCqOwHFVzOXxGVOjClfkVrnxNe3t3qWoXOo39w9zd3UrTTTOctI7HLMfqTVcHnrivslf2PPCS9fGWtn/tjD/hUg/Y98Hk/N4x1sj2jhH/stac6NLHxzG0Q++5PsoroPDfhvxN411RdD8J6PNezsfnWEYWMf3pHPCj3J/OvsbRf2VvhXpU6zX0eqa2y87by62xn6rGFz+deyaNomjeHdMTTNB0q00uzTpDaxCNfqcdT7mk59ieRN6nlnwY+B+mfDG1Oq6jLFqfii4TZJdKP3dqp6xw5557seT7DivZBRjNL0rN6loTFLS0lIYUUlLQIDRzRS0DEwaKKSgB1FJRmgQUUUUDDFLSUUCFpO9JS0DDFGKKKBBgUtJmjNAxaTFFLQAmPeilooC4lH4UlGaACiiigAopcUlABRRRQAUUtFABRSUtACfhQKWk+tMApaSlpAJRQaKAClpKKAClpKKAClpKKYC0YoopAJSgCkpaADFGPekyaO9MBaKKKQgopKWmMSiilxQAgpc0nOaKQC9qTvR3o5pgFFFFIApaKSgAooopgFLSUUgFpKKKACiiigApaSj6UALRSUUABoxRRTGApaD6Vw/iX4t/DfwdrUmi+J/FVvpmoxosjQSxSE7WGVOQpBB9jSEdzmkxXFeFfip8PvG+rSaT4V8UWuqX0URnaCNXVtgIBYblGcEjp612maYC0UcVU1LUbLSNKutU1K5S0srSJp555DhY0UZLH6CgC3S8V5UP2hvgwf+Z+sh/2xm/+Irs5fG/hO38Cr45uNZji8OPGsq37RuFKM21Wxjdgkjt3pAdDmkrzWH4+fBy5uIreDx5ZPLK4jRRFL8zE4A+56muo8XeNvC/gTT4NR8W6xFpVrPL5EcsqswZ8Ftvyg9gTTA6KivLV/aE+DBGf+E+sv+/M3/xFO/4aF+C//Q/WX/fmb/4ijUD1CivLj+0L8Fx18f2X/fmb/wCIpB+0L8GD08fWX/fmb/4ijUD1KiuP8J/E3wJ46vrmx8JeI4NWuLWMSzRxI6lEJxn5lHc12IFIAorifFXxX+HfgnWF0fxT4qtdNv2iE3kOrswQkgE7VOM4PWs/Sfjn8J9c1iz0fS/G1lcX17KsMEXlyKZHPAXLKBknjk0AejEUlO570n0oAMUfjWN4l8U+H/B+hvrnibU49N05HWNp5FZgGY4UYUE81x1j8efhDqOo22nWXjizmurqVYYYxFKC7scKBlO5IFMD0rFJTiCOD2pvSkAUUVg+KvGXhfwPpUWq+LNYi0qymlECTSqzBnIJC/KCegJ/CmBvUV5f/wANC/Bf/ofrL/vzN/8AEUh/aD+DP/Q/2X/fmb/4iizA9SzRmvLP+GhvgwOvj6y/78zf/EUf8NDfBfGf+E+sv+/M3/xFFmB6nSVBZ3dtf2NvfWcomtrmJZopB0dGAKn8QQallkjggeeeRIooxueSRgqqPUk8AUgH5ozXlWu/tB/CHw9cvbXPjK3vJkOGTT4nucH/AHkBX9awV/at+DzOFa/1aMf32058fpzTswPc8ik4rhPC3xf+GvjO4S28P+MLCe7f7ttMxglJ9AkgBP4Zruz8pwetIAopQCTgV5ldfH34O2V3NaXPjuzjngdopEMM2VZTgj7nqKAPTKXivLR+0L8GD/zP1l/35m/+Ipp/aG+DA/5n6yP/AGxm/wDiKdmB6nxRXnem/G/4R6rOsFp8QNJ8xjgCaQw5P1cAV38M8NzBHPbzRzQSDckkbBlYeoI4NAEtLVbUL+z0rSrvVNRnW3srOJp55mBIjRRlmOOeAK82f9ob4LjGPH1kc/8ATGb/AOIpAepdaDXJeEfiP4J8dy3cfhHxFbatJZhWnSJXUoGzg4YDI4PSutHNMBO9GMU6s3W9c0nw5ol3reu38Vhptmu+a4lztQZA7cnkgYHrQBo0Yry8/tB/Bhef+E/sf+/U3/xFdd4T8c+E/HVjc33hLWotWtraQQzSRK6hHIzj5gO1IDoqSiigAopaKAEpRSUtAgNfNH7Wnw+Ot+DbTx5p8Ob3Qv3V3tHL2rnqf9xzn6M1fSx61W1CxtNU0y70zUIFns7yF4J4m6OjAhh+Rpp2GfmB4A8Y3fw/+IOj+LLPc32GYGaMf8tYW+WRPxUn8cV+n1hf2mq6da6lYTLPZ3cSzwyKeHRgCp/I1+X3j/wde+AviDrHhO93N9hmIhlYf66FuY3/ABUj8c19ffsmePBrngC68E30+6/8Ptut9x5e1cnGP9xsr9CtXLXUD6NFfNP7W/j3+yfBtj4BsZtt5rZ8+8CnlbZG4U/77gfghr6QuriCytJ7y7mWC2gjaWWRuAiKMsT9ADX5h/EnxxcfEP4k6x4qmLLBdS7LSNv+WVunyxr+XJ92NTFXYCfDjwPdfEP4j6R4Vtwyw3Uu+6lX/llbrzI35cD3Ir7j/aEt7bT/ANmXxFYWcKwWtvDbQwxKMBEWaMKo+gArjf2TPAH9i+Cbvx5fw7b3Xf3VpuHKWqHr/wADcE/RVrt/2k1/4xz8Vf7sH/o+OhvUD8+tEP8AxUmk/wDX7B/6MWvu/wDab8C+KvH3gXSNN8J6Q2p3dvqnnyxrIibU8p1zliB1Ir4O0T/kZNJ/6/YP/Ri1+srn52x605PVAfnC37OnxoXgeB5j/wBvUH/xdcp4v+G/jbwAllJ4v0J9KF8XFvuljfzCuN33GOMbh19a/UbGTmvkr9tBv3PgdT/evP5RUKTbsI+W/DXhfXvGWvR6D4a059R1KVGkWBHVSVUZY5YgcD3ruz+zx8aF4HgS5/8AAiD/AOLrb/ZZOP2htL/68bv/ANF1+geMmm5NMZ8s/sx/C7x54E8ZeINQ8XeHZdKtrrT0hhd5Y33uJQxHysT0r6W1rW9O8OeH9Q13VphDYafA9xM57Koyce56D3IrRzgYr5R/a8+IPkabYfDbTbjEt3tvtS2npGD+6jP1YFiP9ketRuwPlvxp4qv/ABv411bxXqhxcajOZdhOREnRIx7KoA/CsXbc2d0CRLa3UDhgcFXjYHIPqCDg16P8CvAH/Cw/izp2l3URfSbH/TtQOODEhGEP++2F+ma9M/a2+Hw0bxZZ+PtMt9tjrOLe8CDAjuVX5W9t6D80PrWl0nYVj6Y+D/xBj+JHwt0zX3dTqMY+y6gg/huEADHHYMMMPZq9AFfAn7MHxBPhD4nr4fv59mj+I9ts24/LFcj/AFL+2SSh/wB4elffeCODWbVmM8L/AGrR/wAY/wB3/wBhG0/9DNfEngc4+JHhf/sLWn/o5a+3P2rf+Tf7v/sI2n/oZr4i8D/8lJ8Lf9ha0/8ARy1cdgP1Tb/WN9TTTSt/rG+po61mA2vnP9sL/kj2kf8AYaj/APRMtfR1fOX7YQ/4s/o//Yaj/wDRMtNbiPibSNJ1HXtcstE0i1N1qN7KIbeFWCmRz0GSQB+NelL+zv8AGdh/yI1wP+3mD/4uuV+Ges6d4b+LHhjxBq8zQ6fp1+k88ioXKoM5IA5P4V9tt+1H8GUOP7fvfw06b/4mrba2GfJr/s6fGj/oRpz/ANvUH/xdQSfs6fGlkZR4EuMkH/l5g/8Ai6+uV/ak+DLHH/CQXv46dN/8TXSeDvjT8PPH/iI6B4X1W4utQELXHlyWkkQ2KQCdzAD+IcVPMwNiDVLLwL8J7LU/E8n2G30bSYPtmcEoyRKpQY6tu+UAdSRXwT8U/jP4q+KWqyi6uJdP0BX/ANG0mJyI1Xs0uP8AWP6k8DsBXv8A+2Pr9zaeE/DXhaCQpFqVzJd3AH8SxABAfbc+fwFfMnwr8IR+PPivoHhW4ZltLucvdFDg+Sil3APYkLjPvTiurEO8IfCzx949jM3hTwxc3tqp2m7YrDACOo3uQCfYZrt5f2WvjLHAZF0fTpWAz5ceox7v1wP1r7+sLOy0zTbfTdNtYrOytoxFDBCoVI1HQACpyKXMxn5VeJPCXiTwfqg0zxRod3pN4fmRLhMB8d0YcMPcE17p8DP2iNX8M6tZ+FvHWpS6j4duGWGG9uG3y6ex4Uljy0XYg8r1HAxX1z4+8CaN8RPBd74b1qBH81Cbacj57WbHySIexB6+oyD1r8vLq3ltrq4srlds0EjQyL6MpKn9Qape8tQP1uRgXUqQQSMEdxX5PeIRnxdrZP8A0ELj/wBGtX6Ifs8+IrjxR8CfDd7eytLd2iNYSuxyWMLlFJ99oWvzx8Sf8jfrYH/QQuP/AEa1KG7A6zw38F/ib4v8O2/iDw14Ya/0y4LLHOLmJNxVircMwPUEdK2l/Zt+NJGT4Lb/AMDYP/i6+sf2Yyi/s7aAHkRT511wWA/5bvXsnmxdBNH/AN9ihzdxH5f+Lvhl4+8Cwxz+LPC13p1rK2xbg7ZIix6LvQkA+xrr/gX8WtW+HHjWx0+5vpJfC2oTrBeWcjEpDuOBMg/hZSQTjqM57EfVH7SPi/wtpfwV13Qr7UrWbVNUjWC0slkV5C+9Tv2g5AXBOT6Y6mvz9toJ76+trO2UvPcTJFGqjkszAAD8TTT5lqM/UH4nvt+EPjLHP/Enu/8A0U1flup3Kv0FfqH8RYGj+C/iyGRsvHodwjH1IhINfl8mEjBxnAzSgI774RePJfhv8TtM8Rl2+wFvs2oRr/y0t3IDcdyvDD3Wv0yimhuIIrm3lWWCZRJHIhyHUjIIPoRX5hfErwTcfD/x1c6DKXe2aOO6s5nH+ugkXKn6g5U+6mvrb9lT4jHxN4Bl8GalPv1Tw6AISx5ltGPyH32H5fptol3Qz6K618c/tc/EQ3Go2Xw00ybMVsVvdTKnrIRmKI/QHefcr6V9R+OPF+n+AvAuq+K9TIMFhCXWPODNIeEjHuzECvzE1PUdW8VeJLrVLxnvdW1W6MjhRkySyNwoH1IAH0pRV3cRm9RivtL9jTj4f+Kf+wqn/ola+WviR4Lf4e+Nz4VnlMt1bWVrLctnI86SIO4X2BOB9K+pv2Nufh/4p/7Cqf8AolaqT0GfTtFFFZiAUUUUAFFJmjOaYxKWiigZ8x/tb+ABqXhSx+IWnwZu9HxbX20cvbO3ysf9xz+Tn0r5h+E/jmX4efFPR/E25hZJJ5F8i/x2z8P9ccMPdRX6Xappdlrej3uj6lCJ7G+he3njb+JGBBH5Gvy+8c+EL3wH461fwnqALSafMUSQj/XRHmNx9VIP51UdVYR9kftUfEKHQ/hfb+GNKu1a88TjBeNs4sxguwI7PlVHqC1fHPw/8G3nj74haP4Ss9yi9mHnyKP9TCvMj/goP44rM1XxBrGvHT/7YvpLv+zrOOwtt5/1UCZ2oPpk19ifslfD0aX4UvfiDqEGLzWM29juHKWyt8zD/fcfkg9aduVAfSGn2NppemWumafCsFnaRJBBEvREUAKPyFeYftIf8m5eKv8Adg/9Hx16xivJf2kTj9nPxV/uwf8Ao9Khbgfnzov/ACMmk/8AX7B/6MWv1jf/AFjfWvyc0PnxJpP/AF+wf+jFr9Y3++31qpAhtfJP7aP+q8D/AO9efyir62r5K/bQGYfA/wDvXn8oqUdwPL/2WOf2h9L/AOvK7/8ARdfoMK/Pv9lkf8ZDaX/143f/AKLr9AiaJbgZ2v61p/hvw3qPiDVpRFY6dA9xM3+yozge56D3Nfl34s8Taj4y8Z6r4p1Vj9q1KdpimciNeiIPZVAH4V9Tftc/EURWmn/DTTZ8PPtvtT2nogP7qI/UjeR7L6188/C34a6l8U/Gw8OafdLYxRwPc3N48ZkWBBwPlBGSWIAGfX0qo6K7A9L+CHxq8BfCbwle2t/oGrX2tajP5t1c26xbNi8RxqWYHABJPHVjXXePf2lPhp8QfAGreE9Q8L69Gt7F+6mKwkwTLzHIPn7MB+GR3qL/AIYuv88/EW2/8Fjf/HKcf2L7/t8RLb/wWt/8cpe7uB8pIzxsro5SRSGDocFWHII+hr9Kvgt8QU+JHwr07Wp5FOq2w+x6ig6idAMtj0cEN/wLHavi74wfA7V/hJb6XezatHrOn6gzxfaIoDEIZQMhGBY9Rkg/7JrR/Zr+I3/CE/FKLSL+48vRfEW2zm3HCxz5/cye3JKn2b2pyV1dAfR/7Vx/4x/u/wDsI2n/AKGa+IvA3PxK8Lf9ha0/9HLX23+1aD/wz/d8c/2jaj/x818LaHqTaJ4i0zWUhE7WF1FdCJm2hyjhtpPbOMZohsB+sL/6xvrTc18dP+2hrPJ/4V9Y8/8AUQf/AOIqMftna1/0T6w/8GD/APxFRysD7JzXzp+2Dz8HtH/7DUf/AKJlri7H9sXWLvULW1bwBYoJ5ki3DUHONzAZ+5712/7YahfhBpA/6jUf/oqWhKzQHxZ4f0PUfE3iTT/D2kpHJqGoTCCBZH2KXPTJ7dK9Zb9lb4x5/wCQZpX/AIMU/wAK4/4LMf8AhffggD/oKxf1r9Mc55q5NrYD8/R+yt8ZM/8AIM0r/wAGKf4V638Afgf8Qfh78UW8Q+J7OxhsDYTW+6C7WVt7FCOAOnymvqijtU8zA+TP2z9OlNt4N1pVJgje5tHPZWYI6/mFb8q8Q+AfiCw8M/Hnw1qOpSrDazSSWTyMcBDLGUUk9huK/nX3d8TvAVj8SPh5qPhW8cQSTAS2twRnyJ15R/p2PsTX5r+JfDGu+EfEV14d8SafJY6jbHDxuOHHZ0PRlPUEVUdrAfq0AQcdxTxXwp8Pv2qvF/hTSrfRvEumR+KLK3UJHO8xhulUcAF8EPj1Iz6k16BN+2doSwZg8A6k02OFe9jVc/UKT+lTZgfUGp6jZ6NpV3rGpTrb2VjE1xNKxwERRkn8hX5R6nef2jreoant2fbLmW42+m9y2P1r1L4n/H7xl8T7Q6TcJDo2hbgx0+0Yt5xByPNc8vg9sAexrn/hj8Lte+KfiyLSdMieHTYmDahqBX5LWPvz3cj7q/j0BNVFWV2B9mfsuafPp37P+ivOpQ311cXaA/3GkIU/iFzXwV4hH/FXa2f+ohcf+jWr9UdG0uw0XSbDR9MgFvY2MSW8EQ/gRAAB+Qr8rfERx4v1sf8AUQuP/RrUo7sBkGm63cwLLZaZqM8DE7XggkZD64KjFJdafrFjEJr6x1G0jY7Q88Ukak+mWAGfavv79mFnH7Onh/DEfvrrv/03evRPGnhLSPH3g6/8La9EZLO8TAcD54XHKyIezKef06Gjn1A/LCOJ57mOKJd8szhFyQNxJwBk+/rX2H8C/wBmvUvDniG08afEFYUvbMiWx0qNxJ5UmOJJWHGV6hRnnBJ4xXy7428Gax4B8Y6h4V16IC5tW+WUD5LiI/ckX/ZYfkcjtX1l+zH8Zz4h0+L4c+J7wtq9lH/xLbiVubuBR/qiT1dB09V+hpy2A9w+JeR8H/GR6/8AEmu//RTV+W7vi3P+7X6kfE3A+D/jL/sDXf8A6Kavy0ILW5/3aIAfdf7R/wAOj4u+DuneKdOt9+r+HLRJiFHzS2pRTKvvt4cfRvWvkv4Y+OLr4dfEbSfFlvuaGB/Lu4l/5bW7cSL9ccj3UV+memRxyeH7GOVFkje0jVlYZDAoAQfavzh+NPw/f4b/ABS1DQ4Y2XS7j/TNOc9DA5OFz6ocr+A9aUXfRgepftVfE+z8Uatpfgzw9fJc6TZRpf3MsTZWaaRMxjjrtRs/V/as39lX4enxH8QpfGWowbtL8OkGHcOJbth8n/fC5b6la+f7K0ur7ULbTrC3a4u7qVYYYl6yOxAVR9SRX6d/DPwPafDz4b6V4VtwrzQR+ZdzL/y2uG5kb8+B7AUPRWA+Jv2oSG/aK1w/9O1p/wCiVr2z9jT/AJJ/4pH/AFFU/wDRK14h+0+Cv7ReuZ/59rT/ANErXuH7GwH/AAr/AMU4/wCgqn/olab+ED6dpKKKzAKKKKYw7UUUUhBRRRQIK8c+LvwC0T4s63p+tTa1Pol/aQm3klggWX7QmcqGBIwVJbB9D7V7HRQM+Uv+GLtGBG74hagy55AsEBI+u+vqLS9Os9H0ez0nToFgsrKFLeCJeiIqgAfkKt0EgCncArlfiF4Lh+IXw/1Pwhcag+nR6gEBuI4w5Ta6v90kZztx1711Q5oJApAfLNp+xxpVjqVreJ8QL2Q28yTBTYIASrBsff8AavqctuJJ4zSD5qQnBpt3AWvLPi98GbP4vJoq3fiCfR/7KMxXyrdZfM8zb1yRjGz9a9TXmlPApXA8J+GX7NunfDTx7beLrbxddanJBDLCLeW0WMHeuM5DHpXu2BnkZpuaXcKAPmjxT+ylF4u8X6p4m1f4i3z3uoztPJiwTCg/dQfP0VQFHsK9J+EPwe0j4SaVqVvZajLqt5qMqvNeTRCNtijCRgAngEsevJNenYpccU7gJRQSAcUUgOU+IngfTfiL4Cv/AAnqkjQRXW147hFDNbyKcq6g9SOmO4JFfPQ/Yw0oEEfEO/BByCLBAQf++6+sDSAc007AefeN/hm/j/4T23gbWPEsyzxmBpdTW3UvM0X8RTOAW6nmvGP+GMNHH/NQ77/wXx//ABdfVfamE0JtbAfKbfsYaSTx8Qr7/wAF8f8A8XTR+xfpWf8AkoV9/wCC9P8A4uvq8DNLgUXYHy3Z/scaRaX1tdD4gXzmCVJQpsEGdrA4+/7V7L8XvhnbfFjwja+H7rWZdJW3vFvBNFCJSxCMu3BI/vdfau/Y4pmc96L9QPnDwZ+ynpvg/wAdaN4pi8bXl7JpdytysD2SIJCOxIbivpEDApB14p+KTYDaKDxSA5NAARXNeMPh/wCEPH+lDTvFmiw6giZ8qU5SaAnukg+ZfpnHrXUbTSHii4Hyl4g/Y10yWZ5PC/ja5tIycrBqNsJtvtvQqf0rmk/Yz8UmT95450hY/VbWUn8sivtClAp3YHzJ4Z/Y+8I6dcJceKfEd/rpU5NvboLWJvYkEsR9CK+itC0LRfDWiw6N4f0u20zT4fuW9um1Qe5PqT3JyTWiRSZoeoC8hgw7GvlnUf2O9L1DVr3UD4+vojdTyTlBYIQpZi2M7/evqZSDxmlIoTsBx/w28Dw/Dr4e2HhCDUpNSjs3lcXEkYjZ97l/ugnGM4rsOgppO0c0ZzSA8y+Lvwb0H4t6fYpf3cml6lYOfI1CCMO/ln70bAkblJwRzwR7mvKrD9j200nUbbU9N+JmpWt7aSrNBPHYoGjdTkMDv9a+pAMU0nJxTTsBh65oc3iHwPqPhu/1DEuoWD2U15HEBy6bWkCZwOucZr5xX9i3RxHt/wCFhX3TH/IPT/4uvqzGOaTdRd9BEVvELazgtVYsIY1jBIxnAAz+lecfFv4P6N8W9I0+1v7+XS7zTpjJBewxCRgjDDxkEjIOFPXgrXpgGaUjFIZ4F8Ov2YfD3gHxzZ+LJfEdzrc9irG3gmtliVJCMCTIJyQCcD1Oe1e9j5aWijcDwX4l/s1ad8SfH974uufF93pkl1HFGbeO0WRV2IFzuLDOcZrsfhD8JrX4R6DqWk2muTaut/ci5MksAiKEIFxgE56V6TRTuwCjHvS0UAH40UtFAXG0UUUhBRRRQMKKKKAD8K5Px5c6xbaBa/2FefY7+fULeCOQjK/M2MN/snoa6ysPxNp13qVnp0VlGrvBqNvcvuYLhEfLH3OO1VHcTWhjXXiea88OaTe2jvYXh1e3sr63/iiffiSI+x7HuCDWjBqF3L8S9U0xrhjZw6bBMkP8Ku0jgt9SAKyvE3hK/vfFWnazozIsUl5byalAzbRIImyko/2gMqfUEelXtWsNZsPFzeJNFsY9TjuLRbS5tGmEMg2MWR0Y8H7xBBqtOgtSe3u7yfx5r2lG9lS1j0+2eJUx+6dzIGdeOvA6+lYK6VrEnjifQ/8AhMtcFsmnJdhhJFv3mQr12YxgVs+H9N1f+3tV8Q61BFaXF+kUEVpFJ5nkxR5xuboWJYnjgVdTTrtfH02sFF+xvpqWwbcM+YJSxGPTB60thbmVrD3L+NNP0h/Ed3pVodNknZoZUQySCRVBJYEdCelQadrV+dG8Y2yaw2qJpCMLXUcLuJMJcqSo2syHuB3rS1Pw9Hq3jaz1C/0+2vdOhsJIStwquBKZFI+U+wPNZ+l+HdT0vwx4g8NQwxGyImGluGAJSVSfLYdirHGT1GPSjSwaltrO+1Xwjpt+Ne1GxuFsFmdrV0XznMYbLZU9/THU1D4DttQufDul65qOv6hfy3tmkjw3DIY1ZuSVAUH9e9b2m2U8HhK006ZQLiOxWBlByN4j2kZ+veovDGn3Gk+DtH028RUubW1SKVVbcAwHOCOtF9LDt1OcsvEWrr8MtIu451uNY1O5FlDPOMhXeVl3sB12qpOO+BUusxaz4Q0z+34/Ed9q0Vs6G9tr3YUljLBWZNqjYwzkduMVDa+FdVPw207SDLFaaxp84u7d2O9FlWVnUNjqpBwcetTX1t4q8VWkejanokGjWLyI17P9rWcyorBikQAyNxA5bGBT0uLWxV8Va9rei+N7O4s2e40i209rq+tFGS0fmhTIvfcoIbHcA1sQatNc/ECC1trzzdNm0f7WioQUdjKAHH/Aavyabcv4/i1fykNiumPakkj75lDY2+mAawPD/hC90DxzdXMTq+hLZtFZKW+eDdKHMWP7oOcH0OKE1YGmdlc3dtYWFxf3kohtrdDJI5/hUDJNZvhzxRo3ivT5b3Rp3kSJ/LkWRCjIcZGQfUVp3Nvb3llNZ3UKzW86GOSNhwykYINZmgeG9H8MWMllotp9nilfzHy5dnbpyTzwOlRpbzK1LOqafNqcMUMOrXumlX3GSzZVZhjGDuU8VyvgK21O/wBOg1nUPEep3jmaeI28zp5TBZGQEgKDnAB69a7lQA4J6A1ieDtLutF8NQ2N8ipOs88hCsGGGlZl5HsRTvaNhW1OOtbm8l0HWtZuvHd3p1zaXd2sUTyRGJVjdggKMuSMADGea6q58RXNr8OE8R3Nt5d9JZRyLb46zuAFQD3ZhxWA3gJLnwxqkdxY2kOuSX895Z3exWZT5peLLY6HgEHsa0tY0rVvE48P2up2xs7NG+16isNxhlmVfkRGXnG4lsj0FU7Nhqibwdeao1vfaHr90bvVtKuBFNMRjzkdQ6Pj6Ej/AIDXP3GtawPhj4n1FNRlS+tb65hgn43RKswVQOOwOK3tP8LyaJ40h1LTZLi4sbu2aC+N1dNK6spDRMCxJP8AEMDpms648Lau3w88RaMkMf2y+vbieBPMGGR5gykntwKE1f7iWmNvPEup/wDCutaM0psfEekhIrny/wC8WXbKmf4XU5H4jtXQXt/dxfEPRdPS4ZbSexuZJYhjDspTaT9Mn86xPHnhTUNbsBd6CUTUjGLWdHYKtzBuDbSfVSMg/Ud6277Trybx5o+rxxqbO1sriGViwBDOU2jHf7ppaW+8pHNaJ4n1SLxlqdnrE3m6Vd6nNZ2ExwPs8yYIhb2ZTlfcEd6tW/iO/wBO8L+K9XuHN5LYalPBbRycAcqsacdgWq1ZeFftmkeItL1mPZFqOpTXULxtlkB2lJAR0YEZH0qvpPhLVZvAmuaF4huI1vdQuppRcxYIJO0pLjscqCRTfKJJkt1pfiHS7KO/HjV5dZGHa3vWjjs5z/FGFxlB2BBJHFdgr+YqtgDIBwDkfn3rzvW9K8UeKdLGiaz4W0xLgr5L6u86SpGpxveJMbwxA4Bxg9+K9Bt4Ut7eKCP7kSKi59AMD+VS0NanP3Pjbw9aeL4vCs92y6nLtAXyyUDEZVS3QEj+Yrpo8FgD61hT+EfDlz4pi8Tz6ar6pFjbLuOMgYDFehIHQ1t5wwJ9aHboNXW5g+Dr671Dw9LPe3DXEovrqIO2MhVmYKPwAApqXN23xMm003DmzXS0nEP8IczFS31xxWHoA8W6BZTad/wiy3cZvJ5lnXUI0BWSUsPlIz0NdJDp12PiDLrTIv2JtNS2DbufMEpYjHpg9abVmxJ3OF8OajDqVpFLqfxGvLXUnupYzZLdwr0lZVUKVzyAPzra8RapHH46j07UPFk3h+x/s4TL5c0cQkl80jq4OeP5Vq+FvD/9l+HorbUbG2F4s80hYKrnDSsyndj0IrP1ay1qDxyNasdBi1e2bThalXuEiKOJC2fmBzxT0bEk0iXU7u8s/h5c3/hvV5tclByl6dtw6qXAdlCgBig3EDHaofDbfaNThu9E8cPr1gEYXlteOskinHysuADGc9VIxj3rZaXxFP4aMmn6fa6VqqSBktZpFkjdQ2SpZBhdwzzjg1lx6Zq+r+MdL1u78PwaENP8wyyidJJrrcu0R/IPuZ5yx7DilfQbRU1201S18UaFaweK9Yjh1W6mSVA8eI1EbOAnyccjHOeK19bh1bR9AttQ02+u7+XS2864ilKs97DzvU4A+YDlcY5XHepNc0y8vPEnhq9t0VoNPuZZJyWAKq0RUYHfkit7PTPSk3sHc5fSNZm8UeJJNQ0u8b/hHbGPyUKdL2dgCx9dqAgf7xPpU3g+7vL6y1WS+uGnaHVbqBC38MavhV+gFTeDNKudF8J2OnXsSRXEJkLqhBAzIzDkexFZOljxToLanbReGFvobjUJ7qOZb+OPKu2R8pGelN21SBd2ReKNWS38b2Wm3viqbQLB9PeffHLHGJJBIABlwe2ePaul0BrZ9IWWz12XXIWdiLuSRJCexXKgDArH1mw1dPGlprlloUWrQJp72rxvcJGUcyBs/MDngVu6VLeTWW690lNKkDkC3SVZBj+9lQBz6UnsrB1L9FFFSULRRRQAUUtJQIBRR0ooASiiigoM0UUUCCilooASiiigBKMUtFABRRRQAe9FFFAB0ooooATHvSiiigAooooAKKKKACiiigYH3pMUtFAg6UdaKKBiYopaKBBiiiigAxRRRQAUYoooAMCiiigApMClooAOlHPrRRQAEUYoooAKKKKBhRRRQIWik/CloGGKKWkoEHSkzQaM0AFFFFMYUUUUCCiijvSELSfSg9qKBhRRRQAUUUUAFFBooAKKKKBBRRRQMKKKUUBcMUUtJQISilpKBhRR2ooEFFFFAwooooAKKKKBBRRQO9AwooooAKKKKBBRR3ooGFFAooELikpRSUDCiiigA/CiiimACloo/wAKQBRRQaBC0hpaQ0AJRiiigYUUdjRQB//Z",
       polarApiUrl: "https://api.polar.sh/v1/customer-portal/license-keys/validate",
       polarOrgId: "MON_ORG_ID_POLAR",           // Remplacer par votre organization_id Polar
-      polarCheckoutUrl: "MON_LIEN_PAIEMENT_POLAR", // Remplacer par votre lien de paiement Polar
-      // [À SUPPRIMER AVANT MISE EN LIGNE] Clé de test temporaire :
-      tempTestLicenseKey: "TEST-1234"
+      polarCheckoutUrl: "MON_LIEN_PAIEMENT_POLAR" // Remplacer par votre lien de paiement Polar
     };
 
     const STORAGE_KEYS = {
       licenseValid: "license_key_valid",
       licenseValue: "license_key_masked",
+      licenseKey: "license_key_raw",
+      licenseCheckedAt: "license_key_checked_at",
       profile: "vf_user_profile_v1",
       mealOverrides: "vf_meal_overrides_v1",
       mealChecks: "vf_meal_checks_v1",
@@ -802,6 +826,8 @@
       perfLogs: "vf_perf_logs_v1",
       shopChecks: "vf_shop_checks_v1",
       weights: "vf_weight_history_v1",
+      startDate: "vf_program_start_v1",
+      backupReminder: "vf_backup_reminder_v1",
       autoTimer: "vf_auto_timer_v1",
       lexFavs: "vf_lex_favs_v1",
       lexRecent: "vf_lex_recent_v1"
@@ -879,6 +905,28 @@
       dark_choc:   { name: "Chocolat noir 70%+", aisle: "Épicerie", unit: "g", kcal: 560, p: 8, c: 34, f: 42, price: 16.00 },
       seeds:       { name: "Graines (chia / courge / lin)", aisle: "Épicerie", unit: "g", kcal: 510, p: 21, c: 14, f: 40, price: 13.00 }
     };
+
+    // Versions adaptées selon les aliments à éviter (valeurs et prix moyens estimés)
+    const LACTOSE_IDS = ["fromage_bl", "skyr", "cottage", "feta", "mozzarella", "milk", "whey"];
+    const GLUTEN_FREE = {
+      oats:  { name: "Flocons d'avoine certifiés sans gluten", price: 4.80 },
+      pasta: { name: "Pâtes sans gluten (crues)", kcal: 352, p: 7.0, c: 78, f: 1.5, price: 4.60 },
+      bread: { name: "Pain sans gluten", kcal: 250, p: 4.0, c: 46, f: 4.5, price: 10.00 },
+      wrap:  { name: "Tortilla / wrap sans gluten", kcal: 175, p: 2.5, c: 32, f: 4.0, price: 0.85 }
+    };
+    // Aliments sans équivalent simple : les plats concernés sont retirés des menus
+    const EXCLUDED_IDS = {
+      lactose: [], gluten: ["bulgur"], nuts: ["peanut_but", "almonds"],
+      fish: ["tuna_can", "white_fish", "salmon", "shrimp"]
+    };
+    function getExclusions() { return (state.profile && state.profile.exclusions) || []; }
+    function isIngredientExcluded(id) { return getExclusions().some((x) => EXCLUDED_IDS[x].includes(id)); }
+    function getIngredient(id) {
+      const ing = INGREDIENTS[id], ex = getExclusions();
+      if (ex.includes("gluten") && GLUTEN_FREE[id]) return { ...ing, ...GLUTEN_FREE[id] };
+      if (ex.includes("lactose") && LACTOSE_IDS.includes(id)) return { ...ing, name: ing.name + " — sans lactose", price: ing.price * 1.3 };
+      return ing;
+    }
 
     // =========================================================================
     // CATALOGUE DE 54 PLATS VARIÉS (ADAPTÉS PAR RÉGIME & BUDGET)
@@ -958,6 +1006,34 @@
     // =========================================================================
     // ÉTAT GLOBAL & UTILITAIRES
     // =========================================================================
+    function toLocalISO(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+    function todayISO() { return toLocalISO(new Date()); }
+    function isValidISO(v) {
+      return typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v)) && new Date(v).toISOString().slice(0, 10) === v;
+    }
+    function addDays(iso, n) { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return toLocalISO(d); }
+    function daysBetween(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 86400000); }
+    function mondayOf(iso) { return addDays(iso, -((new Date(iso + "T12:00:00").getDay() + 6) % 7)); }
+    // Du vendredi au dimanche, le programme démarre le lundi suivant pour offrir une première semaine complète
+    function defaultStartDate() { const m = mondayOf(todayISO()); return getTodayDayIndex() >= 4 ? addDays(m, 7) : m; }
+    function getCurrentWeek() {
+      const total = (state.profile && state.profile.duration) || 8;
+      if (!state.startDate) return 1;
+      return Math.min(total, Math.max(1, Math.floor(daysBetween(state.startDate, mondayOf(todayISO())) / 7) + 1));
+    }
+    function goToToday() {
+      state.selectedWeek = getCurrentWeek(); state.selectedDay = getTodayDayIndex();
+      state.openSessionKey = null; state.lastSeenDate = todayISO();
+    }
+    function upsertWeight(date, weight) {
+      const ex = state.weights.find((x) => x.date === date);
+      if (ex) ex.weight = weight; else state.weights.push({ date, weight });
+      state.weights.sort((a, b) => a.date.localeCompare(b.date));
+      saveJSON(STORAGE_KEYS.weights, state.weights);
+      return !!ex;
+    }
     function getTodayDayIndex() { return (new Date().getDay() + 6) % 7; }
 
     const state = {
@@ -966,7 +1042,8 @@
       exoOverrides: {}, perfLogs: {}, shopChecks: {}, weights: [],
       openSessionKey: null, tempoHelpOpen: false, autoTimer: true,
       lexQuery: "", lexCat: "all", lexFavs: [], lexRecent: [],
-      lexSpotlightId: null, lexActiveIdx: -1, lexDropdownOpen: false
+      lexSpotlightId: null, lexActiveIdx: -1, lexDropdownOpen: false,
+      startDate: null, lastSeenDate: null
     };
 
     function loadJSON(key, fallback) {
@@ -996,8 +1073,114 @@
     }
 
     // =========================================================================
+    // CONTRÔLE DES DONNÉES (CHARGEMENT & IMPORT)
+    // =========================================================================
+    const DATA_KEYS = ["mealOverrides", "mealChecks", "workoutChecks", "exoOverrides", "perfLogs", "shopChecks", "weights", "autoTimer", "lexFavs", "lexRecent", "startDate"];
+
+    function sanitizeProfile(p) {
+      if (!p || typeof p !== "object") return null;
+      const num = (v, min, max) => { const n = Number(v); return v !== "" && v !== null && n >= min && n <= max ? n : null; };
+      const pick = (v, list, def) => (list.includes(v) ? v : def);
+      const age = num(p.age, 16, 85), height = num(p.height, 130, 225), weight = num(p.weight, 35, 220);
+      if (age === null || height === null || weight === null) return null;
+      return {
+        sex: pick(p.sex, ["male", "female"], "male"), age, height, weight,
+        activity: pick(p.activity, ["sedentary", "light", "moderate", "very"], "moderate"),
+        goal: pick(p.goal, ["cut", "bulk", "recomp"], "recomp"),
+        duration: pick(Number(p.duration), [4, 8, 12], 8), freq: pick(Number(p.freq), [3, 4, 5], 3),
+        diet: pick(p.diet, ["standard", "no_pork", "vegetarian"], "standard"),
+        budget: pick(p.budget, ["budget", "premium"], "budget"),
+        variety: pick(p.variety, ["vary", "repeat"], "vary"),
+        exclusions: Array.isArray(p.exclusions) ? Object.keys(EXCLUDED_IDS).filter((x) => p.exclusions.includes(x)) : []
+      };
+    }
+
+    function sanitizeData(d) {
+      const map = (o, fn) => {
+        const src = o && typeof o === "object" && !Array.isArray(o) ? o : {};
+        return Object.fromEntries(Object.entries(src)
+          .filter(([k]) => /^[a-z0-9][\w-]{0,150}$/i.test(k)).map(([k, v]) => [k, fn(v)]).filter(([, v]) => v !== undefined));
+      };
+      const bool = (v) => (v ? true : undefined);
+      const val = (v, max) => { const n = parseFloat(v); return isNaN(n) ? "" : Math.min(max, Math.max(0, n)); };
+      const log = (l) => {
+        if (!l || typeof l !== "object" || typeof l.exoName !== "string") return undefined;
+        const sets = normalizeLogSets(l, 3).slice(0, 10).map((x) => ({ w: val(x.w, 500), r: val(x.r, 999), done: !!x.done }));
+        return { exoName: l.exoName.slice(0, 150), ts: Number(l.ts) || 0, sets };
+      };
+      const byDate = {};
+      (Array.isArray(d.weights) ? d.weights : []).forEach((x) => {
+        const w = x ? Number(x.weight) : NaN;
+        if (x && isValidISO(x.date) && w >= 35 && w <= 220) byDate[x.date] = w;
+      });
+      const strings = (a) => (Array.isArray(a) ? a.filter((x) => typeof x === "string").map((x) => x.slice(0, 120)) : []);
+      return {
+        mealOverrides: map(d.mealOverrides, (v) => (MEALS.some((m) => m.id === v) ? v : undefined)),
+        mealChecks: map(d.mealChecks, bool), workoutChecks: map(d.workoutChecks, bool), shopChecks: map(d.shopChecks, bool),
+        exoOverrides: map(d.exoOverrides, (v) => (Number.isInteger(v) && v >= 0 ? v : undefined)),
+        perfLogs: map(d.perfLogs, log),
+        weights: Object.keys(byDate).sort().map((date) => ({ date, weight: byDate[date] })),
+        autoTimer: d.autoTimer !== false,
+        lexFavs: strings(d.lexFavs).filter((id) => LEXIQUE_TERMS.some((t) => t.id === id)),
+        lexRecent: strings(d.lexRecent).slice(0, 6),
+        startDate: isValidISO(d.startDate) ? mondayOf(d.startDate) : null
+      };
+    }
+
+    // Anciennes clés (sem./séance/position) → clés liées au nombre de séances et à l'exercice
+    function migrateSportKeys(data, profile) {
+      const freqs = [profile.freq, ...[3, 4, 5].filter((f) => f !== profile.freq)];
+      const checks = {};
+      Object.entries(data.workoutChecks).forEach(([k, v]) => {
+        const m = k.match(/^w(\d+)_s(\d+)$/);
+        checks[m ? `w${m[1]}_f${profile.freq}_s${m[2]}` : k] = v;
+      });
+      const logs = {};
+      Object.entries(data.perfLogs).forEach(([k, log]) => {
+        const m = k.match(/^w(\d+)_s(\d+)_e(\d+)$/);
+        let key = k;
+        if (m) {
+          const f = freqs.find((fr) => {
+            const ses = getWeeklyWorkouts({ ...profile, freq: fr }, Number(m[1])).sessions[m[2]];
+            const ex = ses && ses.exercises[m[3]];
+            return ex && ex.variants.some((x) => x.name === log.exoName);
+          });
+          if (f) key = getPerfKey(`w${m[1]}_f${f}_s${m[2]}`, m[3], log.exoName);
+        }
+        logs[key] = log;
+      });
+      data.workoutChecks = checks; data.perfLogs = logs;
+      return data;
+    }
+
+    // Utilisateurs existants sans date de début : la dernière semaine utilisée devient la semaine en cours
+    function inferStartDate(data) {
+      let last = 0;
+      [data.mealChecks, data.workoutChecks, data.perfLogs].forEach((o) => Object.keys(o).forEach((k) => {
+        const m = k.match(/^w(\d+)_/); if (m) last = Math.max(last, Number(m[1]));
+      }));
+      return last ? addDays(mondayOf(todayISO()), -(Math.min(12, last) - 1) * 7) : defaultStartDate();
+    }
+
+    function applyData(raw, profile) {
+      const data = migrateSportKeys(sanitizeData(raw), profile);
+      if (!data.startDate) data.startDate = inferStartDate(data);
+      state.profile = profile;
+      saveJSON(STORAGE_KEYS.profile, profile);
+      DATA_KEYS.forEach((k) => { state[k] = data[k]; saveJSON(STORAGE_KEYS[k], data[k]); });
+    }
+
+    // =========================================================================
     // MOTEUR DE CALCUL CALORIQUE & MACRONUTRIMENTS
     // =========================================================================
+    // La sèche n'est jamais appliquée aux mineurs ni aux personnes en insuffisance pondérale (IMC < 18,5)
+    function getCutBlockReason(profile) {
+      if (Number(profile.age) < 18) return "La sèche n'est pas proposée aux moins de 18 ans.";
+      const h = Number(profile.height) / 100;
+      if (Number(profile.weight) / (h * h) < 18.5) return "La sèche n'est pas proposée quand l'IMC est inférieur à 18,5.";
+      return "";
+    }
+
     function computeNutritionPlan(profile, weekNum = 1, dayIndex = 0) {
       const w = Number(profile.weight) || 75;
       const h = Number(profile.height) || 175;
@@ -1015,8 +1198,12 @@
       const isWeekend = dayIndex >= 5;
       const isEvenWeek = weekNum % 2 === 0;
 
+      const cutBlocked = profile.goal === "cut" ? getCutBlockReason(profile) : "";
+      const goal = cutBlocked ? "recomp" : profile.goal;
       let factor = 1.0, phaseNote = "Équilibre métabolique stable";
-      if (profile.goal === "cut") {
+      if (cutBlocked) {
+        phaseNote = cutBlocked + " Calories de maintien appliquées ; parlez-en à un médecin.";
+      } else if (goal === "cut") {
         const baseDeficit = 0.85 - progress * 0.07;
         if (isEvenWeek && isWeekend) {
           factor = 0.96; phaseNote = "Jour recharge glucidique (soutien métabolique)";
@@ -1024,7 +1211,7 @@
           factor = baseDeficit;
           phaseNote = isEvenWeek ? "Déficit maîtrisé (recharge prévue ce week-end)" : "Déficit progressif · Priorité protéines & satiété";
         }
-      } else if (profile.goal === "bulk") {
+      } else if (goal === "bulk") {
         factor = 1.10 + progress * 0.04 + (isWeekend ? 0.03 : 0);
         phaseNote = isWeekend ? "Surplus renforcé en glucides complexes" : "Surplus progressif maîtrisé pour prise de muscle propre";
       } else {
@@ -1034,9 +1221,9 @@
 
       const targetKcal = Math.max(isMale ? 1550 : 1320, Math.round((tdee * factor) / 10) * 10);
       const refWeight = Math.min(w, Math.max(55, (h - 100) * 1.15));
-      const protPerKg = profile.goal === "cut" ? 2.0 : (profile.goal === "bulk" ? 1.85 : 1.80);
+      const protPerKg = goal === "cut" ? 2.0 : (goal === "bulk" ? 1.85 : 1.80);
       const proteinG = Math.min(Math.round(refWeight * protPerKg), Math.round((targetKcal * 0.38) / 4));
-      const fatRatio = profile.goal === "cut" ? 0.27 : (profile.goal === "bulk" ? 0.28 : 0.29);
+      const fatRatio = goal === "cut" ? 0.27 : (goal === "bulk" ? 0.28 : 0.29);
       const fatG = Math.max(42, Math.round((targetKcal * fatRatio) / 9));
       const carbsG = Math.max(60, Math.round((targetKcal - proteinG * 4 - fatG * 9) / 4));
       const waterLiters = Math.max(1.8, Math.round(w * 0.035 * 10) / 10);
@@ -1048,32 +1235,80 @@
     // MOTEUR REPAS, VARIÉTÉ MULTI-SEMAINES & ADAPTATION DES QUANTITÉS
     // =========================================================================
     function getEligibleMeals(slotKey, diet, budgetTier) {
-      const primary = MEALS.filter((m) =>
-        m.slot === slotKey && m.tier === budgetTier &&
-        (diet !== "vegetarian" || m.veg) && (diet !== "no_pork" || !m.pork)
+      const allowed = MEALS.filter((m) =>
+        m.slot === slotKey && (diet !== "vegetarian" || m.veg) && (diet !== "no_pork" || !m.pork) &&
+        !m.items.some((it) => isIngredientExcluded(it.id))
       );
-      if (primary.length >= 3) return primary;
-      return MEALS.filter((m) =>
-        m.slot === slotKey && (diet !== "vegetarian" || m.veg) && (diet !== "no_pork" || !m.pork)
-      );
+      const primary = allowed.filter((m) => m.tier === budgetTier);
+      return primary.length >= 3 ? primary : allowed;
     }
 
-    function computeMealStats(meal, scale) {
+    const MAX_SCALE = 1.65, MIN_SCALE = 0.62;
+    // Compléments (quantité totale maximale) quand les portions maximales ne suffisent pas
+    const EXTRAS = {
+      breakfast: [["banana", 2], ["bread", 120], ["almonds", 35], ["seeds", 30], ["honey", 20]],
+      snack: [["banana", 2], ["bread", 100], ["almonds", 35], ["seeds", 30], ["honey", 20]],
+      lunch: [["bread", 150], ["olive_oil", 25], ["banana", 2]],
+      dinner: [["bread", 150], ["olive_oil", 25], ["banana", 2]]
+    };
+
+    function roundQty(unit, qty) {
+      return unit === "u" ? Math.max(0.5, Math.round(qty * 2) / 2) : Math.max(5, Math.round(qty / 5) * 5);
+    }
+
+    // scaleOf : nombre, ou fonction (id) => coefficient
+    function computeMealStats(meal, scaleOf, extras = {}) {
       let kcal = 0, p = 0, c = 0, f = 0, cost = 0;
-      const items = meal.items.map((it) => {
-        const ing = INGREDIENTS[it.id];
-        let qty;
-        if (ing.unit === "u") {
-          qty = Math.max(0.5, Math.round(it.q * scale * 2) / 2);
-          kcal += ing.kcal * qty; p += ing.p * qty; c += ing.c * qty; f += ing.f * qty; cost += ing.price * qty;
-        } else {
-          qty = Math.max(5, Math.round((it.q * scale) / 5) * 5);
-          const m = qty / 100;
-          kcal += ing.kcal * m; p += ing.p * m; c += ing.c * m; f += ing.f * m; cost += (ing.price / 1000) * qty;
-        }
-        return { id: it.id, ing, qty };
+      const wanted = meal.items.map((it) => ({ id: it.id, q: it.q * (typeof scaleOf === "function" ? scaleOf(it.id) : scaleOf) }));
+      Object.keys(extras).forEach((id) => {
+        const ex = wanted.find((w) => w.id === id);
+        if (ex) ex.q += extras[id]; else wanted.push({ id, q: extras[id] });
       });
-      return { kcal: Math.round(kcal), p: Math.round(p), c: Math.round(c), f: Math.round(f), cost, items };
+      const items = wanted.map((w) => {
+        const ing = getIngredient(w.id), qty = roundQty(ing.unit, w.q);
+        const m = ing.unit === "u" ? qty : qty / 100;
+        kcal += ing.kcal * m; p += ing.p * m; c += ing.c * m; f += ing.f * m;
+        cost += ing.unit === "u" ? ing.price * qty : (ing.price / 1000) * qty;
+        return { id: w.id, ing, qty };
+      });
+      return { kcal: Math.round(kcal), p: Math.round(p), c: Math.round(c), f: Math.round(f), cost, items, boosted: Object.keys(extras).length > 0 };
+    }
+
+    // Ajuste un plat aux calories du créneau, puis renforce les protéines ou ajoute un complément si besoin
+    function fitMeal(meal, slotKey, targetKcal, targetProt) {
+      const base = computeMealStats(meal, 1);
+      const raw = base.kcal > 0 ? targetKcal / base.kcal : 1;
+      const scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, raw));
+      let best = computeMealStats(meal, scale);
+
+      if (best.p < targetProt * 0.98) {
+        const isProt = (id) => ["Protéines", "Produits laitiers / Œufs"].includes(INGREDIENTS[id].aisle);
+        const isEnergy = (id) => ["Féculents", "Épicerie"].includes(INGREDIENTS[id].aisle);
+        for (let ps = scale + 0.05; ps <= MAX_SCALE + 0.001; ps += 0.05) {
+          const st = [1, 0.9, 0.8, 0.7, 0.6, 0.5].map((k) => computeMealStats(meal, (id) => (isProt(id) ? ps : (isEnergy(id) ? scale * k : scale))))
+            .find((x) => x.kcal <= targetKcal * 1.03);
+          if (!st) break;
+          if (st.p > best.p && st.kcal >= Math.min(best.kcal, targetKcal * 0.97)) best = st;
+          if (best.p >= targetProt * 0.98) break;
+        }
+      }
+
+      if (raw > MAX_SCALE && best.kcal < targetKcal * 0.97) {
+        const extras = {};
+        let gap = targetKcal - best.kcal;
+        EXTRAS[slotKey].forEach(([id, max]) => {
+          if (gap < 40 || isIngredientExcluded(id)) return;
+          const ing = getIngredient(id), cur = best.items.find((it) => it.id === id);
+          const room = max - (cur ? cur.qty : 0), perUnit = ing.unit === "u" ? ing.kcal : ing.kcal / 100;
+          const step = ing.unit === "u" ? 0.5 : 5;
+          const add = Math.floor(Math.min(room, gap / perUnit) / step) * step;
+          if (add <= 0) return;
+          extras[id] = add; gap -= add * perUnit;
+        });
+        const qtyOf = Object.fromEntries(best.items.map((it) => [it.id, it.qty]));
+        if (Object.keys(extras).length) best = computeMealStats({ items: meal.items.map((it) => ({ id: it.id, q: qtyOf[it.id] })) }, 1, extras);
+      }
+      return best;
     }
 
     function getOverrideKey(week, day, slotKey) {
@@ -1092,9 +1327,7 @@
         meal = pool[((effWeek - 1) * 3 + day + slotOffset) % pool.length];
       }
       const plan = computeNutritionPlan(state.profile, week, day);
-      const base = computeMealStats(meal, 1);
-      const scale = Math.min(1.65, Math.max(0.62, base.kcal > 0 ? (plan.targetKcal * slotObj.share) / base.kcal : 1));
-      return { meal, stats: computeMealStats(meal, scale), pool, oKey };
+      return { meal, stats: fitMeal(meal, slotObj.key, plan.targetKcal * slotObj.share, plan.proteinG * slotObj.share), pool, oKey };
     }
 
     function swapMeal(week, day, slotKey) {
@@ -1581,6 +1814,15 @@
       return { variant: exoObj.variants[idx], idx, oKey };
     }
 
+    function getSessionKey(week, sIdx) { return `w${week}_f${Number(state.profile.freq) || 3}_s${sIdx}`; }
+    // Chaque exercice garde ses propres séries, même après un remplacement
+    function getPerfKey(sessionKey, eIdx, exoName) {
+      const slug = exoName.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      return `${sessionKey}_e${eIdx}_${slug}`;
+    }
+    // Score de record : 1RM estimé (Epley) avec charge, répétitions au poids du corps
+    function getSetScore(w, r) { return w > 0 ? 1000 + w * (1 + (r - 1) / 30) : r; }
+
     function normalizeLogSets(log, defaultCount) {
       if (log && Array.isArray(log.sets) && log.sets.length) {
         return log.sets.map((s) => ({ w: s.w === "" || s.w === undefined ? "" : Number(s.w), r: s.r === "" || s.r === undefined ? "" : Number(s.r), done: !!s.done }));
@@ -1602,7 +1844,7 @@
         if (s.done && r > 0) {
           doneSets++;
           tonnage += Math.round(w * r);
-          const sc = w > 0 ? w * r : r;
+          const sc = getSetScore(w, r);
           if (sc > bestSetScore) bestSetScore = sc;
           parts.push(`S${idx + 1} ${w > 0 ? w + "×" + r : r + "r"}`);
         }
@@ -1655,13 +1897,24 @@
     // =========================================================================
     // CHRONO DE REPOS INTÉGRÉ (WEB AUDIO + VIBRATION)
     // =========================================================================
-    const restTimer = { interval: null, remaining: 0, total: 0, label: "" };
+    const restTimer = { interval: null, endAt: 0, remaining: 0, total: 0, label: "" };
 
-    function playSoftBeep() {
+    let audioCtx = null;
+    // Appelé au toucher : les navigateurs mobiles n'autorisent le son qu'après une action
+    function unlockAudio() {
       try {
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return;
-        const ctx = new Ctx();
+        audioCtx = audioCtx || new Ctx();
+        if (audioCtx.state !== "running") audioCtx.resume().catch(() => {});
+      } catch (e) {}
+    }
+
+    function playSoftBeep() {
+      try {
+        unlockAudio();
+        const ctx = audioCtx;
+        if (!ctx) return;
         [0, 0.18].forEach((delay) => {
           const osc = ctx.createOscillator(), gain = ctx.createGain();
           osc.type = "sine"; osc.frequency.value = 880;
@@ -1695,8 +1948,8 @@
         </div>
         <div class="rest-timer-track"><div class="rest-timer-fill" style="width:${pct}%"></div></div>
       `;
-      document.getElementById("rt-minus").onclick = () => { restTimer.remaining = Math.max(1, restTimer.remaining - 15); renderRestTimerBar(); };
-      document.getElementById("rt-plus").onclick = () => { restTimer.remaining += 15; restTimer.total = Math.max(restTimer.total, restTimer.remaining); renderRestTimerBar(); };
+      document.getElementById("rt-minus").onclick = () => { restTimer.endAt -= 15000; tickRestTimer(); };
+      document.getElementById("rt-plus").onclick = () => { restTimer.endAt += 15000; restTimer.remaining += 15; restTimer.total = Math.max(restTimer.total, restTimer.remaining); renderRestTimerBar(); };
       document.getElementById("rt-stop").onclick = stopRestTimer;
     }
 
@@ -1705,18 +1958,25 @@
       restTimer.total = Math.max(10, Number(seconds) || 60);
       restTimer.remaining = restTimer.total;
       restTimer.label = label || "Série suivante";
+      restTimer.endAt = Date.now() + restTimer.total * 1000;
+      unlockAudio();
       renderRestTimerBar();
-      restTimer.interval = setInterval(() => {
-        restTimer.remaining--;
-        if (restTimer.remaining <= 0) {
-          stopRestTimer();
-          playSoftBeep();
-          if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
-          showToast("⏱️ Repos terminé — à vous de jouer !");
-        } else {
-          renderRestTimerBar();
-        }
-      }, 1000);
+      restTimer.interval = setInterval(tickRestTimer, 500);
+    }
+
+    // Basé sur l'heure réelle : reste juste après une mise en veille de l'écran
+    function tickRestTimer() {
+      if (!restTimer.interval) return;
+      const left = Math.ceil((restTimer.endAt - Date.now()) / 1000);
+      if (left <= 0) {
+        stopRestTimer();
+        playSoftBeep();
+        if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
+        showToast("⏱️ Repos terminé — à vous de jouer !");
+      } else if (left !== restTimer.remaining) {
+        restTimer.remaining = left;
+        renderRestTimerBar();
+      }
     }
 
     function stopRestTimer() {
@@ -1740,7 +2000,7 @@
       const byAisle = {}; AISLES.forEach((a) => (byAisle[a] = []));
       let grandTotal = 0;
       Object.keys(totals).forEach((id) => {
-        const ing = INGREDIENTS[id], rawQty = totals[id];
+        const ing = getIngredient(id), rawQty = totals[id];
         const qty = ing.unit === "u" ? Math.ceil(rawQty) : rawQty;
         const cost = ing.unit === "u" ? ing.price * qty : (ing.price / 1000) * qty;
         grandTotal += cost;
@@ -1768,7 +2028,7 @@
       const kcalPct = Math.min(100, Math.round((dayKcal / plan.targetKcal) * 100));
       const protPct = Math.min(100, Math.round((dayProt / plan.proteinG) * 100));
       const wk = getWeeklyWorkouts(p, state.selectedWeek);
-      const wkDone = wk.sessions.filter((_, idx) => state.workoutChecks[`w${state.selectedWeek}_s${idx}`]).length;
+      const wkDone = wk.sessions.filter((_, idx) => state.workoutChecks[getSessionKey(state.selectedWeek, idx)]).length;
       const { grandTotal } = computeWeeklyShopping(state.selectedWeek);
 
       const weights = [...state.weights].sort((a, b) => a.date.localeCompare(b.date));
@@ -1834,15 +2094,29 @@
               <p class="card-subtitle">Actuel : <strong>${latestW.toFixed(1).replace(".", ",")} kg</strong> · Évolution : <strong>${deltaStr}</strong></p>
             </div>
           </div>
-          <form id="weight-form" style="display:flex;gap:6px;margin-bottom:10px;align-items:center;">
-            <input id="weight-date" type="date" value="${new Date().toISOString().slice(0, 10)}" max="${new Date().toISOString().slice(0, 10)}" aria-label="Date de pesée" style="width:134px;padding:10px 8px;font-size:13px;" required />
-            <input id="weight-input" type="number" step="0.1" min="35" max="220" placeholder="Ex : ${latestW.toFixed(1)}" aria-label="Poids en kg" required style="flex:1;min-width:74px;padding:10px 9px;" />
+          <form id="weight-form" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center;">
+            <input id="weight-date" type="date" value="${todayISO()}" max="${todayISO()}" aria-label="Date de pesée" style="flex:1 1 140px;width:auto;min-width:0;padding:10px 8px;" required />
+            <input id="weight-input" type="number" step="0.1" min="35" max="220" placeholder="Ex : ${latestW.toFixed(1)}" aria-label="Poids en kg" required style="flex:1 1 90px;width:auto;min-width:0;padding:10px 9px;" />
             <button type="submit" class="btn btn-primary btn-sm" style="width:auto;padding:11px 13px;">Ajouter</button>
           </form>
           ${renderWeightChartSVG(weights)}
           ${renderWeightTable(weights)}
         </div>
+        ${isBackupDue() ? `
+        <div class="card">
+          <h2 class="card-title">Pensez à sauvegarder</h2>
+          <p class="card-subtitle" style="margin-bottom:12px;">Vos données ne sont stockées que sur cet appareil. Gardez une copie au moins une fois par mois.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="home-backup-now">Exporter (.json)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="home-backup-later">Plus tard</button>
+          </div>
+        </div>` : ""}
       `;
+
+      if (document.getElementById("home-backup-now")) {
+        document.getElementById("home-backup-now").onclick = () => { exportBackup(); renderHome(); };
+        document.getElementById("home-backup-later").onclick = () => { saveJSON(STORAGE_KEYS.backupReminder, todayISO()); renderHome(); };
+      }
 
       document.getElementById("home-goto-nutri").onclick = () => switchTab("nutrition");
       document.getElementById("home-goto-sport").onclick = () => switchTab("sport");
@@ -1851,14 +2125,10 @@
       document.getElementById("weight-form").onsubmit = (e) => {
         e.preventDefault();
         const val = parseFloat(document.getElementById("weight-input").value);
-        const dateStr = document.getElementById("weight-date").value || new Date().toISOString().slice(0, 10);
+        const dateStr = document.getElementById("weight-date").value || todayISO();
         if (isNaN(val) || val < 35 || val > 220) return;
-        const ex = state.weights.find((x) => x.date === dateStr);
-        const wasUpdate = !!ex;
-        if (ex) ex.weight = val; else state.weights.push({ date: dateStr, weight: val });
-        state.weights.sort((a, b) => a.date.localeCompare(b.date));
+        const wasUpdate = upsertWeight(dateStr, val);
         state.profile.weight = state.weights[state.weights.length - 1].weight;
-        saveJSON(STORAGE_KEYS.weights, state.weights);
         saveJSON(STORAGE_KEYS.profile, state.profile);
         renderHome();
         const frDate = dateStr.split("-").reverse().slice(0, 2).join("/");
@@ -1868,6 +2138,10 @@
         btn.onclick = () => {
           state.weights.splice(Number(btn.getAttribute("data-del-weight")), 1);
           saveJSON(STORAGE_KEYS.weights, state.weights);
+          if (state.weights.length) {
+            state.profile.weight = state.weights[state.weights.length - 1].weight;
+            saveJSON(STORAGE_KEYS.profile, state.profile);
+          }
           renderHome();
         };
       });
@@ -1990,6 +2264,7 @@
             <ul class="meal-ings">
               ${stats.items.map((it) => `<li><span>${escapeHtml(it.ing.name)}</span><strong>${formatQty(it.ing.unit, it.qty)}</strong></li>`).join("")}
             </ul>
+            ${stats.boosted ? `<p class="hint" style="margin-bottom:8px;">Complément ajouté pour atteindre vos calories. À répartir si le repas est trop copieux.</p>` : ""}
             <p class="meal-tip"><strong>Astuce :</strong> ${escapeHtml(meal.tip)}</p>
             <div class="meal-actions">
               <button type="button" class="btn-swap" data-swap-slot="${slot.key}">🔄 Remplacer ce repas</button>
@@ -2038,13 +2313,13 @@
       const totalWeeks = Number(p.duration) || 8;
       const wk = getWeeklyWorkouts(p, state.selectedWeek);
       const gamif = computeSportGamification(state.selectedWeek);
-      const doneCount = wk.sessions.filter((_, i) => state.workoutChecks[`w${state.selectedWeek}_s${i}`]).length;
+      const doneCount = wk.sessions.filter((_, i) => state.workoutChecks[getSessionKey(state.selectedWeek, i)]).length;
       const pct = Math.round((doneCount / wk.sessions.length) * 100);
 
       // Ouvrir automatiquement la prochaine séance non terminée si aucune n'est sélectionnée
-      if (!state.openSessionKey || !state.openSessionKey.startsWith(`w${state.selectedWeek}_`)) {
-        const firstTodo = wk.sessions.findIndex((_, i) => !state.workoutChecks[`w${state.selectedWeek}_s${i}`]);
-        state.openSessionKey = `w${state.selectedWeek}_s${firstTodo >= 0 ? firstTodo : 0}`;
+      if (!state.openSessionKey || !state.openSessionKey.startsWith(`w${state.selectedWeek}_f${freq}_`)) {
+        const firstTodo = wk.sessions.findIndex((_, i) => !state.workoutChecks[getSessionKey(state.selectedWeek, i)]);
+        state.openSessionKey = getSessionKey(state.selectedWeek, firstTodo >= 0 ? firstTodo : 0);
       }
 
       const weekOptions = Array.from({ length: totalWeeks }, (_, i) => {
@@ -2110,13 +2385,13 @@
         </div>
 
         ${wk.sessions.map((session, sIdx) => {
-          const wKey = `w${state.selectedWeek}_s${sIdx}`;
+          const wKey = getSessionKey(state.selectedWeek, sIdx);
           const isDone = !!state.workoutChecks[wKey];
           const isOpen = state.openSessionKey === wKey;
 
           let sessionTonnage = 0, loggedSetsTotal = 0, targetSetsTotal = 0;
           session.exercises.forEach((ex, eIdx) => {
-            const log = state.perfLogs[`${wKey}_e${eIdx}`];
+            const log = state.perfLogs[getPerfKey(wKey, eIdx, getExoVariant(wk.block, freq, sIdx, eIdx, ex).variant.name)];
             const setsArr = normalizeLogSets(log, ex.sets);
             targetSetsTotal += setsArr.length;
             const m = getLogMetrics(log);
@@ -2140,7 +2415,7 @@
                 <ul class="exo-list">
                   ${session.exercises.map((ex, eIdx) => {
                     const { variant, oKey } = getExoVariant(wk.block, freq, sIdx, eIdx, ex);
-                    const pKey = `${wKey}_e${eIdx}`;
+                    const pKey = getPerfKey(wKey, eIdx, variant.name);
                     const saved = state.perfLogs[pKey] || null;
                     const hist = getPerfHistoryStats(variant.name, pKey);
                     const prevSets = hist.lastLog ? normalizeLogSets(hist.lastLog, ex.sets) : [];
@@ -2315,7 +2590,7 @@
           saveJSON(STORAGE_KEYS.perfLogs, state.perfLogs);
 
           const hist = getPerfHistoryStats(exoName, pKey);
-          const sc = log.sets[sIdx].w > 0 ? log.sets[sIdx].w * log.sets[sIdx].r : log.sets[sIdx].r;
+          const sc = getSetScore(log.sets[sIdx].w, log.sets[sIdx].r);
           const beatPR = nextDone && hist.bestScore > 0 && sc > hist.bestScore;
 
           renderSport();
@@ -3687,11 +3962,7 @@
         </div>
       `;
 
-      const modal = document.getElementById("demo-modal");
-      const sheet = document.getElementById("demo-sheet");
-      modal.classList.remove("hidden");
-      document.body.style.overflow = "hidden";
-      if (sheet) sheet.scrollTop = 0;
+      openModal("demo-modal", "demo-sheet");
 
       const playBtn = document.getElementById("demo-play-btn");
       const speedBtn = document.getElementById("demo-speed-btn");
@@ -3764,13 +4035,62 @@
 
     function closeExerciseDemo() {
       stopDemoAnim();
-      document.getElementById("demo-modal").classList.add("hidden");
+      closeModal("demo-modal");
+    }
+
+    let modalReturnFocus = null;
+    function openModal(modalId, sheetId) {
+      modalReturnFocus = document.activeElement;
+      const modal = document.getElementById(modalId);
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      document.getElementById(sheetId).scrollTop = 0;
+      modal.querySelector(".modal-header .icon-btn").focus();
+    }
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add("hidden");
       document.body.style.overflow = "";
+      if (modalReturnFocus && modalReturnFocus.isConnected) modalReturnFocus.focus();
+      modalReturnFocus = null;
+    }
+    function handleModalKeys(e) {
+      const modal = document.querySelector(".modal-backdrop:not(.hidden)");
+      if (!modal) return;
+      if (e.key === "Escape") {
+        if (modal.id === "demo-modal") closeExerciseDemo(); else closeSettings();
+      } else if (e.key === "Tab") {
+        const items = [...modal.querySelectorAll("button, input, select, a[href]")].filter((x) => x.offsetParent && !x.disabled);
+        const first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
     }
 
     // =========================================================================
     // MODALE RÉGLAGES (PROFIL, PRÉFÉRENCES, RESET & LICENCE)
     // =========================================================================
+    function readExclusions(prefix) {
+      return [...document.querySelectorAll(`[data-${prefix}-excl]:checked`)].map((x) => x.getAttribute(`data-${prefix}-excl`));
+    }
+
+    function isBackupDue() {
+      const last = loadJSON(STORAGE_KEYS.backupReminder, null);
+      return isValidISO(last) && daysBetween(last, todayISO()) >= 30;
+    }
+
+    function exportBackup() {
+      const payload = { app: APP_CONFIG.brandName, exportedAt: new Date().toISOString(), profile: state.profile };
+      DATA_KEYS.forEach((k) => { payload[k] = state[k]; });
+      const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `vitalform-sauvegarde-${todayISO()}.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      saveJSON(STORAGE_KEYS.backupReminder, todayISO());
+      showToast("Sauvegarde téléchargée (.json)");
+    }
+
     function openSettings() {
       const p = state.profile;
       const maskedKey = localStorage.getItem(STORAGE_KEYS.licenseValue) || "Active";
@@ -3814,6 +4134,21 @@
               <option value="vegetarian" ${p.diet === "vegetarian" ? "selected" : ""}>Végétarien</option>
             </select>
           </div>
+        <div class="field-group">
+          <span class="field-label" style="display:block;font-size:13px;font-weight:600;">Aliments à éviter</span>
+          <div class="check-grid">
+            <label class="check-line"><input type="checkbox" data-st-excl="lactose" /> Lactose</label>
+            <label class="check-line"><input type="checkbox" data-st-excl="gluten" /> Gluten</label>
+            <label class="check-line"><input type="checkbox" data-st-excl="nuts" /> Arachides & fruits à coque</label>
+            <label class="check-line"><input type="checkbox" data-st-excl="fish" /> Poisson & crustacés</label>
+          </div>
+          <p class="hint">Aide au choix des menus, sans garantie en cas d'allergie : vérifiez les étiquettes et les traces. « Lactose » propose des versions sans lactose, qui ne conviennent pas à une allergie au lait.</p>
+        </div>
+          <div class="field-group">
+            <label class="field-label" for="st-start">Début du programme</label>
+            <input id="st-start" type="date" value="${state.startDate}" required />
+            <p class="hint">Détermine la semaine en cours. La date est ramenée au lundi de la même semaine.</p>
+          </div>
           <div class="field-group">
             <label class="field-label" for="st-budget">Budget alimentaire</label>
             <select id="st-budget">
@@ -3846,17 +4181,16 @@
             <button type="button" id="st-reset-onboarding" class="btn btn-secondary" style="width:100%;">Refaire le questionnaire de profil</button>
             <button type="button" id="st-logout-license" class="btn btn-danger">Se déconnecter / Changer de clé de licence</button>
           </div>
+          <p class="hint" style="margin-top:12px;">VitalForm ne remplace pas un avis médical. <a href="legal.html" style="color:var(--primary);font-weight:600;">Mentions légales, confidentialité & santé</a></p>
         </div>
       `;
-      const modalEl = document.getElementById("settings-modal");
-      const sheetEl = document.getElementById("settings-sheet");
-      modalEl.classList.remove("hidden");
-      document.body.style.overflow = "hidden";
-      if (sheetEl) sheetEl.scrollTop = 0;
+      openModal("settings-modal", "settings-sheet");
+      p.exclusions.forEach((x) => { document.querySelector(`[data-st-excl="${x}"]`).checked = true; });
 
       document.getElementById("settings-form").onsubmit = (e) => {
         e.preventDefault();
-        state.profile = {
+        const prevWeight = state.profile.weight;
+        const next = {
           sex: document.getElementById("st-sex").value,
           age: Number(document.getElementById("st-age").value),
           height: Number(document.getElementById("st-height").value),
@@ -3867,38 +4201,25 @@
           diet: document.getElementById("st-diet").value,
           freq: Number(document.getElementById("st-freq").value),
           budget: document.getElementById("st-budget").value,
-          variety: document.getElementById("st-variety").value
+          variety: document.getElementById("st-variety").value,
+          exclusions: readExclusions("st")
         };
-        if (state.selectedWeek > state.profile.duration) state.selectedWeek = 1;
+        const blocked = next.goal === "cut" ? getCutBlockReason(next) : "";
+        if (blocked) return showToast(blocked + " Choisissez un autre objectif.");
+        state.profile = next;
+        if (next.weight !== prevWeight) upsertWeight(todayISO(), next.weight);
+        const start = mondayOf(document.getElementById("st-start").value);
+        if (start !== state.startDate) {
+          state.startDate = start;
+          saveJSON(STORAGE_KEYS.startDate, start);
+          goToToday();
+        }
+        if (state.selectedWeek > state.profile.duration) state.selectedWeek = getCurrentWeek();
         saveJSON(STORAGE_KEYS.profile, state.profile);
         closeSettings(); updateTopbarContext(); renderCurrentTab();
         showToast("Profil et calculs mis à jour");
       };
-      document.getElementById("st-export-json").onclick = () => {
-        const payload = {
-          app: APP_CONFIG.brandName,
-          exportedAt: new Date().toISOString(),
-          profile: state.profile,
-          mealOverrides: state.mealOverrides,
-          mealChecks: state.mealChecks,
-          workoutChecks: state.workoutChecks,
-          exoOverrides: state.exoOverrides,
-          perfLogs: state.perfLogs,
-          shopChecks: state.shopChecks,
-          weights: state.weights,
-          autoTimer: state.autoTimer,
-          lexFavs: state.lexFavs,
-          lexRecent: state.lexRecent
-        };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `vitalform-sauvegarde-${new Date().toISOString().slice(0, 10)}.json`;
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast("Sauvegarde téléchargée (.json)");
-      };
+      document.getElementById("st-export-json").onclick = exportBackup;
       document.getElementById("st-import-json").onclick = () => {
         const inp = document.getElementById("import-backup-input");
         inp.value = "";
@@ -3909,29 +4230,10 @@
           reader.onload = () => {
             try {
               const data = JSON.parse(String(reader.result || "{}"));
-              if (!data || !data.profile || typeof data.profile !== "object") throw new Error("invalid");
-              state.profile = data.profile;
-              state.mealOverrides = data.mealOverrides || {};
-              state.mealChecks = data.mealChecks || {};
-              state.workoutChecks = data.workoutChecks || {};
-              state.exoOverrides = data.exoOverrides || {};
-              state.perfLogs = data.perfLogs || {};
-              state.shopChecks = data.shopChecks || {};
-              state.weights = Array.isArray(data.weights) ? data.weights : [];
-              state.autoTimer = data.autoTimer !== undefined ? !!data.autoTimer : true;
-              state.lexFavs = Array.isArray(data.lexFavs) ? data.lexFavs : [];
-              state.lexRecent = Array.isArray(data.lexRecent) ? data.lexRecent : [];
-              saveJSON(STORAGE_KEYS.profile, state.profile);
-              saveJSON(STORAGE_KEYS.mealOverrides, state.mealOverrides);
-              saveJSON(STORAGE_KEYS.mealChecks, state.mealChecks);
-              saveJSON(STORAGE_KEYS.workoutChecks, state.workoutChecks);
-              saveJSON(STORAGE_KEYS.exoOverrides, state.exoOverrides);
-              saveJSON(STORAGE_KEYS.perfLogs, state.perfLogs);
-              saveJSON(STORAGE_KEYS.shopChecks, state.shopChecks);
-              saveJSON(STORAGE_KEYS.weights, state.weights);
-              saveJSON(STORAGE_KEYS.autoTimer, state.autoTimer);
-              saveJSON(STORAGE_KEYS.lexFavs, state.lexFavs);
-              saveJSON(STORAGE_KEYS.lexRecent, state.lexRecent);
+              const profile = sanitizeProfile(data && data.profile);
+              if (!profile) throw new Error("invalid");
+              applyData(data, profile);
+              goToToday();
               closeSettings(); updateTopbarContext(); renderCurrentTab();
               showToast("Sauvegarde restaurée avec succès");
             } catch (err) {
@@ -3943,35 +4245,75 @@
         inp.click();
       };
       document.getElementById("st-reset-plan").onclick = () => {
-        if (!confirm("Réinitialiser vos remplacements, performances sport et cases cochées ?")) return;
+        if (!confirm("Réinitialiser vos remplacements, performances sport et cases cochées, puis reprendre à la semaine 1 ?")) return;
         state.mealOverrides = {}; state.mealChecks = {}; state.workoutChecks = {};
         state.exoOverrides = {}; state.perfLogs = {}; state.shopChecks = {};
         saveJSON(STORAGE_KEYS.mealOverrides, {}); saveJSON(STORAGE_KEYS.mealChecks, {});
         saveJSON(STORAGE_KEYS.workoutChecks, {}); saveJSON(STORAGE_KEYS.exoOverrides, {});
         saveJSON(STORAGE_KEYS.perfLogs, {}); saveJSON(STORAGE_KEYS.shopChecks, {});
+        state.startDate = defaultStartDate(); saveJSON(STORAGE_KEYS.startDate, state.startDate);
+        goToToday();
         closeSettings(); renderCurrentTab(); showToast("Planning réinitialisé");
       };
       document.getElementById("st-reset-onboarding").onclick = () => {
-        if (!confirm("Revenir au questionnaire initial pour reconfigurer votre profil ?")) return;
+        if (!confirm("Revenir au questionnaire initial pour reconfigurer votre profil ? Vos pesées et performances sont conservées.")) return;
         localStorage.removeItem(STORAGE_KEYS.profile);
         state.profile = null;
         closeSettings(); showScreen("onboarding");
       };
       document.getElementById("st-logout-license").onclick = () => {
         if (!confirm("Déconnecter cette clé de licence sur cet appareil ?")) return;
-        localStorage.removeItem(STORAGE_KEYS.licenseValid);
-        localStorage.removeItem(STORAGE_KEYS.licenseValue);
+        clearLicense();
         closeSettings(); showScreen("license");
       };
     }
-    function closeSettings() {
-      document.getElementById("settings-modal").classList.add("hidden");
-      document.body.style.overflow = "";
-    }
+    function closeSettings() { closeModal("settings-modal"); }
 
     // =========================================================================
     // VALIDATION LICENCE POLAR & ROUTAGE
     // =========================================================================
+    function isConfigured(v) { return !!v && !v.startsWith("MON_"); }
+    function clearLicense() {
+      [STORAGE_KEYS.licenseValid, STORAGE_KEYS.licenseValue, STORAGE_KEYS.licenseKey, STORAGE_KEYS.licenseCheckedAt]
+        .forEach((k) => localStorage.removeItem(k));
+    }
+
+    // "granted", "refused" (réponse claire de Polar) ou "unknown" (réseau, serveur ou configuration)
+    async function checkLicense(key) {
+      try {
+        const res = await fetch(APP_CONFIG.polarApiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ key, organization_id: APP_CONFIG.polarOrgId })
+        });
+        if (res.status === 404) return "refused";
+        const data = await res.json();
+        if (!res.ok || !data.status) return "unknown";
+        return data.status === "granted" ? "granted" : "refused";
+      } catch (e) { return "unknown"; }
+    }
+
+    // Revérifie la clé une fois par jour ; sans réseau, l'accès est conservé
+    async function recheckLicense() {
+      if (!isConfigured(APP_CONFIG.polarOrgId)) return;
+      const key = localStorage.getItem(STORAGE_KEYS.licenseKey);
+      const last = Number(localStorage.getItem(STORAGE_KEYS.licenseCheckedAt)) || 0;
+      if (key && Date.now() - last < 86400000) return;
+      const status = key ? await checkLicense(key) : "refused";
+      if (status === "granted") localStorage.setItem(STORAGE_KEYS.licenseCheckedAt, String(Date.now()));
+      if (status !== "refused") return;
+      clearLicense();
+      if (!document.getElementById("settings-modal").classList.contains("hidden")) closeSettings();
+      closeExerciseDemo(); stopRestTimer(); showScreen("license");
+      showLicenseError("Votre licence n'est plus active. Saisissez une clé valide pour continuer.");
+    }
+    function showLicenseError(msg) {
+      const errEl = document.getElementById("license-error");
+      errEl.textContent = msg;
+      errEl.classList.remove("hidden");
+      errEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
     async function handleLicenseSubmit(e) {
       e.preventDefault();
       const input = document.getElementById("license-input");
@@ -3981,39 +4323,19 @@
       errEl.classList.add("hidden");
       if (!rawKey) return;
 
-      // [À SUPPRIMER AVANT MISE EN LIGNE] Clé de test temporaire :
-      if (APP_CONFIG.tempTestLicenseKey && rawKey.toUpperCase() === APP_CONFIG.tempTestLicenseKey) {
-        localStorage.setItem(STORAGE_KEYS.licenseValid, "true");
-        localStorage.setItem(STORAGE_KEYS.licenseValue, "TEST-••••");
-        input.value = ""; bootAfterLicense(); showToast("Accès test activé");
-        return;
-      }
+      if (!isConfigured(APP_CONFIG.polarOrgId)) return showLicenseError("L'activation n'est pas encore disponible. Réessayez plus tard.");
 
       btn.disabled = true; btn.textContent = "Vérification en cours...";
-      try {
-        const res = await fetch(APP_CONFIG.polarApiUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ key: rawKey, organization_id: APP_CONFIG.polarOrgId })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (res.ok && data && data.status === "granted") {
-          const masked = rawKey.length > 6 ? rawKey.slice(0, 4) + "-••••-" + rawKey.slice(-4) : "Validée";
-          localStorage.setItem(STORAGE_KEYS.licenseValid, "true");
-          localStorage.setItem(STORAGE_KEYS.licenseValue, masked);
-          input.value = ""; bootAfterLicense(); showToast("Licence validée avec succès");
-        } else {
-          errEl.textContent = "Clé de licence invalide ou expirée";
-          errEl.classList.remove("hidden");
-          errEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
-      } catch (err) {
-        errEl.textContent = "Clé de licence invalide ou expirée (vérifiez votre connexion internet)";
-        errEl.classList.remove("hidden");
-        errEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      } finally {
-        btn.disabled = false; btn.textContent = "Valider ma clé d'accès";
-      }
+      const status = await checkLicense(rawKey);
+      btn.disabled = false; btn.textContent = "Valider ma clé d'accès";
+      if (status === "refused") return showLicenseError("Clé de licence invalide ou expirée");
+      if (status === "unknown") return showLicenseError("Vérification impossible pour le moment. Vérifiez votre connexion internet puis réessayez.");
+      const masked = rawKey.length > 8 ? rawKey.slice(0, 4) + "-••••-" + rawKey.slice(-4) : "Validée";
+      localStorage.setItem(STORAGE_KEYS.licenseValid, "true");
+      localStorage.setItem(STORAGE_KEYS.licenseValue, masked);
+      localStorage.setItem(STORAGE_KEYS.licenseKey, rawKey);
+      localStorage.setItem(STORAGE_KEYS.licenseCheckedAt, String(Date.now()));
+      input.value = ""; bootAfterLicense(); showToast("Licence validée avec succès");
     }
 
     function showScreen(name) {
@@ -4040,19 +4362,13 @@
       else if (state.activeTab === "lexique") renderLexique();
     }
     function bootAfterLicense() {
-      state.profile = loadJSON(STORAGE_KEYS.profile, null);
-      state.mealOverrides = loadJSON(STORAGE_KEYS.mealOverrides, {});
-      state.mealChecks = loadJSON(STORAGE_KEYS.mealChecks, {});
-      state.workoutChecks = loadJSON(STORAGE_KEYS.workoutChecks, {});
-      state.exoOverrides = loadJSON(STORAGE_KEYS.exoOverrides, {});
-      state.perfLogs = loadJSON(STORAGE_KEYS.perfLogs, {});
-      state.shopChecks = loadJSON(STORAGE_KEYS.shopChecks, {});
-      state.weights = loadJSON(STORAGE_KEYS.weights, []);
-      state.autoTimer = loadJSON(STORAGE_KEYS.autoTimer, true);
-      state.lexFavs = loadJSON(STORAGE_KEYS.lexFavs, []);
-      state.lexRecent = loadJSON(STORAGE_KEYS.lexRecent, []);
-      state.selectedDay = getTodayDayIndex();
-      if (!state.profile) return showScreen("onboarding");
+      const profile = sanitizeProfile(loadJSON(STORAGE_KEYS.profile, null));
+      const raw = {};
+      DATA_KEYS.forEach((k) => { raw[k] = loadJSON(STORAGE_KEYS[k], undefined); });
+      if (!isValidISO(loadJSON(STORAGE_KEYS.backupReminder, null))) saveJSON(STORAGE_KEYS.backupReminder, todayISO());
+      if (!profile) return showScreen("onboarding");
+      applyData(raw, profile);
+      goToToday();
       updateTopbarContext(); showScreen("app"); switchTab("home");
     }
 
@@ -4099,15 +4415,18 @@
     function init() {
       document.title = APP_CONFIG.brandName + " — Nutrition & Entraînement";
       document.querySelectorAll("[data-brand-name]").forEach((el) => (el.textContent = APP_CONFIG.brandName));
-      document.getElementById("polar-checkout-link").href = APP_CONFIG.polarCheckoutUrl;
+      const buyLink = document.getElementById("polar-checkout-link");
+      if (isConfigured(APP_CONFIG.polarCheckoutUrl)) buyLink.href = APP_CONFIG.polarCheckoutUrl;
+      else { buyLink.removeAttribute("href"); buyLink.textContent = "Bientôt disponible"; }
       applyBrandLogo();
       injectInlineManifest();
 
       document.querySelectorAll("[data-radio-group]").forEach((group) => {
         group.querySelectorAll(".choice-btn").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.classList.contains("active")));
           btn.addEventListener("click", () => {
-            group.querySelectorAll(".choice-btn").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
+            group.querySelectorAll(".choice-btn").forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
+            btn.classList.add("active"); btn.setAttribute("aria-pressed", "true");
           });
         });
       });
@@ -4120,7 +4439,7 @@
       document.getElementById("onboarding-form").addEventListener("submit", (e) => {
         e.preventDefault();
         const wVal = Number(document.getElementById("ob-weight").value);
-        state.profile = {
+        const profile = {
           sex: getRadio("sex") || "male",
           age: Number(document.getElementById("ob-age").value),
           height: Number(document.getElementById("ob-height").value),
@@ -4131,12 +4450,16 @@
           freq: Number(document.getElementById("ob-freq").value),
           diet: getRadio("diet") || "standard",
           budget: getRadio("budget") || "budget",
-          variety: getRadio("variety") || "vary"
+          variety: getRadio("variety") || "vary",
+          exclusions: readExclusions("ob")
         };
-        saveJSON(STORAGE_KEYS.profile, state.profile);
-        state.weights = [{ date: new Date().toISOString().slice(0, 10), weight: wVal }];
-        saveJSON(STORAGE_KEYS.weights, state.weights);
-        state.selectedWeek = 1; state.selectedDay = getTodayDayIndex();
+        const blocked = profile.goal === "cut" ? getCutBlockReason(profile) : "";
+        if (blocked) return showToast(blocked + " Choisissez un autre objectif.");
+        const raw = {};
+        DATA_KEYS.forEach((k) => { raw[k] = loadJSON(STORAGE_KEYS[k], undefined); });
+        applyData(raw, profile);
+        upsertWeight(todayISO(), wVal);
+        goToToday();
         updateTopbarContext(); showScreen("app"); switchTab("home");
         showToast("Programme personnalisé prêt !");
       });
@@ -4148,8 +4471,17 @@
       document.getElementById("close-demo-btn").addEventListener("click", closeExerciseDemo);
       document.getElementById("demo-modal").addEventListener("click", (e) => { if (e.target.id === "demo-modal") closeExerciseDemo(); });
 
-      if (localStorage.getItem(STORAGE_KEYS.licenseValid) === "true") bootAfterLicense();
+      if (localStorage.getItem(STORAGE_KEYS.licenseValid) === "true") { bootAfterLicense(); recheckLicense(); }
       else showScreen("license");
+
+      document.addEventListener("keydown", handleModalKeys);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) return;
+        tickRestTimer();
+        // App rouverte un autre jour : revenir à la date du jour
+        if (state.profile && state.lastSeenDate && state.lastSeenDate !== todayISO()) { goToToday(); renderCurrentTab(); }
+        if (localStorage.getItem(STORAGE_KEYS.licenseValid) === "true") recheckLicense();
+      });
 
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
