@@ -1,5 +1,5 @@
-const CACHE_NAME = "vitalform-pwa-v7";
-const ASSETS = ["./", "./legal.html"];
+const CACHE_NAME = "vitalform-pwa-v8";
+const ASSETS = ["./", "./legal.html", "./fonts/archivo.woff2", "./fonts/archivo-display.woff2"];
 const NETWORK_TIMEOUT_MS = 4000;
 
 self.addEventListener("install", (event) => {
@@ -39,7 +39,12 @@ async function handlePage(event) {
 }
 
 self.addEventListener("fetch", (event) => {
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith(".woff2")) {
+    event.respondWith(caches.match(url.href).then((cached) => cached || fetch(event.request)));
+    return;
+  }
   if (event.request.mode !== "navigate") return;
-  if (new URL(event.request.url).origin !== self.location.origin) return;
   event.respondWith(handlePage(event));
 });

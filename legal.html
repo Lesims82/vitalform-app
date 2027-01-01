@@ -5,11 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VitalForm — Mentions légales, confidentialité & santé</title>
   <style>
-    body { margin: 0; background: #F5F7F8; color: #0F172A; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    @font-face { font-family: "Archivo"; src: url("fonts/archivo.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+    @font-face { font-family: "Archivo Display"; src: url("fonts/archivo-display.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+    :root { --bg: #EEF2F1; --text: #101B2D; --link: #087A4C; color-scheme: light; }
+    :root[data-theme="dark"] { --bg: #0B1322; --text: #F2F6FA; --link: #4FE39B; color-scheme: dark; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Archivo", system-ui, sans-serif; }
     main { max-width: 640px; margin: 0 auto; padding: 24px 20px 60px; }
-    h1 { font-size: 24px; line-height: 1.25; } h2 { font-size: 19px; margin-top: 34px; }
-    a { color: #047857; font-weight: 600; }
+    h1, h2 { font-family: "Archivo Display", "Arial Black", sans-serif; letter-spacing: -0.02em; line-height: 1.12; }
+    h1 { font-size: 30px; } h2 { font-size: 21px; margin-top: 38px; }
+    a { color: var(--link); font-weight: 700; }
   </style>
+  <script>
+    (function () {
+      var c = null;
+      try { c = JSON.parse(localStorage.getItem("vf_theme_v1")); } catch (e) {}
+      if (c === "dark" || (c !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.setAttribute("data-theme", "dark");
+    })();
+  </script>
 </head>
 <body>
 <main>
