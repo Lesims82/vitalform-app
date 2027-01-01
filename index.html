@@ -17,6 +17,11 @@
     };
     applyTheme();
   </script>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="VitalForm" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="description" content="Application mobile-first de nutrition, planification de repas, liste de courses budgétisée et entraînement personnalisé." />
@@ -142,7 +147,19 @@
 
     /* ---------- Structure de l'app ---------- */
     .topbar { position: sticky; top: 0; z-index: 30; background: var(--bg); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; }
-    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-left > div:last-child { min-width: 0; }
+    .topbar-left .topbar-logo { flex-shrink: 0; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .btn-install { min-height: 44px; border: none; border-radius: 999px; padding: 8px 16px; background: var(--btn); color: var(--on-btn); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+    .topbar-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ob-extra .btn-mini { background: var(--surface); }
+    .ob-extra { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+    .install-steps { list-style: none; counter-reset: s; margin: 0 0 16px; padding: 0; display: grid; gap: 14px; }
+    .install-steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; font-size: 16px; line-height: 1.4; }
+    .install-steps li::before { content: counter(s); width: 34px; height: 34px; border-radius: 50%; background: var(--btn); color: var(--on-btn); display: grid; place-items: center; font-weight: 800; }
+    .install-note { background: var(--surface); border-radius: 20px; padding: 16px; font-size: 14px; }
+    .install-note p { margin: 4px 0 12px; }
     .topbar-logo { width: 40px; height: 40px; border-radius: 12px; overflow: hidden; }
     .brand-logo-img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .topbar-title { font-family: var(--display); font-weight: 800; font-size: 16px; letter-spacing: -0.01em; line-height: 1.1; margin: 0; }
@@ -489,6 +506,10 @@
           <button type="button" id="ob-back" class="btn btn-secondary hidden">Retour</button>
           <button type="submit" id="ob-next" class="btn btn-primary">Continuer</button>
         </div>
+        <div class="ob-extra" id="ob-extra">
+          <button type="button" class="btn-mini" data-install>Installer l'app</button>
+          <button type="button" class="btn-mini" id="ob-import">J'ai déjà une sauvegarde</button>
+        </div>
       </form>
       <div class="legal-footer"><a href="legal.html">Mentions légales, confidentialité & santé</a></div>
     </section>
@@ -505,9 +526,12 @@
             <div class="topbar-sub" id="topbar-context">Objectif personnalisé</div>
           </div>
         </div>
+        <div class="topbar-actions">
+        <button type="button" class="btn-install" data-install>Installer</button>
         <button id="open-settings-btn" class="icon-btn" aria-label="Réglages" title="Réglages">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
+        </div>
       </header>
 
       <main class="main-content">
@@ -571,6 +595,19 @@
       </div>
     </div>
 
+    <!-- MODALE INSTALLATION -->
+    <div id="install-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="install-title">
+      <div class="modal-sheet" id="install-sheet">
+        <div class="card-header modal-header">
+          <h2 id="install-title" class="card-title">Ajoute VitalForm à ton écran d'accueil</h2>
+          <button id="close-install-btn" class="icon-btn" aria-label="Fermer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div id="install-body"></div>
+      </div>
+    </div>
+
     <input id="import-backup-input" type="file" accept="application/json,.json" class="hidden" />
     <div id="rest-timer-bar" class="rest-timer-bar hidden" role="status" aria-live="polite"></div>
     <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
@@ -585,7 +622,7 @@
     // =========================================================================
     const APP_CONFIG = {
       brandName: "VitalForm", // Nom de marque neutre modifiable
-      customLogoDataUrl: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAQDAwQDAwQEAwQFBAQFBgoHBgYGBg0JCggKDw0QEA8NDw4RExgUERIXEg4PFRwVFxkZGxsbEBQdHx0aHxgaGxr/2wBDAQQFBQYFBgwHBwwaEQ8RGhoaGhoaGhoaGhoaGhoaGhoaGhoaGhoaGhoaGhoaGhoaGhoaGhoaGhoaGhoaGhoaGhr/wAARCADAAMADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7uooorQzCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACilxRigQlFLtpaAuNopc0tADaKWloC42inUmKBiUUuKM0CuJRS0UBcSilJpKACiiigLhRRRQMKKKKACiiigBc0goozTEONNzRRSADSikozQApNGaSimMUUtJmkNAgJ5pO9LRQAtJRRSAKKKKACk7U2WRIo3kldY40BZmY4CgdyewrxH4hfFhNRSbRvDEh+yvlLm8XjzB3RP8AZ9W79uKTkoo8jNc2wuUUHVrPXourfl+r2R7Rp+oW+qWsd1Yyia3kzskXo2CQSPbINWa474V8+AdGI6bZAP8Av41diae514KvLFYWlWkrOUU/vSYUUUUHaFFFFABSUtQ3d5b6fay3V9PHbW0S7pJZGwqD1J7UEtqKu3oTUuK54eO/DP8A0H9Nx/18LTh468MEf8jBpv8A4ErSuji+v4P/AJ/R/wDAl/mb2KKzLPxJo2pPs07VbG6f+7FcKzflnNamOecg0zqp1IVY81OSa8ncSil5FJQaBRRSjpTAMCkNLnNNpALRkVV1DU7PSrcz6jcJbRdix5J9AOpP0rgNZ+J5VHGjwLHGP+Xi54/EL/iauMXLY8fMc4wOVxviJ2fZav7v1dkekOyojO5CIoyWY4A+prh/EXxU0PRA8do51W7HSO3PyA+79PyzXiniPx5Nq0hW81Ca/APCKcRj8Bx+lclcahJcccIn91aiTUT84zHjqrJOOCp8vnLV/dsvxOv8X/EPVvFeYryYQWWci0gJEf8AwLux+v5CuNLABj6Cod3vRIWmCQwjdLMwjQDuScCufWTPzTEYrEY6v7StJyk+r/r8D6s+F8LQfD7w+r8M1t5n/fTM39a66qek2C6VpdjYp921t44f++VA/pVyug/p/CUXh8NTpP7MUvuSQUUUUHYFFFFAAKhurWG+tpra7jWW3nRo5UYcMpGCPyNTUtMlpSVmfFXjLw3d+BvE99pLu3lRPvt3PSSFuUb8uD7g1nW+qpIQkoEb+o6H/Cvon4++DzrvhldZsY919pALPgcvbn7w/wCAn5vpur5ZB3dOlS4qSP59z/Jo5fjpU7e69Y+j6fLY6tVBbOOR39K9D8G/FXVvC8kcF/JLqml9Ghlbc8Y9UY8/gePpXlWl34BFvO3XiNj6+laJkwSG4NYtOLPn8LisXlldVKE3Frt19V1Xkz7M0rVrTXNOt7/S5luLW4Xcjj9QR2I6EVcr55+Cvi46TrZ0W8lxY6k37rceI5+3/fQ4+uK+hyK2i7o/obI82hnGCjXWklpJdn/k90GaTNFGKo94K5Lx345tfBlinyrc6ncA/ZrfPb++3oo/XoK2/EGuWvhvRr3VdRbFvaRl2A6segUe5OB+NfHvibxheeINUur69kzeXJy2DxEn8KL7Acf/AK6qKvufIcR51LLKKp0f4ktvJd/8v+Ab2uePrq7vHuL2Y6hfng7jiOIegA6D2Fcze6vc6m2buZpB2Xoo+grMsLC61S7is9Ltpbu6mbbHDEu5mP0/rXpL+D9G+HVpFd+PpRqmtTJvttEtpcKvo0zjnb9OvbNOcm9D8fp4LEY3nrN6LWU5PT5vq/JXb7HD29ncTRPLDCzQR/flIwiexY8A+3WmbsH1FaGt+JLzxDKjXhjit4uLe1gQRwQD0RBwPr1Pc1lbuxrBo8jEQpp2pttd3pf5dPvLS89K634S6E3iXx/ZOVLWel/6XMccZU/IPxbH5GuDnuxH+6jJMjcccnnt9a+rfhH4HPgzwwpvo9mq6gRNdgjmMY+SP8AefcmiMban03C2Uyx2PjOS9yGr/RfN/hc78c8mkNL2pMVoj9/CiiikMKKKKACjrSdDSimIa8aSKySqHRwVZWGQQeoPtXxd8TfBreBPFd3p8YP2GX9/ZMe8LHgfVTlfw96+1O1eY/G/wUfFvhF7qyj36ppO64gwOZI8fvI/xAyPdfehHy3EmW/2hg3KC9+Gq811X9dUfIjSZ74rq7KX7fpy3Z5kjby5x79m/EVxzfKfYjIrX8OavFYagIrw4srseTOf7oPR/wADz+daOCkj8VrUfaQvHobYnaJ1eJ2R1IZWU4II5BFfWfw88Wr4y8MWmoMR9rT9zeKP4ZV6n6EYYfWvkK+jls7qa2n4kiYqff3Hsetd/wDBfxmPDXilbK8k2adqpWCQk8JL/wAs3/M7T7N7Vmo2PoeFcw/s7GqMn7lSyfr0f6ejPqejtSngkHqKaTgZpH7keCftJeJTBDpPh+CTG/N7cqO4BKxg/juP4CvDfCfhnVfGetx6ZokXmTt80sr5CQp3dz2H6noK674oC/8AG3xk1LSdJjNxd+fHY28YPHyIMknsASxJ7DNe0XCaN8BPAIW2Ed3q9ycKzDDXdxj7x7iNfTsPc1u7Ril1Z+WYjCLNcxr4jES5aNN2b8lpZeb3+fdoyNTv9A+BGhDT9BSPUfFd7F888qgsB/fYfwpn7qDr39a8Av7+61O+nvtQnkuru4YvLLIcsx/z27VW1DU7vVtQudQ1S4a5vLlzJNK55Y/0HYDsKoS6tEgIjw5HcnAqVBs+XzHFzx8lTpR5aUfhitl5vu31ZqrJjqcUyW/XGyD5mPGev5etavhj4aeL/HJSTTNOeCxY83d0DDAB6gkZb/gINe66F4C8FfBHSG8TeOtVtpLi3G77deDbHG392GLks3p1b0xSaS3OjLuGsVjpKTXLHu9vl3/LzMz4O/B2e0uIPEnjCApOuJLGykHKHtLIPX+6vbqecCvffrVLSNROsaVZ6gbWeyF3EsywXIAlRW5XeB0bGCR2zjtVyobufsWX5fQy6gqVFer6t92LRRR0pHohRRRQMKKKKAFA9aKWkpiEoxgg0ooNIR8b/GvwOPB/imf7HHs02/zdWeBwuT88f/AT+hFeTNLuznkGvub4teC/+E28IXFvboG1KzJubI9y4HKf8CGR9cV8NajB9lmJwQr8gHjB7iumk76H4/m+XLL8e4xXuT96P6r5fkdfBf8A9raRBcSNm7swLec93T/lm/8A7KfoKpPNwQCfqDXNadqpsboMcmFwUlX1U/4dfwrYllCEgHPoR3FW4anzc8N7Ofkz7O+EfjUeNvCFvNcyBtTsiLa9HcsB8r/8CXn65rvAM8Gvi74OeO/+EL8aW73kuzStRxa3uTwoJ+ST/gLfoTX2i3GeenpXPOPKz9myLHvHYNc79+Oj/R/Nfjc8w8H+CbbwjrnjHxn4iZIbm9vLmSOST/l3s1YnP1bGfoFHevnH4h+PZ/HfiG41WctDYxgx2cLH/VQg8Z/2j1Pucdq9d/aQ8ciG0t/CWny4luAtxqBU8iPPyRn6kbj7AetcL8GPhA3jm9XWvEsTDw1aybYrc8G/lHUf9c1PX1PHY1pFac0j5fNISxuIjleE+FO8vNvVt+l/v06I5/wJ8JfEfxOIubcDSdADYN9cKcSeuxern8lHrXsc+g/CT4A2cV94vvrU6lt3RyaiRPcyn/plbqDj6hfxrzL49ftex6BPP4R+DZt3ubb/AEe51hI1aK3K8GO2T7rEYxv+6OwPUfHN5Jqeu38+pa3eT3l/cNumubqUyyyH1JPNUlKfkj6XBZRg8virR5pd3+i/p+Z9d+O/2457lZLX4aaELdeVXUNWwzY9VgU4H/AmP0rhvgh4f8QftBfFu31rx/qF3rmmaEVvbx7lsx7s/uoEUfKoZhkhQPlQ+teARWixY4aVugAHU+gFfpv8APhsPhj8N9P0+6iVNZvsXupnHImcDEf/AABcL9QT3pySpR03Pai3Uep6hkk5PU0uKBSE1yG4oFBFIOaU9aYxKKKKQwooooAM0vWkpRTATNLRjmkNAg75HWvkX9oTwF/YniCS8sItljq264hwOEnH+sT2zncP972r66rlPiN4QTxt4UvNMAH2xR51m5/hmXp+B5U/WnF8rujwc8y95hg2oL34+9H1XT5rQ/OwzYznr3rT06/MkfkyH5kHy+4pnirTZNNvWkeNohIxDqwwUkH3lP8An1rnxcMrBkYgg8GvUilJXPzmEI4qipLr+DOqlnDAr1BGDX178HvivZX3wyurvxFc/wCl+GYfLvSx+aSID903uWA2f7w96+Jl1dduJFIb2q/pl7c+TdNHLJBa3KqkkauQJQrbhuHcAgEe9TUpqUTuwGIq5XOVRLRq3+X4/hc9J0ex1T4ufEfErMs+q3TT3ci8i3gHLY9lUBR74rvf2sviyvw58I6f8OPATiw1XU7TbM8LYaxsB8vBHR5MEZ64DHqQa674C6FY+A/h/qfjjxQwtFurZrlpH6xWUYJB+rkE47/LXwV488Y3fj/xvrvinU9wn1S5MiRk58mEfLFEPZUCj65PeubSc7dEfX5JhJYbDuvU+Opq/Tp/n8znbGzisUAjALAY3f4elaMQaR1SMZZjgD1NU1bNbel20sdn9rSFpbm6lFpYRKMtJKcAkDvjIA92roVketVnyK/V6L1PcP2Wvhgvjj4hjV9Rh83Q/DJWeTcPlmuv+WSe+CC5/wB0etfoGM/UmvP/AIK/DiL4W/D3S9CYKdRK/adSkX+O5cAtz3C8IPZa9C6Vw1J88rnbTjyRSAUjUUmM1maCqaKMUUgCiiigYUUUUAFKOlJSg5oELSGlpKACkPrR1ooA+Vf2jPh9FDrS30K+TZa4Sd4HEd2oyf8AvofN7/NXyvqdrcaRctb3yGKRT1PRh6g9xX6V/ELwdB498IaloVyRHJcR7raU/wDLGdeY3/A9fYmvgKbUNX0q5uNO1dVNzaStDNFcRB2jdTgjn3FduHcrPlPzXNcHVy3Fyq0UnTqa22tLrZ2e+9jlrDSJr+P7SwaKyU/NJ03n+6vqf5V6f8LPBrfEDxjp2iBStmP3t6y/8s7dMbvz4Ue7VxU1/Ncvuupi+OFHQKPYdBX1r8HNE0/4R/CrVPHXiv8A0Zrq1N/cMwwyWqDMUY93JzjuXUdq2qScI3e5jl+GqZjioxqr3Vq+1u3zPOv22PiXHo+j6X8N9AdYTdol1qSRHAjtkOIYeOm5l3Y9EHrXxQHzWl408a6j8QPFmr+JtcbN7qly0zJnIiXokY9lUKo+lYqyVhBcqsfpD1ZsaPplzreqWenaeoa5u5RGmegz1Y+wGSfYV9V/szeAbPxx8Rn8SJF5nhXwUq2ulll4ubzr5nuRlpPq0dfOnhWG6t9MY6PC1x4i8QSDStJiT7wVyFkce5yEB92Nfpr8J/h5Z/C3wDo/hix2u9pFuu5lH+vuW5kf8W4HoABSqSsjipRdfEOo/hhovXq/lsv+3u52o5NKaKBXIeqGKWimk84oAKKM0UAFFFFAwooooASnAUdKM0xXFpppetGKQCUUtFACGvkj9qrwCdL1m08Y6bFiz1Ei31AKPuXAHyOf99Rj6r719b45rD8Y+FbPxt4X1TQNUH+j30Bj34yY36o491YA/hWtKfs5pnBj8KsXh3T69PU+F/hB4Bb4jeOLDTZEJ0y3P2rUWHQQKR8v1Y4X8T6V1P7c/wAWVjGmfDPRZVRVEd/rAjOAqj/UQfpvI9kr2G4u/Bf7Ivw3u77WL5b7VbvlVYhJ9TuAPkjjT+GNSeTyFBJJJNfml4p8V33jPxJqviLXrlJ9T1S5e5uHB43Mfur6KowoHYAVtOftZ3WyOXLMF9SoWl8Ut/0RXD1e0+3+2ziNnEUQ+aWQ9EXuaybaaOWVYlYyyscLHENzMfQCvpb4M/sm+LPiJcWl94ztbnwj4PDCSRZV2Xl4OuEQ8qD/AH2Ax2Bocktz0ZKT0id/+xx8M5PEfie4+I2rWxTRtHQ2Ph+OQcNLgh5R67FJGf7zn+7X3FWfoeiaf4d0ex0jQrOLT9MsYVhtreIYWNAOB7+5PJOSa0MVzSlzO5rCCpxUVsFFLRSLDNJRg0vSgBNtFOpDSASiiigYUUUUAFFFFArBRmiigLC5pKKKAsFFFFAWMPV/BfhnxDci68QeHNH1a6CbBNe2EU7hfQMykge1Z4+FvgVfu+CvDWP+wPB/8RXWUUBYxdL8IeHdDlEuh+H9I0uX+/aWEULfmqg1tck/Mc0UUBYXp0ozSUUBYKM80UUALmkNFFAWCiiigLBRRRQMKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9k=",
+      customLogoDataUrl: "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22116%22 fill=%22%232FD383%22/%3E%3Cpath d=%22M84 128H190Q204 128 209 141L256 268V404H212Q198 404 193 391Z%22 fill=%22%23101B2D%22/%3E%3Cpath d=%22M256 404V268C276 176 334 124 432 112C440 262 384 384 256 404Z%22 fill=%22%23FFFFFF%22/%3E%3C/svg%3E",
     };
 
     const STORAGE_KEYS = {
@@ -602,8 +639,7 @@
       autoTimer: "vf_auto_timer_v1",
       lexFavs: "vf_lex_favs_v1",
       lexRecent: "vf_lex_recent_v1",
-      theme: "vf_theme_v1",
-      installHint: "vf_install_hint_v1"
+      theme: "vf_theme_v1"
     };
 
     const DAYS_SHORT = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
@@ -624,6 +660,7 @@
       turkey:      { name: "Escalope de dinde", aisle: "Protéines", unit: "g", kcal: 112, p: 24, c: 0, f: 1.6, price: 12.20 },
       tuna_can:    { name: "Thon au naturel (égoutté)", aisle: "Protéines", unit: "g", kcal: 116, p: 26, c: 0, f: 1.0, price: 13.80 },
       white_fish:  { name: "Filet de colin / cabillaud", aisle: "Protéines", unit: "g", kcal: 84, p: 18.5, c: 0, f: 0.8, price: 14.50 },
+      sardine:     { name: "Sardines en conserve (égouttées)", aisle: "Protéines", unit: "g", kcal: 210, p: 24, c: 0, f: 12.5, price: 13.50 },
       salmon:      { name: "Pavé de saumon", aisle: "Protéines", unit: "g", kcal: 205, p: 20, c: 0, f: 13.5, price: 23.50 },
       beef_5:      { name: "Bœuf haché maigre 5%", aisle: "Protéines", unit: "g", kcal: 135, p: 21, c: 0, f: 5.0, price: 17.90 },
       shrimp:      { name: "Crevettes décortiquées", aisle: "Protéines", unit: "g", kcal: 96, p: 21, c: 0.5, f: 1.0, price: 22.00 },
@@ -652,6 +689,7 @@
       potato:      { name: "Pommes de terre", aisle: "Féculents", unit: "g", kcal: 82, p: 2.0, c: 18, f: 0.1, price: 2.10 },
       sweet_pot:   { name: "Patate douce", aisle: "Féculents", unit: "g", kcal: 86, p: 1.6, c: 20, f: 0.1, price: 3.60 },
       bread:       { name: "Pain complet aux céréales", aisle: "Féculents", unit: "g", kcal: 252, p: 9.0, c: 46, f: 2.6, price: 5.50 },
+      bread_w:     { name: "Pain blanc ou baguette", aisle: "Féculents", unit: "g", kcal: 275, p: 9.0, c: 56, f: 1.2, price: 4.00 },
       wrap:        { name: "Tortilla / wrap blé complet", aisle: "Féculents", unit: "u", kcal: 175, p: 5.2, c: 29, f: 3.8, price: 0.45 },
       bulgur:      { name: "Boulgour (cru)", aisle: "Féculents", unit: "g", kcal: 342, p: 12.0, c: 68, f: 1.3, price: 4.40 },
 
@@ -670,6 +708,7 @@
       salad:       { name: "Salade verte / roquette", aisle: "Fruits & Légumes", unit: "g", kcal: 18, p: 1.5, c: 2.2, f: 0.2, price: 8.00 },
 
       olive_oil:   { name: "Huile d'olive vierge extra", aisle: "Épicerie", unit: "g", kcal: 884, p: 0, c: 0, f: 100, price: 11.50 },
+      canola:      { name: "Huile de colza vierge", aisle: "Épicerie", unit: "g", kcal: 884, p: 0, c: 0, f: 100, price: 6.50 },
       peanut_but:  { name: "Purée de cacahuète 100%", aisle: "Épicerie", unit: "g", kcal: 590, p: 25, c: 12, f: 50, price: 9.90 },
       almonds:     { name: "Amandes / noix nature", aisle: "Épicerie", unit: "g", kcal: 595, p: 21, c: 10, f: 52, price: 14.50 },
       tomato_sce:  { name: "Coulis de tomate nature", aisle: "Épicerie", unit: "g", kcal: 32, p: 1.4, c: 5.6, f: 0.3, price: 2.80 },
@@ -685,12 +724,13 @@
       oats:  { name: "Flocons d'avoine certifiés sans gluten", price: 4.80 },
       pasta: { name: "Pâtes sans gluten (crues)", kcal: 352, p: 7.0, c: 78, f: 1.5, price: 4.60 },
       bread: { name: "Pain sans gluten", kcal: 250, p: 4.0, c: 46, f: 4.5, price: 10.00 },
+      bread_w: { name: "Pain blanc sans gluten", kcal: 250, p: 4.0, c: 46, f: 4.5, price: 10.00 },
       wrap:  { name: "Tortilla / wrap sans gluten", kcal: 175, p: 2.5, c: 32, f: 4.0, price: 0.85 }
     };
     // Aliments sans équivalent simple : les plats concernés sont retirés des menus
     const EXCLUDED_IDS = {
       lactose: [], gluten: ["bulgur"], nuts: ["peanut_but", "almonds"],
-      fish: ["tuna_can", "white_fish", "salmon", "shrimp"]
+      fish: ["tuna_can", "sardine", "white_fish", "salmon", "shrimp"]
     };
     function getExclusions() { return (state.profile && state.profile.exclusions) || []; }
     function isIngredientExcluded(id) { return getExclusions().some((x) => EXCLUDED_IDS[x].includes(id)); }
@@ -702,7 +742,7 @@
     }
 
     // =========================================================================
-    // CATALOGUE DE 54 PLATS VARIÉS (ADAPTÉS PAR RÉGIME & BUDGET)
+    // CATALOGUE DE PLATS VARIÉS (ADAPTÉS PAR RÉGIME & BUDGET)
     // =========================================================================
     const MEALS = [
       // Petits-déjeuners — Budget modéré
@@ -710,68 +750,70 @@
       { id: "bf_b_2", slot: "breakfast", tier: "budget", veg: true, pork: false, name: "Omelette complète, pain aux céréales & pomme", prep: "8 min · Poêle", tip: "Cuire les œufs battus avec une touche d'huile d'olive et des herbes ; servir avec le pain grillé.", items: [{ id: "egg", q: 3 }, { id: "bread", q: 60 }, { id: "apple", q: 1 }, { id: "olive_oil", q: 5 }] },
       { id: "bf_b_3", slot: "breakfast", tier: "budget", veg: true, pork: false, name: "Gâteau minute avoine-pomme-cannelle", prep: "15 min · Airfryer 170°C ou four", tip: "Mélanger avoine, œuf, fromage blanc et dés de pomme dans un ramequin ; cuire 14-16 min à 170°C.", items: [{ id: "oats", q: 45 }, { id: "egg", q: 2 }, { id: "fromage_bl", q: 150 }, { id: "apple", q: 1 }, { id: "honey", q: 8 }] },
       { id: "bf_b_4", slot: "breakfast", tier: "budget", veg: true, pork: false, name: "Pancakes express avoine, banane & fromage blanc", prep: "10 min · Poêle", tip: "Écraser la banane avec les œufs et l'avoine, cuire 2 min par face et servir avec le fromage blanc.", items: [{ id: "oats", q: 50 }, { id: "egg", q: 2 }, { id: "banana", q: 1 }, { id: "fromage_bl", q: 150 }] },
-      { id: "bf_b_5", slot: "breakfast", tier: "budget", veg: false, pork: false, name: "Tartines œufs brouillés & blancs de dinde", prep: "7 min · Poêle", tip: "Brouiller les œufs à feu doux pour une texture crémeuse, servis sur pain complet avec la dinde.", items: [{ id: "egg", q: 2 }, { id: "ham_turkey", q: 60 }, { id: "bread", q: 70 }, { id: "olive_oil", q: 5 }] },
-      { id: "bf_b_6", slot: "breakfast", tier: "budget", veg: true, pork: false, name: "Bol fromage blanc cacao-cacahuète & flocons", prep: "4 min · Sans cuisson", tip: "Fouetter le fromage blanc avec le cacao maigre, parsemer d'avoine et d'un filet de purée de cacahuète.", items: [{ id: "fromage_bl", q: 250 }, { id: "oats", q: 50 }, { id: "cocoa", q: 10 }, { id: "peanut_but", q: 12 }, { id: "honey", q: 8 }] },
+      { id: "bf_b_5", slot: "breakfast", tier: "budget", veg: false, pork: false, name: "Tartines œufs brouillés, blanc de dinde & tomates", prep: "7 min · Poêle", tip: "Brouiller les œufs à feu doux pour une texture crémeuse, servis sur pain complet avec la dinde.", items: [{ id: "egg", q: 2 }, { id: "ham_turkey", q: 60 }, { id: "bread", q: 70 }, { id: "olive_oil", q: 5 }, { id: "tomato", q: 100 }] },
+      { id: "bf_b_6", slot: "breakfast", tier: "budget", veg: true, pork: false, name: "Bol fromage blanc cacao-cacahuète, banane & flocons", prep: "4 min · Sans cuisson", tip: "Fouetter le fromage blanc avec le cacao maigre, parsemer d'avoine et d'un filet de purée de cacahuète.", items: [{ id: "fromage_bl", q: 250 }, { id: "oats", q: 50 }, { id: "cocoa", q: 10 }, { id: "peanut_but", q: 12 }, { id: "honey", q: 8 }, { id: "banana", q: 0.5 }] },
       { id: "bf_b_7", slot: "breakfast", tier: "budget", veg: true, pork: false, name: "Œufs brouillés, pommes de terre poêlées & tomates", prep: "15 min · Poêle", tip: "Utiliser des pommes de terre déjà cuites pour gagner du temps ; ajouter les œufs en fin de cuisson.", items: [{ id: "egg", q: 3 }, { id: "potato", q: 180 }, { id: "tomato", q: 120 }, { id: "olive_oil", q: 5 }] },
       { id: "bf_b_8", slot: "breakfast", tier: "budget", veg: true, pork: false, name: "Riz au lait express, banane & fromage blanc", prep: "18 min · Casserole", tip: "Cuire le riz dans le lait à feu doux, à préparer la veille ; ajouter banane et fromage blanc au service.", items: [{ id: "rice", q: 50 }, { id: "milk", q: 200 }, { id: "banana", q: 1 }, { id: "fromage_bl", q: 120 }] },
 
       // Petits-déjeuners — Plus varié
       { id: "bf_p_1", slot: "breakfast", tier: "premium", veg: true, pork: false, name: "Clafoutis protéiné skyr & fruits rouges", prep: "16 min · Airfryer 170°C ou four", tip: "Fouetter skyr, œufs, avoine et fruits rouges dans un petit moule ; cuire 15 min à 170°C.", items: [{ id: "skyr", q: 220 }, { id: "egg", q: 2 }, { id: "oats", q: 40 }, { id: "berries", q: 100 }, { id: "almonds", q: 10 }] },
       { id: "bf_p_2", slot: "breakfast", tier: "premium", veg: true, pork: false, name: "Avocado toast complet, œufs pochés & graines", prep: "10 min · Express", tip: "Écraser l'avocat citronné sur le pain grillé, déposer les œufs, le cottage et les graines.", items: [{ id: "bread", q: 70 }, { id: "avocado", q: 65 }, { id: "egg", q: 2 }, { id: "cottage", q: 80 }, { id: "seeds", q: 8 }] },
-      { id: "bf_p_3", slot: "breakfast", tier: "premium", veg: true, pork: false, name: "Bol skyr fruits rouges, avoine & amandes", prep: "4 min · Sans cuisson", tip: "Riche en protéines et fibres pour une énergie durable et une glycémie stable toute la matinée.", items: [{ id: "skyr", q: 240 }, { id: "oats", q: 45 }, { id: "berries", q: 110 }, { id: "almonds", q: 15 }, { id: "honey", q: 8 }] },
+      { id: "bf_p_3", slot: "breakfast", tier: "premium", veg: true, pork: false, name: "Bol skyr fruits rouges, avoine & amandes", prep: "4 min · Sans cuisson", tip: "Laisser gonfler l'avoine 5 min dans le skyr avant d'ajouter fruits rouges et amandes.", items: [{ id: "skyr", q: 240 }, { id: "oats", q: 45 }, { id: "berries", q: 110 }, { id: "almonds", q: 15 }, { id: "honey", q: 8 }] },
       { id: "bf_p_4", slot: "breakfast", tier: "premium", veg: true, pork: false, name: "Muffins salés œufs, épinards & feta", prep: "14 min · Airfryer 170°C", tip: "Répartir œufs battus, épinards et feta dans des moules silicone ; cuire 12 min à 170°C.", items: [{ id: "egg", q: 3 }, { id: "spinach", q: 70 }, { id: "feta", q: 35 }, { id: "bread", q: 55 }] },
       { id: "bf_p_5", slot: "breakfast", tier: "premium", veg: true, pork: false, name: "Baked oats chocolat noir, banane & protéine", prep: "16 min · Airfryer 170°C", tip: "Mixer avoine, banane, lait et protéine, ajouter les éclats de chocolat ; cuire 15 min à 170°C.", items: [{ id: "oats", q: 45 }, { id: "whey", q: 25 }, { id: "banana", q: 1 }, { id: "milk", q: 100 }, { id: "dark_choc", q: 12 }] },
       { id: "bf_p_6", slot: "breakfast", tier: "premium", veg: true, pork: false, name: "Tartines cottage cheese, œufs mollets & fruits rouges", prep: "6 min · Express", tip: "Tartiner le cottage cheese aux herbes sur pain complet grillé, avec œufs mollets et fruits rouges.", items: [{ id: "cottage", q: 160 }, { id: "egg", q: 2 }, { id: "bread", q: 65 }, { id: "berries", q: 90 }, { id: "seeds", q: 10 }] },
 
       // Déjeuners — Budget modéré
-      { id: "lu_b_1", slot: "lunch", tier: "budget", veg: false, pork: false, name: "Poulet croustillant, riz basmati & brocoli", prep: "20 min · Airfryer 190°C", tip: "Précuire le brocoli 5 min avec un filet d'huile, ajouter le poulet épicé 11 min (cœur 72°C).", items: [{ id: "chicken", q: 160 }, { id: "rice", q: 75 }, { id: "broccoli", q: 200 }, { id: "olive_oil", q: 10 }] },
+      { id: "lu_b_1", slot: "lunch", tier: "budget", veg: false, pork: false, name: "Poulet croustillant, riz basmati & brocoli", prep: "20 min · Airfryer 190°C", tip: "Précuire le brocoli 5 min avec un filet d'huile, ajouter le poulet épicé 11 min (cœur à 74°C).", items: [{ id: "chicken", q: 160 }, { id: "rice", q: 75 }, { id: "broccoli", q: 200 }, { id: "olive_oil", q: 10 }] },
       { id: "lu_b_2", slot: "lunch", tier: "budget", veg: false, pork: false, name: "Pâtes complètes au thon, coulis tomate & courgette", prep: "15 min · Express", tip: "Saisir les dés de courgette avec le coulis de tomate, mélanger aux pâtes al dente et au thon.", items: [{ id: "pasta", q: 75 }, { id: "tuna_can", q: 140 }, { id: "tomato_sce", q: 120 }, { id: "zucchini", q: 180 }, { id: "olive_oil", q: 10 }] },
       { id: "lu_b_3", slot: "lunch", tier: "budget", veg: false, pork: false, name: "Escalope de dinde, pommes de terre rôties & haricots", prep: "24 min · Airfryer 190°C", tip: "Démarrer les dés de pommes de terre 12 min à 190°C, puis ajouter dinde et haricots 10-12 min.", items: [{ id: "turkey", q: 160 }, { id: "potato", q: 280 }, { id: "green_beans", q: 200 }, { id: "olive_oil", q: 10 }] },
       { id: "lu_b_4", slot: "lunch", tier: "budget", veg: false, pork: true, name: "Filet mignon moutarde-herbes, riz & carottes rôties", prep: "20 min · Airfryer 180°C", tip: "Badigeonner le filet mignon de moutarde et herbes ; cuire 12 min à 180°C en retournant à mi-cuisson.", items: [{ id: "pork_tender", q: 150 }, { id: "rice", q: 70 }, { id: "carrot", q: 180 }, { id: "olive_oil", q: 8 }] },
+      { id: "lu_b_11", slot: "lunch", tier: "budget", veg: false, pork: false, name: "Salade de pommes de terre, sardines & haricots verts", prep: "20 min · Une casserole", tip: "Cuire pommes de terre et haricots verts, laisser tiédir, ajouter tomates, sardines émiettées et citron.", items: [{ id: "potato", q: 260 }, { id: "sardine", q: 95 }, { id: "green_beans", q: 180 }, { id: "tomato", q: 100 }, { id: "canola", q: 4 }] },
       { id: "lu_b_5", slot: "lunch", tier: "budget", veg: true, pork: false, name: "Dahl de lentilles corail, riz & épinards", prep: "20 min · Mijoté express", tip: "Mijoter lentilles, coulis de tomate et curcuma 15 min ; incorporer les épinards en fin de cuisson.", items: [{ id: "lentils", q: 70 }, { id: "rice", q: 55 }, { id: "tomato_sce", q: 120 }, { id: "spinach", q: 150 }, { id: "olive_oil", q: 10 }] },
       { id: "lu_b_6", slot: "lunch", tier: "budget", veg: true, pork: false, name: "Bowl pois chiches rôtis, riz, œufs & poivrons", prep: "18 min · Airfryer 190°C", tip: "Rôtir pois chiches et poivrons 12 min à 190°C au paprika ; dresser sur riz avec œufs durs.", items: [{ id: "chickpeas", q: 160 }, { id: "egg", q: 2 }, { id: "rice", q: 60 }, { id: "pepper", q: 150 }, { id: "olive_oil", q: 10 }] },
       { id: "lu_b_7", slot: "lunch", tier: "budget", veg: true, pork: false, name: "Pâtes complètes tofu grillé, champignons & tomate", prep: "16 min · Airfryer ou poêle", tip: "Dorer les dés de tofu épicés 10 min à 190°C ; mélanger aux pâtes, champignons et coulis.", items: [{ id: "pasta", q: 70 }, { id: "tofu", q: 150 }, { id: "mushroom", q: 160 }, { id: "tomato_sce", q: 100 }, { id: "olive_oil", q: 8 }] },
       { id: "lu_b_8", slot: "lunch", tier: "budget", veg: true, pork: false, name: "Chili végétarien haricots rouges, riz & poivrons", prep: "18 min · Une casserole", tip: "Saisir poivrons et épices, ajouter haricots rouges et coulis ; servir avec riz et fromage frais.", items: [{ id: "red_beans", q: 180 }, { id: "rice", q: 65 }, { id: "pepper", q: 140 }, { id: "tomato_sce", q: 120 }, { id: "cottage", q: 80 }, { id: "olive_oil", q: 8 }] },
       { id: "lu_b_9", slot: "lunch", tier: "budget", veg: true, pork: false, name: "Riz sauté aux œufs, carottes & haricots verts", prep: "15 min · Poêle", tip: "Cuire le riz la veille si possible, saisir les légumes 6 min, puis ajouter les œufs battus et le riz.", items: [{ id: "egg", q: 3 }, { id: "rice", q: 70 }, { id: "carrot", q: 120 }, { id: "green_beans", q: 120 }, { id: "olive_oil", q: 8 }] },
-      { id: "lu_b_10", slot: "lunch", tier: "budget", veg: true, pork: false, name: "Salade tiède lentilles, pommes de terre & œufs", prep: "20 min · Une casserole", tip: "Cuire lentilles et pommes de terre séparément, assaisonner tiède avec huile et citron, ajouter les œufs mollets.", items: [{ id: "lentils", q: 55 }, { id: "potato", q: 180 }, { id: "egg", q: 2 }, { id: "carrot", q: 100 }, { id: "olive_oil", q: 8 }] },
+      { id: "lu_b_10", slot: "lunch", tier: "budget", veg: true, pork: false, name: "Salade tiède lentilles, pommes de terre & œufs", prep: "20 min · Une casserole", tip: "Cuire lentilles et pommes de terre séparément, assaisonner tiède avec colza et citron, servir avec carottes râpées, salade et œufs mollets.", items: [{ id: "lentils", q: 55 }, { id: "potato", q: 180 }, { id: "egg", q: 2 }, { id: "carrot", q: 140 }, { id: "canola", q: 8 }, { id: "salad", q: 60 }] },
 
       // Déjeuners — Plus varié
       { id: "lu_p_1", slot: "lunch", tier: "premium", veg: false, pork: false, name: "Saumon citron-herbes, patate douce & brocoli", prep: "22 min · Airfryer 180-190°C", tip: "Précuire la patate douce en dés 12 min à 190°C, ajouter brocoli et saumon 9 min à 180°C.", items: [{ id: "salmon", q: 145 }, { id: "sweet_pot", q: 260 }, { id: "broccoli", q: 200 }, { id: "olive_oil", q: 6 }] },
       { id: "lu_p_2", slot: "lunch", tier: "premium", veg: false, pork: false, name: "Bowl bœuf maigre 5%, quinoa, avocat & poivrons", prep: "18 min · Airfryer ou poêle", tip: "Griller les poivrons 6 min, saisir le bœuf aux épices, dresser sur quinoa avec avocat et citron vert.", items: [{ id: "beef_5", q: 155 }, { id: "quinoa", q: 65 }, { id: "avocado", q: 55 }, { id: "pepper", q: 150 }, { id: "olive_oil", q: 6 }] },
       { id: "lu_p_3", slot: "lunch", tier: "premium", veg: false, pork: false, name: "Poulet mariné curry doux, patate douce & salade", prep: "22 min · Airfryer 190°C", tip: "Mariner le poulet 10 min avec un peu de skyr et curry pour une chair tendre et dorée.", items: [{ id: "skyr", q: 30 }, { id: "chicken", q: 160 }, { id: "sweet_pot", q: 280 }, { id: "salad", q: 80 }, { id: "tomato", q: 120 }, { id: "olive_oil", q: 10 }] },
       { id: "lu_p_4", slot: "lunch", tier: "premium", veg: false, pork: false, name: "Crevettes ail-citron, quinoa & courgettes rôties", prep: "15 min · Airfryer 190°C", tip: "Rôtir les courgettes 6 min, ajouter les crevettes marinées ail-citron pour 6 min seulement.", items: [{ id: "shrimp", q: 170 }, { id: "quinoa", q: 75 }, { id: "zucchini", q: 200 }, { id: "olive_oil", q: 10 }] },
-      { id: "lu_p_5", slot: "lunch", tier: "premium", veg: true, pork: false, name: "Bowl quinoa, tofu croustillant, edamame & avocat", prep: "18 min · Airfryer 190°C", tip: "Rôtir les dés de tofu 11 min à 190°C ; associer quinoa, edamame et avocat pour un repas complet.", items: [{ id: "quinoa", q: 65 }, { id: "tofu", q: 135 }, { id: "edamame", q: 90 }, { id: "avocado", q: 50 }, { id: "olive_oil", q: 6 }] },
-      { id: "lu_p_6", slot: "lunch", tier: "premium", veg: true, pork: false, name: "Patate douce rôtie farcie cottage, pois chiches & feta", prep: "25 min · Airfryer 190°C", tip: "Rôtir la patate douce 20 min, garnir de pois chiches épicés, cottage cheese et feta émiettée.", items: [{ id: "sweet_pot", q: 260 }, { id: "chickpeas", q: 130 }, { id: "cottage", q: 130 }, { id: "feta", q: 30 }, { id: "spinach", q: 100 }] },
+      { id: "lu_p_5", slot: "lunch", tier: "premium", veg: true, pork: false, name: "Bowl quinoa, tofu croustillant, edamame & avocat", prep: "18 min · Airfryer 190°C", tip: "Rôtir les dés de tofu 11 min à 190°C ; dresser sur quinoa avec edamame, carottes râpées, pousses d'épinards et avocat.", items: [{ id: "quinoa", q: 65 }, { id: "tofu", q: 135 }, { id: "edamame", q: 90 }, { id: "avocado", q: 50 }, { id: "olive_oil", q: 6 }, { id: "carrot", q: 100 }, { id: "spinach", q: 70 }] },
+      { id: "lu_p_6", slot: "lunch", tier: "premium", veg: true, pork: false, name: "Patate douce rôtie farcie cottage, pois chiches & feta", prep: "25 min · Airfryer 190°C", tip: "Rôtir la patate douce 20 min, garnir de pois chiches épicés, cottage cheese et feta émiettée.", items: [{ id: "sweet_pot", q: 260 }, { id: "chickpeas", q: 130 }, { id: "cottage", q: 130 }, { id: "feta", q: 30 }, { id: "spinach", q: 170 }] },
       { id: "lu_p_7", slot: "lunch", tier: "premium", veg: true, pork: false, name: "Salade tiède boulgour, lentilles, feta & légumes rôtis", prep: "20 min · Airfryer 185°C", tip: "Rôtir courgette et poivron 10 min, mélanger au boulgour, lentilles, feta et herbes fraîches.", items: [{ id: "bulgur", q: 60 }, { id: "lentils", q: 55 }, { id: "feta", q: 40 }, { id: "zucchini", q: 140 }, { id: "pepper", q: 100 }, { id: "olive_oil", q: 8 }] },
       { id: "lu_p_8", slot: "lunch", tier: "premium", veg: true, pork: false, name: "Gratin express pâtes complètes, mozzarella, épinards & œufs", prep: "16 min · Airfryer 180°C", tip: "Assembler pâtes cuites, épinards, coulis et mozzarella dans un plat adapté ; gratiner 8 min.", items: [{ id: "pasta", q: 65 }, { id: "mozzarella", q: 75 }, { id: "egg", q: 2 }, { id: "spinach", q: 140 }, { id: "tomato_sce", q: 100 }] },
-      { id: "lu_p_9", slot: "lunch", tier: "premium", veg: true, pork: false, name: "Riz sauté tofu, edamame & carottes", prep: "16 min · Poêle", tip: "Dorer le tofu 6 min, ajouter carottes râpées et edamame, puis le riz cuit, gingembre et citron vert.", items: [{ id: "rice", q: 65 }, { id: "tofu", q: 130 }, { id: "edamame", q: 80 }, { id: "carrot", q: 120 }, { id: "olive_oil", q: 6 }] },
-      { id: "lu_p_10", slot: "lunch", tier: "premium", veg: true, pork: false, name: "Bowl quinoa, haricots rouges, œufs mollets & avocat", prep: "16 min · Express", tip: "Cuire le quinoa 12 min, dresser avec haricots rouges rincés, tomates, avocat et œufs mollets.", items: [{ id: "quinoa", q: 55 }, { id: "red_beans", q: 110 }, { id: "egg", q: 2 }, { id: "avocado", q: 45 }, { id: "tomato", q: 100 }] },
-      { id: "lu_p_11", slot: "lunch", tier: "premium", veg: true, pork: false, name: "Salade de lentilles, œufs, feta & tomates", prep: "20 min · Une casserole", tip: "Cuire les lentilles 18 min, laisser tiédir, puis ajouter tomates, feta émiettée et œufs durs.", items: [{ id: "lentils", q: 65 }, { id: "egg", q: 2 }, { id: "feta", q: 30 }, { id: "tomato", q: 140 }, { id: "olive_oil", q: 6 }] },
+      { id: "lu_p_9", slot: "lunch", tier: "premium", veg: true, pork: false, name: "Riz sauté tofu, edamame & carottes", prep: "16 min · Poêle", tip: "Dorer le tofu 6 min, ajouter carottes râpées, épinards et edamame, puis le riz cuit, gingembre et citron vert.", items: [{ id: "rice", q: 65 }, { id: "tofu", q: 130 }, { id: "edamame", q: 80 }, { id: "carrot", q: 120 }, { id: "olive_oil", q: 6 }, { id: "spinach", q: 80 }] },
+      { id: "lu_p_10", slot: "lunch", tier: "premium", veg: true, pork: false, name: "Bowl quinoa, haricots rouges, œufs mollets & avocat", prep: "16 min · Express", tip: "Cuire le quinoa 12 min, dresser avec haricots rouges rincés, tomates, avocat et œufs mollets.", items: [{ id: "quinoa", q: 55 }, { id: "red_beans", q: 110 }, { id: "egg", q: 2 }, { id: "avocado", q: 45 }, { id: "tomato", q: 180 }] },
+      { id: "lu_p_11", slot: "lunch", tier: "premium", veg: true, pork: false, name: "Salade de lentilles, œufs, feta & tomates", prep: "20 min · Une casserole", tip: "Cuire les lentilles 18 min, laisser tiédir, puis ajouter salade, tomates, feta émiettée et œufs durs.", items: [{ id: "lentils", q: 65 }, { id: "egg", q: 2 }, { id: "feta", q: 30 }, { id: "tomato", q: 140 }, { id: "canola", q: 6 }, { id: "salad", q: 60 }] },
 
       // Collations — Budget modéré
-      { id: "sn_b_1", slot: "snack", tier: "budget", veg: true, pork: false, name: "Fromage blanc, pomme & purée de cacahuète", prep: "2 min · Sans cuisson", tip: "Protéines lentes, fibres et bons lipides pour couper efficacement la faim de l'après-midi.", items: [{ id: "fromage_bl", q: 200 }, { id: "apple", q: 1 }, { id: "peanut_but", q: 12 }] },
-      { id: "sn_b_2", slot: "snack", tier: "budget", veg: true, pork: false, name: "Banane & fromage blanc vanille-avoine", prep: "2 min · Sans cuisson", tip: "Idéal 45-60 min avant ou juste après ta séance pour soutenir l'énergie et la récupération.", items: [{ id: "fromage_bl", q: 200 }, { id: "banana", q: 1 }, { id: "oats", q: 20 }] },
-      { id: "sn_b_3", slot: "snack", tier: "budget", veg: true, pork: false, name: "Œufs durs & tranche de pain complet", prep: "3 min · Prêt à l'avance", tip: "Collation salée pratique à emporter avec une pincée de paprika ou d'herbes.", items: [{ id: "egg", q: 2 }, { id: "bread", q: 40 }] },
+      { id: "sn_b_1", slot: "snack", tier: "budget", veg: true, pork: false, name: "Fromage blanc, pomme & purée de cacahuète", prep: "2 min · Sans cuisson", tip: "Couper la pomme en dés et ajouter la purée de cacahuète au dernier moment.", items: [{ id: "fromage_bl", q: 200 }, { id: "apple", q: 1 }, { id: "peanut_but", q: 12 }] },
+      { id: "sn_b_2", slot: "snack", tier: "budget", veg: true, pork: false, name: "Banane & fromage blanc vanille-avoine", prep: "2 min · Sans cuisson", tip: "À prendre 1 à 2 h avant la séance, ou dans les heures qui suivent.", items: [{ id: "fromage_bl", q: 200 }, { id: "banana", q: 1 }, { id: "oats", q: 20 }] },
+      { id: "sn_b_3", slot: "snack", tier: "budget", veg: true, pork: false, name: "Œufs durs, pain complet & tomates", prep: "3 min · Prêt à l'avance", tip: "Collation salée pratique à emporter avec une pincée de paprika ou d'herbes.", items: [{ id: "egg", q: 2 }, { id: "bread", q: 40 }, { id: "tomato", q: 100 }] },
       { id: "sn_b_4", slot: "snack", tier: "budget", veg: true, pork: false, name: "Pois chiches croustillants aux épices & fromage blanc", prep: "13 min · Airfryer 190°C", tip: "Sécher les pois chiches avant de les rôtir 12-14 min à 190°C avec paprika et un trait d'huile.", items: [{ id: "chickpeas", q: 100 }, { id: "fromage_bl", q: 150 }, { id: "olive_oil", q: 4 }] },
       { id: "sn_b_5", slot: "snack", tier: "budget", veg: true, pork: false, name: "Mousse cacao express fromage blanc & cacahuète", prep: "3 min · Sans cuisson", tip: "Fouetter fromage blanc, cacao maigre, miel et purée de cacahuète pour une pause gourmande.", items: [{ id: "fromage_bl", q: 220 }, { id: "cocoa", q: 8 }, { id: "peanut_but", q: 12 }, { id: "honey", q: 8 }] },
       { id: "sn_b_6", slot: "snack", tier: "budget", veg: true, pork: false, name: "Houmous maison & bâtonnets de carottes", prep: "8 min · Mixeur", tip: "Mixer les pois chiches avec le fromage blanc, l'huile, du citron et du cumin ; tremper les carottes.", items: [{ id: "chickpeas", q: 120 }, { id: "fromage_bl", q: 80 }, { id: "carrot", q: 120 }, { id: "olive_oil", q: 5 }] },
       { id: "sn_b_7", slot: "snack", tier: "budget", veg: true, pork: false, name: "Fromage blanc, banane & miel", prep: "2 min · Sans cuisson", tip: "Simple et rapide, à préparer dans un bocal pour l'emporter.", items: [{ id: "fromage_bl", q: 230 }, { id: "banana", q: 1 }, { id: "honey", q: 6 }] },
 
       // Collations — Plus varié
-      { id: "sn_p_1", slot: "snack", tier: "premium", veg: true, pork: false, name: "Skyr nature, fruits rouges & amandes", prep: "2 min · Sans cuisson", tip: "Riche en protéines et très rassasiant avec un faible impact glycémique.", items: [{ id: "skyr", q: 200 }, { id: "berries", q: 90 }, { id: "almonds", q: 15 }] },
-      { id: "sn_p_2", slot: "snack", tier: "premium", veg: true, pork: false, name: "Shaker protéiné express, banane & amandes", prep: "2 min · Post-séance", tip: "Assimilation rapide autour de l'entraînement pour optimiser la récupération musculaire.", items: [{ id: "whey", q: 25 }, { id: "milk", q: 150 }, { id: "banana", q: 1 }, { id: "almonds", q: 10 }] },
+      { id: "sn_p_1", slot: "snack", tier: "premium", veg: true, pork: false, name: "Skyr nature, fruits rouges & amandes", prep: "2 min · Sans cuisson", tip: "Sortir les fruits rouges surgelés 20 min avant, ou les utiliser glacés.", items: [{ id: "skyr", q: 200 }, { id: "berries", q: 90 }, { id: "almonds", q: 15 }] },
+      { id: "sn_p_2", slot: "snack", tier: "premium", veg: true, pork: false, name: "Shaker protéiné express, banane & amandes", prep: "2 min · Post-séance", tip: "Pratique après une séance. La poudre n'est pas indispensable : 250 g de skyr font aussi bien.", items: [{ id: "whey", q: 25 }, { id: "milk", q: 150 }, { id: "banana", q: 1 }, { id: "almonds", q: 10 }] },
       { id: "sn_p_3", slot: "snack", tier: "premium", veg: true, pork: false, name: "Pomme rôtie cannelle, skyr & graines", prep: "10 min · Airfryer 175°C", tip: "Rôtir les quartiers de pomme à la cannelle 10 min à 175°C et servir tiède sur le skyr.", items: [{ id: "apple", q: 1 }, { id: "skyr", q: 180 }, { id: "seeds", q: 12 }, { id: "honey", q: 6 }] },
-      { id: "sn_p_4", slot: "snack", tier: "premium", veg: true, pork: false, name: "Chocolat noir 70%, skyr & amandes", prep: "2 min · Plaisir contrôlé", tip: "Satisfaire une envie sucrée tout en conservant un apport protéique élevé.", items: [{ id: "skyr", q: 180 }, { id: "dark_choc", q: 15 }, { id: "almonds", q: 12 }] },
-      { id: "sn_p_5", slot: "snack", tier: "premium", veg: true, pork: false, name: "Bol cottage cheese, graines & fruits rouges", prep: "2 min · Sans cuisson", tip: "Protéines à digestion lente, idéales en fin d'après-midi ou en soirée.", items: [{ id: "cottage", q: 160 }, { id: "berries", q: 80 }, { id: "seeds", q: 12 }] },
+      { id: "sn_p_4", slot: "snack", tier: "premium", veg: true, pork: false, name: "Chocolat noir 70%, skyr, fruits rouges & amandes", prep: "2 min · Plaisir contrôlé", tip: "Râper le chocolat sur le skyr et ajouter les fruits rouges.", items: [{ id: "skyr", q: 180 }, { id: "dark_choc", q: 15 }, { id: "almonds", q: 12 }, { id: "berries", q: 60 }] },
+      { id: "sn_p_5", slot: "snack", tier: "premium", veg: true, pork: false, name: "Bol cottage cheese, graines & fruits rouges", prep: "2 min · Sans cuisson", tip: "Ajouter un peu de cannelle ou de zeste de citron pour relever le cottage.", items: [{ id: "cottage", q: 160 }, { id: "berries", q: 80 }, { id: "seeds", q: 12 }] },
 
       // Dîners — Budget modéré (légers en glucides, riches en protéines & légumes)
       { id: "di_b_1", slot: "dinner", tier: "budget", veg: false, pork: false, name: "Colin citron-ail, courgettes & brocoli rôtis", prep: "16 min · Airfryer 180°C", tip: "Précuire les légumes 6 min à 190°C, déposer le poisson assaisonné dessus et cuire 10 min à 180°C.", items: [{ id: "white_fish", q: 200 }, { id: "broccoli", q: 180 }, { id: "zucchini", q: 180 }, { id: "potato", q: 140 }, { id: "olive_oil", q: 10 }] },
       { id: "di_b_2", slot: "dinner", tier: "budget", veg: false, pork: false, name: "Wrap complet poulet grillé, crudités & sauce fromage blanc", prep: "12 min · Airfryer 190°C", tip: "Cuire le poulet 10 min à 190°C ; garnir le wrap de crudités et fromage blanc aux herbes.", items: [{ id: "chicken", q: 150 }, { id: "wrap", q: 1 }, { id: "tomato", q: 120 }, { id: "salad", q: 60 }, { id: "fromage_bl", q: 60 }, { id: "olive_oil", q: 8 }] },
-      { id: "di_b_3", slot: "dinner", tier: "budget", veg: false, pork: false, name: "Salade complète thon, haricots verts, œuf & pommes de terre", prep: "12 min · Express", tip: "Assaisonner d'huile d'olive, moutarde et citron pour un dîner protéiné et léger.", items: [{ id: "tuna_can", q: 135 }, { id: "egg", q: 1 }, { id: "green_beans", q: 180 }, { id: "potato", q: 150 }, { id: "olive_oil", q: 10 }] },
+      { id: "di_b_3", slot: "dinner", tier: "budget", veg: false, pork: false, name: "Salade complète thon, haricots verts, œuf & pommes de terre", prep: "12 min · Express", tip: "Assaisonner d'huile de colza, de moutarde et de citron.", items: [{ id: "tuna_can", q: 135 }, { id: "egg", q: 1 }, { id: "green_beans", q: 180 }, { id: "potato", q: 150 }, { id: "canola", q: 10 }] },
       { id: "di_b_4", slot: "dinner", tier: "budget", veg: false, pork: false, name: "Dinde poêlée champignons, poivrons & petite portion de riz", prep: "16 min · Airfryer ou poêle", tip: "Rôtir poivrons et champignons 6 min puis ajouter les dés de dinde 10 min avec un peu de riz.", items: [{ id: "turkey", q: 165 }, { id: "mushroom", q: 160 }, { id: "pepper", q: 140 }, { id: "rice", q: 40 }, { id: "olive_oil", q: 10 }] },
+      { id: "di_b_11", slot: "dinner", tier: "budget", veg: false, pork: false, name: "Tartines de sardines, carottes râpées & fromage blanc", prep: "8 min · Sans cuisson", tip: "Écraser les sardines avec citron et herbes, tartiner le pain grillé, servir avec les carottes râpées.", items: [{ id: "bread", q: 80 }, { id: "sardine", q: 85 }, { id: "carrot", q: 170 }, { id: "fromage_bl", q: 125 }, { id: "canola", q: 4 }] },
       { id: "di_b_5", slot: "dinner", tier: "budget", veg: true, pork: false, name: "Frittata courgette, champignons & mozzarella", prep: "16 min · Airfryer 175°C ou poêle", tip: "Précuire les légumes 5 min, verser œufs battus et mozzarella en moule ; cuire 11 min à 175°C.", items: [{ id: "egg", q: 3 }, { id: "mozzarella", q: 55 }, { id: "zucchini", q: 200 }, { id: "mushroom", q: 120 }, { id: "bread", q: 35 }, { id: "olive_oil", q: 6 }] },
       { id: "di_b_6", slot: "dinner", tier: "budget", veg: true, pork: false, name: "Tofu rôti paprika, brocoli & pommes de terre grenailles", prep: "20 min · Airfryer 190°C", tip: "Précuire les pommes de terre 10 min, ajouter brocoli et cubes de tofu marinés 10 min à 190°C.", items: [{ id: "tofu", q: 170 }, { id: "broccoli", q: 200 }, { id: "potato", q: 160 }, { id: "olive_oil", q: 8 }] },
-      { id: "di_b_7", slot: "dinner", tier: "budget", veg: true, pork: false, name: "Galettes lentilles-carottes, salade & fromage blanc herbes", prep: "16 min · Airfryer 185°C", tip: "Mélanger lentilles cuites, carotte râpée et œuf ; dorer les palets 10 min à 185°C.", items: [{ id: "lentils", q: 65 }, { id: "egg", q: 2 }, { id: "carrot", q: 130 }, { id: "salad", q: 70 }, { id: "fromage_bl", q: 80 }, { id: "olive_oil", q: 6 }] },
+      { id: "di_b_7", slot: "dinner", tier: "budget", veg: true, pork: false, name: "Galettes lentilles-carottes, salade & fromage blanc herbes", prep: "16 min · Airfryer 185°C", tip: "Mélanger lentilles cuites écrasées, carotte râpée et œuf ; cuire les palets 10 min à 185°C. Garder le colza pour la salade.", items: [{ id: "lentils", q: 65 }, { id: "egg", q: 2 }, { id: "carrot", q: 130 }, { id: "salad", q: 70 }, { id: "fromage_bl", q: 80 }, { id: "canola", q: 6 }] },
       { id: "di_b_8", slot: "dinner", tier: "budget", veg: true, pork: false, name: "Courgettes farcies cottage, haricots rouges & parmesan", prep: "18 min · Airfryer 180°C", tip: "Précuire les demi-courgettes 7 min, garnir de haricots rouges, coulis, cottage et parmesan ; gratiner 9 min.", items: [{ id: "zucchini", q: 240 }, { id: "cottage", q: 150 }, { id: "red_beans", q: 110 }, { id: "parmesan", q: 20 }, { id: "tomato_sce", q: 80 }] },
       { id: "di_b_9", slot: "dinner", tier: "budget", veg: true, pork: false, name: "Poêlée de pommes de terre, haricots rouges, poivrons & œufs", prep: "20 min · Poêle", tip: "Dorer les pommes de terre en petits dés 12 min, ajouter poivrons et haricots rouges, finir avec les œufs.", items: [{ id: "potato", q: 180 }, { id: "red_beans", q: 110 }, { id: "pepper", q: 140 }, { id: "egg", q: 2 }, { id: "olive_oil", q: 6 }] },
       { id: "di_b_10", slot: "dinner", tier: "budget", veg: true, pork: false, name: "Soupe de lentilles corail, carottes & tofu doré", prep: "20 min · Une casserole", tip: "Mijoter lentilles, carottes et coulis 15 min, mixer, puis servir avec les dés de tofu dorés à la poêle.", items: [{ id: "lentils", q: 50 }, { id: "carrot", q: 180 }, { id: "tomato_sce", q: 100 }, { id: "tofu", q: 110 }, { id: "olive_oil", q: 6 }] },
@@ -780,12 +822,12 @@
       { id: "di_p_1", slot: "dinner", tier: "premium", veg: false, pork: false, name: "Crevettes ail-gingembre, brocoli & sauce skyr citron", prep: "14 min · Airfryer 190°C", tip: "Précuire le brocoli 6 min à 190°C, ajouter les crevettes 6 min ; servir avec skyr citronné.", items: [{ id: "shrimp", q: 180 }, { id: "broccoli", q: 220 }, { id: "skyr", q: 80 }, { id: "sweet_pot", q: 130 }, { id: "olive_oil", q: 8 }] },
       { id: "di_p_2", slot: "dinner", tier: "premium", veg: false, pork: false, name: "Pavé de saumon rôti, épinards & tomates cerises", prep: "14 min · Airfryer 180°C", tip: "Rôtir tomates cerises 5 min, déposer le saumon 9 min à 180°C ; servir sur lit d'épinards.", items: [{ id: "salmon", q: 150 }, { id: "spinach", q: 180 }, { id: "tomato", q: 140 }, { id: "quinoa", q: 35 }, { id: "olive_oil", q: 5 }] },
       { id: "di_p_3", slot: "dinner", tier: "premium", veg: false, pork: false, name: "Bœuf maigre 5% poêlé, haricots verts & champignons", prep: "15 min · Airfryer ou poêle", tip: "Rôtir champignons et haricots verts 8 min, ajouter le bœuf assaisonné et la patate douce.", items: [{ id: "beef_5", q: 165 }, { id: "green_beans", q: 200 }, { id: "mushroom", q: 140 }, { id: "sweet_pot", q: 140 }, { id: "olive_oil", q: 8 }] },
-      { id: "di_p_4", slot: "dinner", tier: "premium", veg: false, pork: false, name: "Salade César légère au poulet grillé, parmesan & croûtons", prep: "15 min · Airfryer 190°C", tip: "Griller poulet et dés de pain complet 10 min à 190°C ; sauce légère skyr, moutarde et parmesan.", items: [{ id: "chicken", q: 160 }, { id: "salad", q: 100 }, { id: "parmesan", q: 20 }, { id: "skyr", q: 70 }, { id: "bread", q: 45 }, { id: "olive_oil", q: 8 }] },
+      { id: "di_p_4", slot: "dinner", tier: "premium", veg: false, pork: false, name: "Salade César légère au poulet grillé, parmesan & croûtons", prep: "15 min · Airfryer 190°C", tip: "Griller poulet et dés de pain complet 10 min à 190°C ; sauce légère skyr, moutarde et parmesan.", items: [{ id: "chicken", q: 160 }, { id: "salad", q: 100 }, { id: "parmesan", q: 20 }, { id: "skyr", q: 70 }, { id: "bread", q: 45 }, { id: "olive_oil", q: 8 }, { id: "tomato", q: 120 }] },
       { id: "di_p_5", slot: "dinner", tier: "premium", veg: true, pork: false, name: "Courgettes rôties feta, edamame, tomates & graines", prep: "16 min · Airfryer 185°C", tip: "Rôtir courgettes et tomates 10 min, gratiner la feta 4 min et servir avec edamame et graines.", items: [{ id: "zucchini", q: 220 }, { id: "tomato", q: 150 }, { id: "feta", q: 55 }, { id: "edamame", q: 120 }, { id: "seeds", q: 12 }, { id: "quinoa", q: 35 }] },
-      { id: "di_p_6", slot: "dinner", tier: "premium", veg: true, pork: false, name: "Tofu croustillant sésame, brocoli, avocat & boulgour", prep: "18 min · Airfryer 190°C", tip: "Dorer tofu et brocoli 11 min à 190°C, dresser sur boulgour avec lamelles d'avocat.", items: [{ id: "tofu", q: 160 }, { id: "broccoli", q: 200 }, { id: "avocado", q: 50 }, { id: "bulgur", q: 40 }, { id: "olive_oil", q: 6 }] },
+      { id: "di_p_6", slot: "dinner", tier: "premium", veg: true, pork: false, name: "Tofu croustillant sésame, brocoli, avocat & boulgour", prep: "18 min · Airfryer 190°C", tip: "Dorer tofu et brocoli 11 min à 190°C, dresser sur boulgour avec lamelles d'avocat.", items: [{ id: "tofu", q: 160 }, { id: "broccoli", q: 200 }, { id: "avocado", q: 50 }, { id: "bulgur", q: 40 }, { id: "olive_oil", q: 6 }, { id: "seeds", q: 8 }] },
       { id: "di_p_7", slot: "dinner", tier: "premium", veg: true, pork: false, name: "Shakshuka express œufs, poivrons rôtis & feta", prep: "16 min · Airfryer 180°C ou poêle", tip: "Cuire poivrons et coulis 8 min, casser les œufs dessus avec la feta ; cuire 6-7 min.", items: [{ id: "egg", q: 3 }, { id: "pepper", q: 180 }, { id: "tomato_sce", q: 150 }, { id: "feta", q: 40 }, { id: "bread", q: 45 }, { id: "olive_oil", q: 6 }] },
       { id: "di_p_8", slot: "dinner", tier: "premium", veg: true, pork: false, name: "Wrap complet omelette-épinards, mozzarella & crudités", prep: "12 min · Express", tip: "Garnir le wrap d'une omelette fine aux épinards et mozzarella, passer 3 min à 180°C.", items: [{ id: "egg", q: 2 }, { id: "mozzarella", q: 60 }, { id: "spinach", q: 120 }, { id: "wrap", q: 1 }, { id: "tomato", q: 120 }, { id: "olive_oil", q: 5 }] },
-      { id: "di_p_9", slot: "dinner", tier: "premium", veg: true, pork: false, name: "Bol quinoa, pois chiches rôtis, épinards & avocat", prep: "18 min · Airfryer 190°C", tip: "Rôtir les pois chiches aux épices 12 min à 190°C, servir sur quinoa et épinards avec avocat et cottage.", items: [{ id: "quinoa", q: 40 }, { id: "chickpeas", q: 120 }, { id: "spinach", q: 130 }, { id: "avocado", q: 45 }, { id: "cottage", q: 110 }] },
+      { id: "di_p_9", slot: "dinner", tier: "premium", veg: true, pork: false, name: "Bol quinoa, pois chiches rôtis, épinards & avocat", prep: "18 min · Airfryer 190°C", tip: "Rôtir les pois chiches aux épices 12 min à 190°C, servir sur quinoa et épinards avec avocat et cottage.", items: [{ id: "quinoa", q: 40 }, { id: "chickpeas", q: 120 }, { id: "spinach", q: 130 }, { id: "avocado", q: 45 }, { id: "cottage", q: 110 }, { id: "tomato", q: 80 }] },
       { id: "di_p_10", slot: "dinner", tier: "premium", veg: true, pork: false, name: "Omelette champignons, edamame & patate douce", prep: "18 min · Airfryer et poêle", tip: "Rôtir la patate douce en dés 15 min à 190°C, servir avec l'omelette aux champignons et les edamame.", items: [{ id: "egg", q: 3 }, { id: "mushroom", q: 150 }, { id: "edamame", q: 90 }, { id: "sweet_pot", q: 150 }, { id: "olive_oil", q: 5 }] },
     ];
 
@@ -1080,20 +1122,22 @@
       } else if (goal === "cut") {
         const baseDeficit = 0.85 - progress * 0.07;
         if (isEvenWeek && isWeekend) {
-          factor = 0.96; phaseNote = "Jour recharge glucidique (soutien métabolique)";
+          factor = 0.96; phaseNote = "Journée proche du maintien, avec plus de glucides";
         } else {
           factor = baseDeficit;
-          phaseNote = isEvenWeek ? "Déficit maîtrisé (recharge prévue ce week-end)" : "Déficit progressif · Priorité protéines & satiété";
+          phaseNote = isEvenWeek ? "Déficit modéré, allégé ce week-end" : "Déficit progressif · Priorité protéines & satiété";
         }
       } else if (goal === "bulk") {
         factor = 1.10 + progress * 0.04 + (isWeekend ? 0.03 : 0);
-        phaseNote = isWeekend ? "Surplus renforcé en glucides complexes" : "Surplus progressif maîtrisé pour prise de muscle propre";
+        phaseNote = isWeekend ? "Surplus un peu plus élevé, surtout en glucides" : "Surplus progressif maîtrisé pour prendre du muscle";
       } else {
         factor = isWeekend ? 1.02 : 0.98;
         phaseNote = "Recomposition corporelle · Apport énergétique stabilisé";
       }
 
-      const targetKcal = Math.max(isMale ? 1550 : 1320, Math.round((tdee * factor) / 10) * 10);
+      // Plancher prudent pour une personne qui s'entraîne, sans jamais dépasser sa dépense estimée
+      const floor = Math.min(isMale ? 1700 : 1400, Math.round(tdee / 10) * 10);
+      const targetKcal = Math.max(floor, Math.round((tdee * factor) / 10) * 10);
       const refWeight = Math.min(w, Math.max(55, (h - 100) * 1.15));
       const protPerKg = goal === "cut" ? 2.0 : (goal === "bulk" ? 1.85 : 1.80);
       const proteinG = Math.min(Math.round(refWeight * protPerKg), Math.round((targetKcal * 0.38) / 4));
@@ -1118,115 +1162,155 @@
       return primary.length >= 3 ? primary : allowed;
     }
 
-    const MAX_SCALE = 1.65, MIN_SCALE = 0.62;
+    // Quantité maximale par repas : des portions réalistes et faciles à digérer
+    const MAX_QTY = {
+      egg: 3, wrap: 2, banana: 2, apple: 2, chicken: 200, turkey: 200, tuna_can: 160, sardine: 130, white_fish: 260, salmon: 180,
+      beef_5: 180, shrimp: 220, ham_turkey: 90, pork_tender: 190, tofu: 220, lentils: 80, chickpeas: 190, red_beans: 190, edamame: 130, whey: 40,
+      fromage_bl: 350, skyr: 350, cottage: 200, feta: 50, mozzarella: 90, parmesan: 25, milk: 350,
+      oats: 90, rice: 130, pasta: 130, quinoa: 100, bulgur: 100, potato: 450, sweet_pot: 380, bread: 120, bread_w: 120,
+      olive_oil: 20, canola: 20, peanut_but: 30, almonds: 35, seeds: 15, honey: 25, cocoa: 15, dark_choc: 25, avocado: 90
+    };
     // Compléments (quantité totale maximale) quand les portions maximales ne suffisent pas
     const EXTRAS = {
-      breakfast: [["banana", 2], ["bread", 120], ["almonds", 35], ["seeds", 30], ["honey", 20]],
-      snack: [["banana", 2], ["bread", 100], ["almonds", 35], ["seeds", 30], ["honey", 20]],
-      lunch: [["bread", 150], ["olive_oil", 25], ["banana", 2]],
-      dinner: [["bread", 150], ["olive_oil", 25], ["banana", 2]]
+      breakfast: [["banana", 2], ["almonds", 25], ["bread_w", 90], ["honey", 25], ["milk", 300]],
+      snack: [["banana", 2], ["bread_w", 90], ["almonds", 30], ["milk", 250], ["honey", 25]],
+      lunch: [["olive_oil", 20], ["bread_w", 100], ["banana", 1.5], ["honey", 20], ["milk", 250]],
+      dinner: [["olive_oil", 20], ["bread_w", 100], ["banana", 1.5], ["honey", 20], ["milk", 250]]
     };
 
-    function roundQty(unit, qty) {
+    function roundQty(id, unit, qty) {
+      if (id === "egg" || id === "wrap") return Math.max(1, Math.round(qty));
       return unit === "u" ? Math.max(0.5, Math.round(qty * 2) / 2) : Math.max(5, Math.round(qty / 5) * 5);
     }
+    const portion = (id, qty) => roundQty(id, INGREDIENTS[id].unit, Math.min(qty, MAX_QTY[id] || Infinity));
 
-    // scaleOf : nombre, ou fonction (id) => coefficient
-    function computeMealStats(meal, scaleOf, extras = {}) {
+    // quantities : liste de [id, quantité]
+    function computeMealStats(quantities, boosted) {
       let kcal = 0, p = 0, c = 0, f = 0, cost = 0;
-      const wanted = meal.items.map((it) => ({ id: it.id, q: it.q * (typeof scaleOf === "function" ? scaleOf(it.id) : scaleOf) }));
-      Object.keys(extras).forEach((id) => {
-        const ex = wanted.find((w) => w.id === id);
-        if (ex) ex.q += extras[id]; else wanted.push({ id, q: extras[id] });
-      });
-      const items = wanted.map((w) => {
-        const ing = getIngredient(w.id), qty = roundQty(ing.unit, w.q);
-        const m = ing.unit === "u" ? qty : qty / 100;
+      const items = quantities.map(([id, qty]) => {
+        const ing = getIngredient(id), m = ing.unit === "u" ? qty : qty / 100;
         kcal += ing.kcal * m; p += ing.p * m; c += ing.c * m; f += ing.f * m;
         cost += ing.unit === "u" ? ing.price * qty : (ing.price / 1000) * qty;
-        return { id: w.id, ing, qty };
+        return { id, ing, qty };
       });
-      return { kcal: Math.round(kcal), p: Math.round(p), c: Math.round(c), f: Math.round(f), cost, items, boosted: Object.keys(extras).length > 0 };
+      return { kcal: Math.round(kcal), p: Math.round(p), c: Math.round(c), f: Math.round(f), cost, items, boosted };
     }
 
-    // Ajuste un plat aux calories du créneau, puis renforce les protéines ou ajoute un complément si besoin
-    function fitMeal(meal, slotKey, targetKcal, targetProt) {
-      const base = computeMealStats(meal, 1);
-      const raw = base.kcal > 0 ? targetKcal / base.kcal : 1;
-      const scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, raw));
-      let best = computeMealStats(meal, scale);
-
-      if (best.p < targetProt * 0.98) {
-        const isProt = (id) => ["Protéines", "Produits laitiers / Œufs"].includes(INGREDIENTS[id].aisle);
-        const isEnergy = (id) => ["Féculents", "Épicerie"].includes(INGREDIENTS[id].aisle);
-        for (let ps = scale + 0.05; ps <= MAX_SCALE + 0.001; ps += 0.05) {
-          const st = [1, 0.9, 0.8, 0.7, 0.6, 0.5].map((k) => computeMealStats(meal, (id) => (isProt(id) ? ps : (isEnergy(id) ? scale * k : scale))))
-            .find((x) => x.kcal <= targetKcal * 1.03);
-          if (!st) break;
-          if (st.p > best.p && st.kcal >= Math.min(best.kcal, targetKcal * 0.97)) best = st;
-          if (best.p >= targetProt * 0.98) break;
-        }
-      }
-
-      if (raw > MAX_SCALE && best.kcal < targetKcal * 0.97) best = fillCalories(best, meal, slotKey, targetKcal);
-      const ratio = best.p / targetProt;
-      return ratio > 1.15 || ratio < 0.95 ? balanceProtein(best, meal, slotKey, targetKcal, targetProt) : best;
+    function foodGroup(id) {
+      const ing = INGREDIENTS[id];
+      if (ing.aisle === "Protéines" || ing.aisle === "Produits laitiers / Œufs") return "prot";
+      if (ing.aisle === "Féculents") return "starch";
+      if (id === "avocado" || (ing.aisle === "Épicerie" && ing.kcal > 200)) return "fat";
+      return id === "banana" || id === "apple" ? "fruit" : "veg";
     }
 
-    // Ajoute les compléments du créneau pour combler les calories manquantes
-    function fillCalories(st, meal, slotKey, targetKcal, dessert = {}) {
-        const extras = { ...dessert };
-        let gap = targetKcal - st.kcal;
-        EXTRAS[slotKey].forEach(([id, max]) => {
-          if (gap < 40 || isIngredientExcluded(id)) return;
-          const ing = getIngredient(id), cur = st.items.find((it) => it.id === id);
-          const room = max - (cur ? cur.qty : 0), perUnit = ing.unit === "u" ? ing.kcal : ing.kcal / 100;
-          const step = ing.unit === "u" ? 0.5 : 5;
-          const add = Math.floor(Math.min(room, gap / perUnit) / step) * step;
-          if (add <= 0) return;
-          extras[id] = add; gap -= add * perUnit;
-        });
-        if (!Object.keys(extras).length) return st;
-        const qtyOf = Object.fromEntries(st.items.map((it) => [it.id, it.qty]));
-        Object.keys(dessert).forEach((id) => { if (qtyOf[id]) qtyOf[id] -= dessert[id]; });
-        return computeMealStats({ items: meal.items.map((it) => ({ id: it.id, q: qtyOf[it.id] })) }, 1, extras);
-    }
+    // Ajuste un plat aux calories, protéines et lipides du créneau.
+    // Les légumes ne descendent jamais sous la recette ; protéines, féculents et matières grasses varient séparément.
+    const fitCache = new Map();
+    function fitMeal(meal, slotKey, targetKcal, targetProt, targetFat) {
+      const key = [meal.id, slotKey, targetKcal.toFixed(1), targetProt.toFixed(1), targetFat.toFixed(1), getExclusions().join()].join("|");
+      if (fitCache.has(key)) return fitCache.get(key);
 
-    // Trop ou pas assez de protéines : cherche le meilleur partage entre sources de protéines et d'énergie,
-    // à calories égales. Un peu de fromage blanc peut compléter un repas qui en manque.
-    const balanceCache = new Map();
-    function balanceProtein(start, meal, slotKey, targetKcal, targetProt) {
-      const key = [meal.id, targetKcal.toFixed(1), targetProt.toFixed(1), (state.profile.exclusions || []).join()].join("|");
-      if (balanceCache.has(key)) return balanceCache.get(key);
-      const isProt = (id) => ["Protéines", "Produits laitiers / Œufs"].includes(INGREDIENTS[id].aisle);
-      const isEnergy = (id) => INGREDIENTS[id].aisle === "Féculents" || (INGREDIENTS[id].aisle === "Épicerie" && INGREDIENTS[id].kcal > 200);
-      const scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, targetKcal / computeMealStats(meal, 1).kcal));
-      const rate = (st, ps, es, added) => {
-        const gapK = Math.abs(st.kcal - targetKcal) / targetKcal, r = st.p / targetProt;
-        return (gapK > 0.04 ? 5 + gapK * 10 : gapK) + Math.max(0, r - 1.08) * 3 + Math.max(0, 0.98 - r) * 4 +
-          0.12 * Math.abs(ps - scale) + 0.08 * Math.abs(es - scale) + added;
+      const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+      const baseKcal = meal.items.reduce((a, it) => a + getIngredient(it.id).kcal * (INGREDIENTS[it.id].unit === "u" ? it.q : it.q / 100), 0);
+      const scale = clamp(targetKcal / baseKcal, 0.5, 1.8);
+      const sum = (group, k) => meal.items.filter((it) => foodGroup(it.id) === group).reduce((a, it) => {
+        const ing = getIngredient(it.id), qty = portion(it.id, it.q * k), m = ing.unit === "u" ? qty : qty / 100;
+        return [a[0] + ing.kcal * m, a[1] + ing.p * m, a[2] + ing.f * m];
+      }, [0, 0, 0]);
+      const range = (group, lo, hi, step) => {
+        const out = [];
+        for (let k = lo; k <= hi + 0.001; k += step) out.push([k, ...sum(group, k)]);
+        return meal.items.some((it) => foodGroup(it.id) === group) ? out : [[scale, 0, 0, 0]];
       };
-      let best = start, bestScore = rate(start, scale, scale, 0);
-      const low = start.p < targetProt;
-      const desserts = low && !meal.items.some((it) => it.id === "fromage_bl") ? [0, 100, 150] : [0];
-      for (const dessert of desserts) {
-        const plus = dessert ? { fromage_bl: dessert } : {};
-        for (let ps = 0.6; ps <= (low ? 2.01 : scale + 0.01); ps += 0.1) {
-          for (let es = 0.4; es <= 2.01; es += 0.1) {
-            let st = computeMealStats(meal, (id) => (isProt(id) ? ps : (isEnergy(id) ? es : scale)), plus);
-            if (st.kcal > targetKcal * 1.04) break;
-            if (st.kcal < targetKcal * 0.97) {
-              if (es < 1.4 || low) continue;
-              st = fillCalories(st, meal, slotKey, targetKcal, plus);
-            }
-            const score = rate(st, ps, es, dessert ? 0.06 : 0);
-            if (score < bestScore) { best = st; bestScore = score; }
-          }
+      const vegK = clamp(scale, 1, 1.2), fruitK = clamp(scale, 0.5, 1.5);
+      const veg = sum("veg", vegK), fruit = sum("fruit", fruitK);
+      const prots = range("prot", 0.5, 1.9, 0.1), starches = range("starch", 0.4, 2, 0.1), fats = range("fat", 0.4, 1.8, 0.35);
+      // Un peu de fromage blanc en dessert peut compléter un déjeuner ou un dîner qui manque de protéines
+      const canDessert = (slotKey === "lunch" || slotKey === "dinner") && !meal.items.some((it) => it.id === "fromage_bl");
+      const dairy = getIngredient("fromage_bl");
+
+      let best = null, bestScore = Infinity;
+      for (const dessert of canDessert ? [0, 100, 150, 200] : [0]) {
+        const d = dessert / 100;
+        for (const [ps, pk, pp, pf] of prots) for (const [es, ek, ep, ef] of starches) for (const [fs, fk, fp, ff] of fats) {
+          const kcal = veg[0] + fruit[0] + pk + ek + fk + dairy.kcal * d;
+          const missing = Math.max(0, targetKcal - kcal);
+          const gap = Math.abs(kcal - targetKcal) / targetKcal;
+          // Les calories manquantes seront comblées par les compléments : environ 7 % de protéines, 30 % de lipides
+          const rp = (veg[1] + fruit[1] + pp + ep + fp + dairy.p * d + missing * 0.07 / 4) / targetProt;
+          const rf = (veg[2] + fruit[2] + pf + ef + ff + dairy.f * d + missing * 0.3 / 9) / targetFat;
+          const score = gap * 2 + Math.max(0, gap - 0.03) * 6 + Math.max(0, rp - 1.1) * 3 + Math.max(0, 0.98 - rp) * 4 +
+            Math.max(0, rf - 1.2) * 0.7 + Math.max(0, 0.95 - rf) * 1 +
+            0.12 * Math.abs(ps - scale) + 0.06 * Math.abs(es - scale) + 0.05 * Math.abs(fs - scale) + (dessert ? 0.08 : 0);
+          if (score < bestScore) { bestScore = score; best = { ps, es, fs, dessert }; }
         }
       }
-      if (balanceCache.size > 800) balanceCache.clear();
-      balanceCache.set(key, best);
-      return best;
+
+      const factor = { prot: best.ps, starch: best.es, fat: best.fs, veg: vegK, fruit: fruitK };
+      const qty = new Map(meal.items.map((it) => [it.id, portion(it.id, it.q * factor[foodGroup(it.id)])]));
+      let boosted = best.dessert > 0;
+      if (boosted) qty.set("fromage_bl", best.dessert);
+
+      let gap = targetKcal - computeMealStats([...qty], false).kcal;
+      if (gap > targetKcal * 0.03) EXTRAS[slotKey].forEach(([id, max]) => {
+        if (gap < 40 || isIngredientExcluded(id)) return;
+        const ing = getIngredient(id), perUnit = ing.unit === "u" ? ing.kcal : ing.kcal / 100, step = ing.unit === "u" ? 0.5 : 5;
+        const add = Math.floor(Math.min(max - (qty.get(id) || 0), gap / perUnit) / step) * step;
+        if (add <= 0 || (!qty.has(id) && id === "bread_w" && add < 20)) return;
+        qty.set(id, (qty.get(id) || 0) + add); gap -= add * perUnit; boosted = true;
+      });
+
+      const result = computeMealStats([...qty], boosted);
+      if (fitCache.size > 1200) fitCache.clear();
+      fitCache.set(key, result);
+      return result;
+    }
+
+    // Menu de la semaine : varié, un seul plat aux œufs par jour, 1 à 2 poissons gras, viande rouge limitée
+    const weekMenuCache = new Map();
+    function getWeekMenu(week) {
+      const { diet, budget } = state.profile;
+      const key = [week, diet, budget, getExclusions().join()].join("|");
+      if (weekMenuCache.has(key)) return weekMenuCache.get(key);
+      const has = (m, ids) => m.items.some((it) => ids.includes(it.id));
+      const mainOf = (m) => (m.items.find((it) => INGREDIENTS[it.id].aisle === "Protéines") || {}).id;
+      const OILY = ["salmon", "sardine"], FISH = [...OILY, "tuna_can", "white_fish", "shrimp"], RED = ["beef_5", "pork_tender"];
+      const used = {}, lastDay = {}, count = { oily: 0, fish: 0, red: 0 };
+      const pools = Object.fromEntries(SLOTS.map((s) => [s.key, getEligibleMeals(s.key, diet, budget)]));
+      const menu = [];
+      for (let day = 0; day < 7; day++) {
+        const today = {}, mains = [];
+        let eggs = false;
+        // Les repas principaux d'abord, pour que petit-déjeuner et collation s'y adaptent
+        ["lunch", "dinner", "breakfast", "snack"].forEach((slotKey) => {
+          const pool = pools[slotKey], first = ((week - 1) * 3 + day) % pool.length;
+          let best = null, bestScore = Infinity;
+          pool.forEach((m, i) => {
+            const oily = has(m, OILY), fish = has(m, FISH), red = has(m, RED);
+            let score = ((i - first + pool.length) % pool.length) * 0.1 + (used[m.id] || 0) ** 2 * 3;
+            if (lastDay[m.id] === day - 1) score += 4;
+            if (eggs && has(m, ["egg"])) score += 14;
+            if (mainOf(m) && mains.includes(mainOf(m))) score += 3;
+            if (oily && count.oily >= 2) score += 8;
+            if (oily && count.oily === 0 && day >= 2) score -= 4;
+            if (fish && (count.fish >= 4 || today.fish)) score += 4;
+            if (red && (count.red >= 2 || today.red)) score += 5;
+            if (score < bestScore) { bestScore = score; best = m; }
+          });
+          today[slotKey] = best;
+          used[best.id] = (used[best.id] || 0) + 1; lastDay[best.id] = day;
+          if (has(best, ["egg"])) eggs = true;
+          if (mainOf(best)) mains.push(mainOf(best));
+          if (has(best, OILY)) count.oily++;
+          if (has(best, FISH)) { count.fish++; today.fish = true; }
+          if (has(best, RED)) { count.red++; today.red = true; }
+        });
+        menu.push(today);
+      }
+      if (weekMenuCache.size > 60) weekMenuCache.clear();
+      weekMenuCache.set(key, menu);
+      return menu;
     }
 
     function getOverrideKey(week, day, slotKey) {
@@ -1244,13 +1328,10 @@
       const oKey = getOverrideKey(week, day, slotObj.key);
       let meal = pool.find((m) => m.id === state.mealOverrides[oKey]);
       if (!meal) {
-        const slotOffset = SLOTS.findIndex((s) => s.key === slotObj.key) * 2;
-        // Décalage d'une semaine à l'autre, choisi pour parcourir tous les repas disponibles
-        const stride = pool.length % 3 ? 3 : (pool.length === 3 ? 1 : 5);
-        meal = pool[((effWeek - 1) * stride + day + slotOffset) % pool.length];
+        meal = getWeekMenu(effWeek)[day][slotObj.key];
       }
       const plan = computeNutritionPlan(state.profile, week, day);
-      return { meal, stats: fitMeal(meal, slotObj.key, plan.targetKcal * slotObj.share, plan.proteinG * slotObj.share), pool, oKey };
+      return { meal, stats: fitMeal(meal, slotObj.key, plan.targetKcal * slotObj.share, plan.proteinG * slotObj.share, plan.fatG * slotObj.share), pool, oKey };
     }
 
     function swapMeal(week, day, slotKey) {
@@ -2059,7 +2140,6 @@
           ${renderWeightChartSVG(weights)}
           ${renderWeightTable(weights)}
         </div>
-        ${renderInstallCard()}
         ${isBackupDue() ? `
         <div class="card">
           <h2 class="card-title">Pense à sauvegarder</h2>
@@ -2076,7 +2156,6 @@
           if (confirm("Démarrer un nouveau cycle ? Les repas cochés, repas remplacés et listes de courses seront remis à zéro.")) startNewCycle();
         };
       }
-      bindInstallCard();
       if (document.getElementById("home-backup-now")) {
         document.getElementById("home-backup-now").onclick = () => { exportBackup(); renderHome(); };
         document.getElementById("home-backup-later").onclick = () => { saveJSON(STORAGE_KEYS.backupReminder, todayISO()); renderHome(); };
@@ -4020,6 +4099,7 @@
       const modal = document.querySelector(".modal-backdrop:not(.hidden)");
       if (modal) {
         if (modal.id === "demo-modal") closeExerciseDemo();
+        else if (modal.id === "install-modal") closeModal("install-modal");
         else if (!askCloseSettings()) markHistory("modal");
       } else if (!state.profile && obStep > 1) showObStep(obStep - 1, true);
       else if (state.profile && state.activeTab !== "home") switchTab("home");
@@ -4061,7 +4141,8 @@
       const modal = document.querySelector(".modal-backdrop:not(.hidden)");
       if (!modal) return;
       if (e.key === "Escape") {
-        if (modal.id === "demo-modal") closeExerciseDemo(); else askCloseSettings();
+        if (modal.id === "demo-modal") closeExerciseDemo();
+        else if (modal.id === "install-modal") closeModal("install-modal"); else askCloseSettings();
       } else if (e.key === "Tab") {
         const items = [...modal.querySelectorAll("button, input, select, summary, a[href]")].filter((x) => x.offsetParent && !x.disabled);
         const first = items[0], last = items[items.length - 1];
@@ -4079,35 +4160,57 @@
 
     const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     const isInstalled = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-    let installEvent = null;
+    let installEvent = null, installDone = false;
     // Demande au navigateur de ne pas effacer les données quand la place manque
     function protectStorage() {
       if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     }
-    function renderInstallCard() {
-      if (isInstalled() || !(isIOS || installEvent)) return "";
-      const later = loadJSON(STORAGE_KEYS.installHint, null);
-      if (isValidISO(later) && daysBetween(later, todayISO()) < 14) return "";
-      return `
-        <div class="card" id="install-card">
-          <h2 class="card-title">Installe VitalForm</h2>
-          <p class="card-subtitle" style="margin-bottom:12px;">${isIOS
-            ? "Safari peut effacer tes données après 7 jours sans visite. Pour les protéger : touche Partager, puis « Sur l'écran d'accueil ». L'app installée démarre vide : exporte d'abord tes données, puis importe-les dans ses réglages."
-            : "Ouvre-la comme une vraie app, même sans réseau. Tes données restent en place."}</p>
-          <div class="field-row">
-            <button type="button" class="btn btn-primary btn-sm" id="install-go">${isIOS ? "Exporter" : "Installer"}</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="install-later">Plus tard</button>
-          </div>
-        </div>`;
+    function updateInstallButtons() {
+      const hide = installDone || isInstalled();
+      document.querySelectorAll("[data-install]").forEach((b) => b.classList.toggle("hidden", hide));
     }
-    function bindInstallCard() {
-      if (!document.getElementById("install-card")) return;
-      document.getElementById("install-go").onclick = () => {
-        protectStorage();
-        if (isIOS) return exportBackup();
-        installEvent.prompt(); installEvent = null; renderHome();
+    // Un appui suffit quand le navigateur le permet ; sinon on montre les gestes à faire
+    async function startInstall() {
+      protectStorage();
+      if (!installEvent) return openInstallGuide();
+      const ev = installEvent;
+      installEvent = null;
+      try { await ev.prompt(); } catch (e) { openInstallGuide(); }
+    }
+    function getInstallGuide() {
+      const ua = navigator.userAgent;
+      if (/FBAN|FBAV|Instagram|TikTok|musical_ly|Bytedance|Snapchat|; wv\)/i.test(ua)) return { copy: true, steps: [
+        "Cette page est ouverte dans une autre app, qui bloque l'installation. Copie le lien ci-dessous.",
+        `Ouvre <strong>${isIOS ? "Safari" : "Chrome"}</strong> et colle le lien.`, "Touche de nouveau <strong>Installer</strong>."] };
+      if (isIOS) return { steps: [
+        `Touche <strong>Partager</strong> ${ICON_SHARE} dans la barre du navigateur. Tu ne le vois pas ? Touche d'abord <strong>•••</strong>.`,
+        "Fais défiler et choisis <strong>Sur l'écran d'accueil</strong>.", "Touche <strong>Ajouter</strong>."] };
+      if (/Android/i.test(ua)) return { steps: [
+        "Ouvre le menu du navigateur (<strong>⋮</strong> ou <strong>≡</strong>).",
+        "Choisis <strong>Ajouter à l'écran d'accueil</strong> ou <strong>Installer l'application</strong>.", "Confirme."] };
+      return { steps: [
+        "Sur Chrome ou Edge : clique sur l'icône d'installation, à droite de la barre d'adresse.",
+        "Sur Safari (Mac) : menu <strong>Fichier</strong>, puis <strong>Ajouter au Dock</strong>.",
+        "Sur ton téléphone : ouvre cette page et touche <strong>Installer</strong>."] };
+    }
+    const ICON_SHARE = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M7 11H5v10h14V11h-2"/></svg>`;
+    function openInstallGuide() {
+      const guide = getInstallGuide(), moveData = isIOS && !guide.copy && state.profile;
+      document.getElementById("install-body").innerHTML = `
+        <ol class="install-steps">${guide.steps.map((t) => `<li><span>${t}</span></li>`).join("")}</ol>
+        ${guide.copy ? `<button type="button" class="btn btn-primary" id="install-copy">Copier le lien</button>` : ""}
+        ${moveData ? `
+          <div class="install-note">
+            <strong>Tu as déjà un programme ?</strong>
+            <p>Sur iPhone et iPad, l'app installée démarre vide. Enregistre tes données maintenant, puis touche « J'ai déjà une sauvegarde » au premier lancement.</p>
+            <button type="button" class="btn btn-secondary btn-sm" id="install-export">Enregistrer mes données</button>
+          </div>` : ""}`;
+      if (guide.copy) document.getElementById("install-copy").onclick = async () => {
+        const url = location.origin + location.pathname;
+        try { await navigator.clipboard.writeText(url); showToast("Lien copié"); } catch (e) { prompt("Copie ce lien :", url); }
       };
-      document.getElementById("install-later").onclick = () => { saveJSON(STORAGE_KEYS.installHint, todayISO()); renderHome(); };
+      if (moveData) document.getElementById("install-export").onclick = exportBackup;
+      openModal("install-modal", "install-sheet");
     }
 
     function isBackupDue() {
@@ -4273,30 +4376,7 @@
         showToast("Profil et calculs mis à jour");
       };
       document.getElementById("st-export-json").onclick = exportBackup;
-      document.getElementById("st-import-json").onclick = () => {
-        const inp = document.getElementById("import-backup-input");
-        inp.value = "";
-        inp.onchange = (ev) => {
-          const file = ev.target.files && ev.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            try {
-              const data = JSON.parse(String(reader.result || "{}"));
-              const profile = sanitizeProfile(data && data.profile);
-              if (!profile) throw new Error("invalid");
-              applyData(data, profile);
-              goToToday();
-              closeSettings(); updateTopbarContext(); renderCurrentTab();
-              showToast("Sauvegarde restaurée avec succès");
-            } catch (err) {
-              showToast("Fichier de sauvegarde invalide");
-            }
-          };
-          reader.readAsText(file);
-        };
-        inp.click();
-      };
+      document.getElementById("st-import-json").onclick = importBackup;
       document.getElementById("st-reset-plan").onclick = () => {
         if (!confirm("Effacer tes repas et exercices remplacés, tes performances et tes cases cochées, puis reprendre à la semaine 1 ?")) return;
         state.mealOverrides = {}; state.mealChecks = {}; state.workoutChecks = {};
@@ -4317,6 +4397,31 @@
     }
     let settingsSnapshot = "";
     const readSettings = () => [...document.querySelectorAll("#settings-form input, #settings-form select")].map((x) => x.type === "checkbox" ? x.checked : x.value).join("|");
+    function importBackup() {
+      const inp = document.getElementById("import-backup-input");
+      inp.value = "";
+      inp.onchange = (ev) => {
+        const file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(String(reader.result || "{}"));
+            const profile = sanitizeProfile(data && data.profile);
+            if (!profile) throw new Error("invalid");
+            applyData(data, profile);
+            goToToday();
+            if (!document.getElementById("settings-modal").classList.contains("hidden")) closeSettings();
+            updateTopbarContext(); showScreen("app"); switchTab(state.activeTab || "home");
+            showToast("Sauvegarde restaurée avec succès");
+          } catch (err) {
+            showToast("Fichier de sauvegarde invalide");
+          }
+        };
+        reader.readAsText(file);
+      };
+      inp.click();
+    }
     function closeSettings() { closeModal("settings-modal"); }
     // Fermeture demandée par l'utilisateur : prévient si des modifications seraient perdues
     function askCloseSettings() {
@@ -4334,7 +4439,7 @@
     }
     function updateTopbarContext() {
       const g = { cut: "Sèche", bulk: "Prise de muscle", recomp: "Recomposition" };
-      document.getElementById("topbar-context").textContent = `${g[state.profile.goal]} · Programme ${state.profile.duration} sem.`;
+      document.getElementById("topbar-context").textContent = `${g[state.profile.goal]} · ${state.profile.duration} sem.`;
     }
     function switchTab(tabName) {
       if (tabName !== "home" && tabName !== state.activeTab) markHistory("tab");
@@ -4375,6 +4480,7 @@
       };
     }
     function showObStep(n, moveFocus) {
+      document.getElementById("ob-extra").classList.toggle("hidden", n !== 1);
       obStep = n;
       const [title, sub, color] = OB_STEPS[n - 1];
       document.getElementById("screen-onboarding").style.setProperty("--ob-color", color);
@@ -4411,40 +4517,19 @@
       document.querySelectorAll(".brand-icon, .topbar-logo").forEach((box) => {
         box.innerHTML = `<img src="${APP_CONFIG.customLogoDataUrl}" alt="${escapeHtml(APP_CONFIG.brandName)}" class="brand-logo-img" />`;
       });
-      const fav = document.createElement("link");
-      fav.rel = "icon"; fav.href = APP_CONFIG.customLogoDataUrl;
-      document.head.appendChild(fav);
-      const apple = document.createElement("link");
-      apple.rel = "apple-touch-icon"; apple.href = APP_CONFIG.customLogoDataUrl;
-      document.head.appendChild(apple);
-    }
-
-    function injectInlineManifest() {
-      try {
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#059669"/><path d="M22 68h22l14-34 16 60 14-26h18" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-        const hasCustom = APP_CONFIG.customLogoDataUrl && !APP_CONFIG.customLogoDataUrl.startsWith("__");
-        const iconSrc = hasCustom ? APP_CONFIG.customLogoDataUrl : ("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg));
-        const manifest = {
-          name: APP_CONFIG.brandName, short_name: APP_CONFIG.brandName, start_url: ".",
-          display: "standalone", background_color: "#EEF2F1", theme_color: "#101B2D",
-          icons: [{ src: iconSrc, sizes: "192x192", type: hasCustom ? "image/jpeg" : "image/svg+xml" }]
-        };
-        const link = document.createElement("link");
-        link.rel = "manifest";
-        link.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
-        document.head.appendChild(link);
-      } catch (e) {}
     }
 
     function init() {
       document.title = APP_CONFIG.brandName + " — Nutrition & Entraînement";
       document.querySelectorAll("[data-brand-name]").forEach((el) => (el.textContent = APP_CONFIG.brandName));
       applyBrandLogo();
-      injectInlineManifest();
-      window.addEventListener("beforeinstallprompt", (e) => {
-        e.preventDefault(); installEvent = e;
-        if (state.profile && state.activeTab === "home" && !document.activeElement.matches("input")) renderHome();
-      });
+      window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvent = e; });
+      window.addEventListener("appinstalled", () => { installEvent = null; installDone = true; updateInstallButtons(); showToast("VitalForm est sur ton écran d'accueil"); });
+      document.querySelectorAll("[data-install]").forEach((b) => b.addEventListener("click", startInstall));
+      document.getElementById("ob-import").addEventListener("click", importBackup);
+      document.getElementById("close-install-btn").addEventListener("click", () => closeModal("install-modal"));
+      document.getElementById("install-modal").addEventListener("click", (e) => { if (e.target.id === "install-modal") closeModal("install-modal"); });
+      updateInstallButtons();
 
       document.querySelectorAll("[data-radio-group]").forEach((group) => {
         group.querySelectorAll(".choice-btn").forEach((btn) => {
