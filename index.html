@@ -20,6 +20,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="description" content="Application mobile-first de nutrition, planification de repas, liste de courses budgétisée et entraînement personnalisé." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="VitalForm" />
+  <meta property="og:title" content="VitalForm : tes repas et tes séances, prêts à suivre" />
+  <meta property="og:description" content="Menus, liste de courses et programme de muscu adaptés à ton objectif. Gratuit, sans compte." />
+  <meta property="og:url" content="https://lesims82.github.io/vitalform-app/" />
+  <meta property="og:image" content="https://lesims82.github.io/vitalform-app/partage.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <title>VitalForm — Nutrition & Entraînement</title>
   <style>
     @font-face { font-family: "Archivo"; src: url("fonts/archivo.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
@@ -192,6 +202,7 @@
     .switch input:focus-visible + .slider { outline: 3px solid var(--primary); outline-offset: 2px; }
 
     /* ---------- Accueil : liste du jour ---------- */
+    .today-btn { background: var(--ink); color: #fff; margin-top: 10px; }
     .todo { list-style: none; margin: 0; padding: 0; }
     .todo li + li { border-top: 1px solid var(--surface-soft); }
     .todo-row { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 9px 0; border: none; background: none; color: var(--text); text-align: left; cursor: pointer; }
@@ -353,12 +364,15 @@
     .lex-chip { min-height: 44px; border: none; background: var(--surface); color: var(--text); border-radius: 999px; padding: 8px 15px; font-size: 13.5px; font-weight: 700; white-space: nowrap; cursor: pointer; flex-shrink: 0; }
     .lex-chip.active { background: var(--btn); color: var(--on-btn); }
     .lex-chip.quick, .lex-chip.recent { background: transparent; box-shadow: inset 0 0 0 2px var(--border); font-weight: 600; }
-    .lex-card { background: var(--surface); border-radius: var(--radius-lg); padding: 18px; margin-bottom: 12px; }
+    .lex-card { background: var(--surface); border-radius: var(--radius-lg); padding: 8px 18px; margin-bottom: 8px; }
+    .lex-card[open] { padding-bottom: 18px; }
+    .lex-card > summary { min-height: 56px; gap: 10px; }
+    .lex-card > summary span { display: block; }
+    .lex-card > summary .lex-mark { display: inline; }
+    .lex-card .lex-def { margin-top: 8px; }
     .lex-card.spotlight { box-shadow: 0 0 0 4px var(--pink); }
-    .lex-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
     .lex-cat-tag { font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 3px; }
     .lex-term-title { font-family: var(--display); font-weight: 800; font-size: 18px; letter-spacing: -0.02em; margin: 0; line-height: 1.18; }
-    .lex-fav-btn { width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--surface-soft); color: var(--text); cursor: pointer; font-size: 18px; flex-shrink: 0; }
     .lex-fav-btn.active { background: var(--mango); color: var(--ink); }
     .lex-def { font-size: 15px; color: var(--text-soft); margin: 0 0 12px; line-height: 1.5; }
     .lex-example { background: var(--surface-soft); border-radius: var(--radius-md); padding: 12px 14px; font-size: 14px; margin-bottom: 8px; }
@@ -588,7 +602,8 @@
       autoTimer: "vf_auto_timer_v1",
       lexFavs: "vf_lex_favs_v1",
       lexRecent: "vf_lex_recent_v1",
-      theme: "vf_theme_v1"
+      theme: "vf_theme_v1",
+      installHint: "vf_install_hint_v1"
     };
 
     const DAYS_SHORT = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
@@ -697,6 +712,8 @@
       { id: "bf_b_4", slot: "breakfast", tier: "budget", veg: true, pork: false, name: "Pancakes express avoine, banane & fromage blanc", prep: "10 min · Poêle", tip: "Écraser la banane avec les œufs et l'avoine, cuire 2 min par face et servir avec le fromage blanc.", items: [{ id: "oats", q: 50 }, { id: "egg", q: 2 }, { id: "banana", q: 1 }, { id: "fromage_bl", q: 150 }] },
       { id: "bf_b_5", slot: "breakfast", tier: "budget", veg: false, pork: false, name: "Tartines œufs brouillés & blancs de dinde", prep: "7 min · Poêle", tip: "Brouiller les œufs à feu doux pour une texture crémeuse, servis sur pain complet avec la dinde.", items: [{ id: "egg", q: 2 }, { id: "ham_turkey", q: 60 }, { id: "bread", q: 70 }, { id: "olive_oil", q: 5 }] },
       { id: "bf_b_6", slot: "breakfast", tier: "budget", veg: true, pork: false, name: "Bol fromage blanc cacao-cacahuète & flocons", prep: "4 min · Sans cuisson", tip: "Fouetter le fromage blanc avec le cacao maigre, parsemer d'avoine et d'un filet de purée de cacahuète.", items: [{ id: "fromage_bl", q: 250 }, { id: "oats", q: 50 }, { id: "cocoa", q: 10 }, { id: "peanut_but", q: 12 }, { id: "honey", q: 8 }] },
+      { id: "bf_b_7", slot: "breakfast", tier: "budget", veg: true, pork: false, name: "Œufs brouillés, pommes de terre poêlées & tomates", prep: "15 min · Poêle", tip: "Utiliser des pommes de terre déjà cuites pour gagner du temps ; ajouter les œufs en fin de cuisson.", items: [{ id: "egg", q: 3 }, { id: "potato", q: 180 }, { id: "tomato", q: 120 }, { id: "olive_oil", q: 5 }] },
+      { id: "bf_b_8", slot: "breakfast", tier: "budget", veg: true, pork: false, name: "Riz au lait express, banane & fromage blanc", prep: "18 min · Casserole", tip: "Cuire le riz dans le lait à feu doux, à préparer la veille ; ajouter banane et fromage blanc au service.", items: [{ id: "rice", q: 50 }, { id: "milk", q: 200 }, { id: "banana", q: 1 }, { id: "fromage_bl", q: 120 }] },
 
       // Petits-déjeuners — Plus varié
       { id: "bf_p_1", slot: "breakfast", tier: "premium", veg: true, pork: false, name: "Clafoutis protéiné skyr & fruits rouges", prep: "16 min · Airfryer 170°C ou four", tip: "Fouetter skyr, œufs, avoine et fruits rouges dans un petit moule ; cuire 15 min à 170°C.", items: [{ id: "skyr", q: 220 }, { id: "egg", q: 2 }, { id: "oats", q: 40 }, { id: "berries", q: 100 }, { id: "almonds", q: 10 }] },
@@ -715,6 +732,8 @@
       { id: "lu_b_6", slot: "lunch", tier: "budget", veg: true, pork: false, name: "Bowl pois chiches rôtis, riz, œufs & poivrons", prep: "18 min · Airfryer 190°C", tip: "Rôtir pois chiches et poivrons 12 min à 190°C au paprika ; dresser sur riz avec œufs durs.", items: [{ id: "chickpeas", q: 160 }, { id: "egg", q: 2 }, { id: "rice", q: 60 }, { id: "pepper", q: 150 }, { id: "olive_oil", q: 10 }] },
       { id: "lu_b_7", slot: "lunch", tier: "budget", veg: true, pork: false, name: "Pâtes complètes tofu grillé, champignons & tomate", prep: "16 min · Airfryer ou poêle", tip: "Dorer les dés de tofu épicés 10 min à 190°C ; mélanger aux pâtes, champignons et coulis.", items: [{ id: "pasta", q: 70 }, { id: "tofu", q: 150 }, { id: "mushroom", q: 160 }, { id: "tomato_sce", q: 100 }, { id: "olive_oil", q: 8 }] },
       { id: "lu_b_8", slot: "lunch", tier: "budget", veg: true, pork: false, name: "Chili végétarien haricots rouges, riz & poivrons", prep: "18 min · Une casserole", tip: "Saisir poivrons et épices, ajouter haricots rouges et coulis ; servir avec riz et fromage frais.", items: [{ id: "red_beans", q: 180 }, { id: "rice", q: 65 }, { id: "pepper", q: 140 }, { id: "tomato_sce", q: 120 }, { id: "cottage", q: 80 }, { id: "olive_oil", q: 8 }] },
+      { id: "lu_b_9", slot: "lunch", tier: "budget", veg: true, pork: false, name: "Riz sauté aux œufs, carottes & haricots verts", prep: "15 min · Poêle", tip: "Cuire le riz la veille si possible, saisir les légumes 6 min, puis ajouter les œufs battus et le riz.", items: [{ id: "egg", q: 3 }, { id: "rice", q: 70 }, { id: "carrot", q: 120 }, { id: "green_beans", q: 120 }, { id: "olive_oil", q: 8 }] },
+      { id: "lu_b_10", slot: "lunch", tier: "budget", veg: true, pork: false, name: "Salade tiède lentilles, pommes de terre & œufs", prep: "20 min · Une casserole", tip: "Cuire lentilles et pommes de terre séparément, assaisonner tiède avec huile et citron, ajouter les œufs mollets.", items: [{ id: "lentils", q: 55 }, { id: "potato", q: 180 }, { id: "egg", q: 2 }, { id: "carrot", q: 100 }, { id: "olive_oil", q: 8 }] },
 
       // Déjeuners — Plus varié
       { id: "lu_p_1", slot: "lunch", tier: "premium", veg: false, pork: false, name: "Saumon citron-herbes, patate douce & brocoli", prep: "22 min · Airfryer 180-190°C", tip: "Précuire la patate douce en dés 12 min à 190°C, ajouter brocoli et saumon 9 min à 180°C.", items: [{ id: "salmon", q: 145 }, { id: "sweet_pot", q: 260 }, { id: "broccoli", q: 200 }, { id: "olive_oil", q: 6 }] },
@@ -725,6 +744,9 @@
       { id: "lu_p_6", slot: "lunch", tier: "premium", veg: true, pork: false, name: "Patate douce rôtie farcie cottage, pois chiches & feta", prep: "25 min · Airfryer 190°C", tip: "Rôtir la patate douce 20 min, garnir de pois chiches épicés, cottage cheese et feta émiettée.", items: [{ id: "sweet_pot", q: 260 }, { id: "chickpeas", q: 130 }, { id: "cottage", q: 130 }, { id: "feta", q: 30 }, { id: "spinach", q: 100 }] },
       { id: "lu_p_7", slot: "lunch", tier: "premium", veg: true, pork: false, name: "Salade tiède boulgour, lentilles, feta & légumes rôtis", prep: "20 min · Airfryer 185°C", tip: "Rôtir courgette et poivron 10 min, mélanger au boulgour, lentilles, feta et herbes fraîches.", items: [{ id: "bulgur", q: 60 }, { id: "lentils", q: 55 }, { id: "feta", q: 40 }, { id: "zucchini", q: 140 }, { id: "pepper", q: 100 }, { id: "olive_oil", q: 8 }] },
       { id: "lu_p_8", slot: "lunch", tier: "premium", veg: true, pork: false, name: "Gratin express pâtes complètes, mozzarella, épinards & œufs", prep: "16 min · Airfryer 180°C", tip: "Assembler pâtes cuites, épinards, coulis et mozzarella dans un plat adapté ; gratiner 8 min.", items: [{ id: "pasta", q: 65 }, { id: "mozzarella", q: 75 }, { id: "egg", q: 2 }, { id: "spinach", q: 140 }, { id: "tomato_sce", q: 100 }] },
+      { id: "lu_p_9", slot: "lunch", tier: "premium", veg: true, pork: false, name: "Riz sauté tofu, edamame & carottes", prep: "16 min · Poêle", tip: "Dorer le tofu 6 min, ajouter carottes râpées et edamame, puis le riz cuit, gingembre et citron vert.", items: [{ id: "rice", q: 65 }, { id: "tofu", q: 130 }, { id: "edamame", q: 80 }, { id: "carrot", q: 120 }, { id: "olive_oil", q: 6 }] },
+      { id: "lu_p_10", slot: "lunch", tier: "premium", veg: true, pork: false, name: "Bowl quinoa, haricots rouges, œufs mollets & avocat", prep: "16 min · Express", tip: "Cuire le quinoa 12 min, dresser avec haricots rouges rincés, tomates, avocat et œufs mollets.", items: [{ id: "quinoa", q: 55 }, { id: "red_beans", q: 110 }, { id: "egg", q: 2 }, { id: "avocado", q: 45 }, { id: "tomato", q: 100 }] },
+      { id: "lu_p_11", slot: "lunch", tier: "premium", veg: true, pork: false, name: "Salade de lentilles, œufs, feta & tomates", prep: "20 min · Une casserole", tip: "Cuire les lentilles 18 min, laisser tiédir, puis ajouter tomates, feta émiettée et œufs durs.", items: [{ id: "lentils", q: 65 }, { id: "egg", q: 2 }, { id: "feta", q: 30 }, { id: "tomato", q: 140 }, { id: "olive_oil", q: 6 }] },
 
       // Collations — Budget modéré
       { id: "sn_b_1", slot: "snack", tier: "budget", veg: true, pork: false, name: "Fromage blanc, pomme & purée de cacahuète", prep: "2 min · Sans cuisson", tip: "Protéines lentes, fibres et bons lipides pour couper efficacement la faim de l'après-midi.", items: [{ id: "fromage_bl", q: 200 }, { id: "apple", q: 1 }, { id: "peanut_but", q: 12 }] },
@@ -732,6 +754,8 @@
       { id: "sn_b_3", slot: "snack", tier: "budget", veg: true, pork: false, name: "Œufs durs & tranche de pain complet", prep: "3 min · Prêt à l'avance", tip: "Collation salée pratique à emporter avec une pincée de paprika ou d'herbes.", items: [{ id: "egg", q: 2 }, { id: "bread", q: 40 }] },
       { id: "sn_b_4", slot: "snack", tier: "budget", veg: true, pork: false, name: "Pois chiches croustillants aux épices & fromage blanc", prep: "13 min · Airfryer 190°C", tip: "Sécher les pois chiches avant de les rôtir 12-14 min à 190°C avec paprika et un trait d'huile.", items: [{ id: "chickpeas", q: 100 }, { id: "fromage_bl", q: 150 }, { id: "olive_oil", q: 4 }] },
       { id: "sn_b_5", slot: "snack", tier: "budget", veg: true, pork: false, name: "Mousse cacao express fromage blanc & cacahuète", prep: "3 min · Sans cuisson", tip: "Fouetter fromage blanc, cacao maigre, miel et purée de cacahuète pour une pause gourmande.", items: [{ id: "fromage_bl", q: 220 }, { id: "cocoa", q: 8 }, { id: "peanut_but", q: 12 }, { id: "honey", q: 8 }] },
+      { id: "sn_b_6", slot: "snack", tier: "budget", veg: true, pork: false, name: "Houmous maison & bâtonnets de carottes", prep: "8 min · Mixeur", tip: "Mixer les pois chiches avec le fromage blanc, l'huile, du citron et du cumin ; tremper les carottes.", items: [{ id: "chickpeas", q: 120 }, { id: "fromage_bl", q: 80 }, { id: "carrot", q: 120 }, { id: "olive_oil", q: 5 }] },
+      { id: "sn_b_7", slot: "snack", tier: "budget", veg: true, pork: false, name: "Fromage blanc, banane & miel", prep: "2 min · Sans cuisson", tip: "Simple et rapide, à préparer dans un bocal pour l'emporter.", items: [{ id: "fromage_bl", q: 230 }, { id: "banana", q: 1 }, { id: "honey", q: 6 }] },
 
       // Collations — Plus varié
       { id: "sn_p_1", slot: "snack", tier: "premium", veg: true, pork: false, name: "Skyr nature, fruits rouges & amandes", prep: "2 min · Sans cuisson", tip: "Riche en protéines et très rassasiant avec un faible impact glycémique.", items: [{ id: "skyr", q: 200 }, { id: "berries", q: 90 }, { id: "almonds", q: 15 }] },
@@ -749,6 +773,8 @@
       { id: "di_b_6", slot: "dinner", tier: "budget", veg: true, pork: false, name: "Tofu rôti paprika, brocoli & pommes de terre grenailles", prep: "20 min · Airfryer 190°C", tip: "Précuire les pommes de terre 10 min, ajouter brocoli et cubes de tofu marinés 10 min à 190°C.", items: [{ id: "tofu", q: 170 }, { id: "broccoli", q: 200 }, { id: "potato", q: 160 }, { id: "olive_oil", q: 8 }] },
       { id: "di_b_7", slot: "dinner", tier: "budget", veg: true, pork: false, name: "Galettes lentilles-carottes, salade & fromage blanc herbes", prep: "16 min · Airfryer 185°C", tip: "Mélanger lentilles cuites, carotte râpée et œuf ; dorer les palets 10 min à 185°C.", items: [{ id: "lentils", q: 65 }, { id: "egg", q: 2 }, { id: "carrot", q: 130 }, { id: "salad", q: 70 }, { id: "fromage_bl", q: 80 }, { id: "olive_oil", q: 6 }] },
       { id: "di_b_8", slot: "dinner", tier: "budget", veg: true, pork: false, name: "Courgettes farcies cottage, haricots rouges & parmesan", prep: "18 min · Airfryer 180°C", tip: "Précuire les demi-courgettes 7 min, garnir de haricots rouges, coulis, cottage et parmesan ; gratiner 9 min.", items: [{ id: "zucchini", q: 240 }, { id: "cottage", q: 150 }, { id: "red_beans", q: 110 }, { id: "parmesan", q: 20 }, { id: "tomato_sce", q: 80 }] },
+      { id: "di_b_9", slot: "dinner", tier: "budget", veg: true, pork: false, name: "Poêlée de pommes de terre, haricots rouges, poivrons & œufs", prep: "20 min · Poêle", tip: "Dorer les pommes de terre en petits dés 12 min, ajouter poivrons et haricots rouges, finir avec les œufs.", items: [{ id: "potato", q: 180 }, { id: "red_beans", q: 110 }, { id: "pepper", q: 140 }, { id: "egg", q: 2 }, { id: "olive_oil", q: 6 }] },
+      { id: "di_b_10", slot: "dinner", tier: "budget", veg: true, pork: false, name: "Soupe de lentilles corail, carottes & tofu doré", prep: "20 min · Une casserole", tip: "Mijoter lentilles, carottes et coulis 15 min, mixer, puis servir avec les dés de tofu dorés à la poêle.", items: [{ id: "lentils", q: 50 }, { id: "carrot", q: 180 }, { id: "tomato_sce", q: 100 }, { id: "tofu", q: 110 }, { id: "olive_oil", q: 6 }] },
 
       // Dîners — Plus varié
       { id: "di_p_1", slot: "dinner", tier: "premium", veg: false, pork: false, name: "Crevettes ail-gingembre, brocoli & sauce skyr citron", prep: "14 min · Airfryer 190°C", tip: "Précuire le brocoli 6 min à 190°C, ajouter les crevettes 6 min ; servir avec skyr citronné.", items: [{ id: "shrimp", q: 180 }, { id: "broccoli", q: 220 }, { id: "skyr", q: 80 }, { id: "sweet_pot", q: 130 }, { id: "olive_oil", q: 8 }] },
@@ -758,7 +784,9 @@
       { id: "di_p_5", slot: "dinner", tier: "premium", veg: true, pork: false, name: "Courgettes rôties feta, edamame, tomates & graines", prep: "16 min · Airfryer 185°C", tip: "Rôtir courgettes et tomates 10 min, gratiner la feta 4 min et servir avec edamame et graines.", items: [{ id: "zucchini", q: 220 }, { id: "tomato", q: 150 }, { id: "feta", q: 55 }, { id: "edamame", q: 120 }, { id: "seeds", q: 12 }, { id: "quinoa", q: 35 }] },
       { id: "di_p_6", slot: "dinner", tier: "premium", veg: true, pork: false, name: "Tofu croustillant sésame, brocoli, avocat & boulgour", prep: "18 min · Airfryer 190°C", tip: "Dorer tofu et brocoli 11 min à 190°C, dresser sur boulgour avec lamelles d'avocat.", items: [{ id: "tofu", q: 160 }, { id: "broccoli", q: 200 }, { id: "avocado", q: 50 }, { id: "bulgur", q: 40 }, { id: "olive_oil", q: 6 }] },
       { id: "di_p_7", slot: "dinner", tier: "premium", veg: true, pork: false, name: "Shakshuka express œufs, poivrons rôtis & feta", prep: "16 min · Airfryer 180°C ou poêle", tip: "Cuire poivrons et coulis 8 min, casser les œufs dessus avec la feta ; cuire 6-7 min.", items: [{ id: "egg", q: 3 }, { id: "pepper", q: 180 }, { id: "tomato_sce", q: 150 }, { id: "feta", q: 40 }, { id: "bread", q: 45 }, { id: "olive_oil", q: 6 }] },
-      { id: "di_p_8", slot: "dinner", tier: "premium", veg: true, pork: false, name: "Wrap complet omelette-épinards, mozzarella & crudités", prep: "12 min · Express", tip: "Garnir le wrap d'une omelette fine aux épinards et mozzarella, passer 3 min à 180°C.", items: [{ id: "egg", q: 2 }, { id: "mozzarella", q: 60 }, { id: "spinach", q: 120 }, { id: "wrap", q: 1 }, { id: "tomato", q: 120 }, { id: "olive_oil", q: 5 }] }
+      { id: "di_p_8", slot: "dinner", tier: "premium", veg: true, pork: false, name: "Wrap complet omelette-épinards, mozzarella & crudités", prep: "12 min · Express", tip: "Garnir le wrap d'une omelette fine aux épinards et mozzarella, passer 3 min à 180°C.", items: [{ id: "egg", q: 2 }, { id: "mozzarella", q: 60 }, { id: "spinach", q: 120 }, { id: "wrap", q: 1 }, { id: "tomato", q: 120 }, { id: "olive_oil", q: 5 }] },
+      { id: "di_p_9", slot: "dinner", tier: "premium", veg: true, pork: false, name: "Bol quinoa, pois chiches rôtis, épinards & avocat", prep: "18 min · Airfryer 190°C", tip: "Rôtir les pois chiches aux épices 12 min à 190°C, servir sur quinoa et épinards avec avocat et cottage.", items: [{ id: "quinoa", q: 40 }, { id: "chickpeas", q: 120 }, { id: "spinach", q: 130 }, { id: "avocado", q: 45 }, { id: "cottage", q: 110 }] },
+      { id: "di_p_10", slot: "dinner", tier: "premium", veg: true, pork: false, name: "Omelette champignons, edamame & patate douce", prep: "18 min · Airfryer et poêle", tip: "Rôtir la patate douce en dés 15 min à 190°C, servir avec l'omelette aux champignons et les edamame.", items: [{ id: "egg", q: 3 }, { id: "mushroom", q: 150 }, { id: "edamame", q: 90 }, { id: "sweet_pot", q: 150 }, { id: "olive_oil", q: 5 }] },
     ];
 
     // =========================================================================
@@ -798,6 +826,21 @@
     function goToToday() {
       state.selectedWeek = getCurrentWeek(); state.selectedDay = getTodayDayIndex();
       state.openSessionKey = null; state.lastSeenDate = todayISO();
+    }
+    function isToday() { return state.selectedWeek === getCurrentWeek() && state.selectedDay === getTodayDayIndex(); }
+    const todayButton = () => isToday() ? "" : `<button type="button" class="btn-mini today-btn" data-go-today>Revenir à aujourd'hui</button>`;
+    function bindToday(el) {
+      const btn = el.querySelector("[data-go-today]");
+      if (btn) btn.onclick = () => { goToToday(); renderCurrentTab(); };
+    }
+    // Passage à un nouveau jour, sans déranger une saisie ni une séance qui déborde après minuit
+    function checkNewDay() {
+      if (!state.profile || !state.lastSeenDate || state.lastSeenDate === todayISO()) return false;
+      if (state.activeTab === "sport" && new Date().getHours() < 4) return false;
+      const active = document.activeElement;
+      if (active && active.matches("input, select") && !document.hidden) return false;
+      goToToday();
+      return true;
     }
     function upsertWeight(date, weight) {
       const ex = state.weights.find((x) => x.date === date);
@@ -984,6 +1027,9 @@
     function applyData(raw, profile) {
       const data = migrateSportKeys(sanitizeData(raw), profile);
       if (!data.startDate) data.startDate = inferStartDate(data);
+      if (todayISO() < data.startDate) {
+        data.mealChecks = Object.fromEntries(Object.entries(data.mealChecks).map(([k, v]) => [k.replace(/^w1_/, "w0_"), v]));
+      }
       state.profile = profile;
       saveJSON(STORAGE_KEYS.profile, profile);
       DATA_KEYS.forEach((k) => { state[k] = data[k]; saveJSON(STORAGE_KEYS[k], data[k]); });
@@ -1122,21 +1168,64 @@
         }
       }
 
-      if (raw > MAX_SCALE && best.kcal < targetKcal * 0.97) {
-        const extras = {};
-        let gap = targetKcal - best.kcal;
+      if (raw > MAX_SCALE && best.kcal < targetKcal * 0.97) best = fillCalories(best, meal, slotKey, targetKcal);
+      const ratio = best.p / targetProt;
+      return ratio > 1.15 || ratio < 0.95 ? balanceProtein(best, meal, slotKey, targetKcal, targetProt) : best;
+    }
+
+    // Ajoute les compléments du créneau pour combler les calories manquantes
+    function fillCalories(st, meal, slotKey, targetKcal, dessert = {}) {
+        const extras = { ...dessert };
+        let gap = targetKcal - st.kcal;
         EXTRAS[slotKey].forEach(([id, max]) => {
           if (gap < 40 || isIngredientExcluded(id)) return;
-          const ing = getIngredient(id), cur = best.items.find((it) => it.id === id);
+          const ing = getIngredient(id), cur = st.items.find((it) => it.id === id);
           const room = max - (cur ? cur.qty : 0), perUnit = ing.unit === "u" ? ing.kcal : ing.kcal / 100;
           const step = ing.unit === "u" ? 0.5 : 5;
           const add = Math.floor(Math.min(room, gap / perUnit) / step) * step;
           if (add <= 0) return;
           extras[id] = add; gap -= add * perUnit;
         });
-        const qtyOf = Object.fromEntries(best.items.map((it) => [it.id, it.qty]));
-        if (Object.keys(extras).length) best = computeMealStats({ items: meal.items.map((it) => ({ id: it.id, q: qtyOf[it.id] })) }, 1, extras);
+        if (!Object.keys(extras).length) return st;
+        const qtyOf = Object.fromEntries(st.items.map((it) => [it.id, it.qty]));
+        Object.keys(dessert).forEach((id) => { if (qtyOf[id]) qtyOf[id] -= dessert[id]; });
+        return computeMealStats({ items: meal.items.map((it) => ({ id: it.id, q: qtyOf[it.id] })) }, 1, extras);
+    }
+
+    // Trop ou pas assez de protéines : cherche le meilleur partage entre sources de protéines et d'énergie,
+    // à calories égales. Un peu de fromage blanc peut compléter un repas qui en manque.
+    const balanceCache = new Map();
+    function balanceProtein(start, meal, slotKey, targetKcal, targetProt) {
+      const key = [meal.id, targetKcal.toFixed(1), targetProt.toFixed(1), (state.profile.exclusions || []).join()].join("|");
+      if (balanceCache.has(key)) return balanceCache.get(key);
+      const isProt = (id) => ["Protéines", "Produits laitiers / Œufs"].includes(INGREDIENTS[id].aisle);
+      const isEnergy = (id) => INGREDIENTS[id].aisle === "Féculents" || (INGREDIENTS[id].aisle === "Épicerie" && INGREDIENTS[id].kcal > 200);
+      const scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, targetKcal / computeMealStats(meal, 1).kcal));
+      const rate = (st, ps, es, added) => {
+        const gapK = Math.abs(st.kcal - targetKcal) / targetKcal, r = st.p / targetProt;
+        return (gapK > 0.04 ? 5 + gapK * 10 : gapK) + Math.max(0, r - 1.08) * 3 + Math.max(0, 0.98 - r) * 4 +
+          0.12 * Math.abs(ps - scale) + 0.08 * Math.abs(es - scale) + added;
+      };
+      let best = start, bestScore = rate(start, scale, scale, 0);
+      const low = start.p < targetProt;
+      const desserts = low && !meal.items.some((it) => it.id === "fromage_bl") ? [0, 100, 150] : [0];
+      for (const dessert of desserts) {
+        const plus = dessert ? { fromage_bl: dessert } : {};
+        for (let ps = 0.6; ps <= (low ? 2.01 : scale + 0.01); ps += 0.1) {
+          for (let es = 0.4; es <= 2.01; es += 0.1) {
+            let st = computeMealStats(meal, (id) => (isProt(id) ? ps : (isEnergy(id) ? es : scale)), plus);
+            if (st.kcal > targetKcal * 1.04) break;
+            if (st.kcal < targetKcal * 0.97) {
+              if (es < 1.4 || low) continue;
+              st = fillCalories(st, meal, slotKey, targetKcal, plus);
+            }
+            const score = rate(st, ps, es, dessert ? 0.06 : 0);
+            if (score < bestScore) { best = st; bestScore = score; }
+          }
+        }
       }
+      if (balanceCache.size > 800) balanceCache.clear();
+      balanceCache.set(key, best);
       return best;
     }
 
@@ -1144,7 +1233,10 @@
       const effWeek = state.profile.variety === "repeat" ? 1 : week;
       return `w${effWeek}_d${day}_${slotKey}_${state.profile.budget}_${state.profile.diet}`;
     }
-    function getCheckKey(week, day, slotKey) { return `w${week}_d${day}_${slotKey}`; }
+    // Avant le lundi de départ, les repas cochés sont un essai (semaine 0) : la vraie semaine 1 reste vierge
+    function isBeforeStart() { return !!state.startDate && todayISO() < state.startDate; }
+    function getCheckKey(week, day, slotKey) { return `w${week === 1 && isBeforeStart() ? 0 : week}_d${day}_${slotKey}`; }
+    function weekLabel() { return `Semaine ${state.selectedWeek}${state.selectedWeek === 1 && isBeforeStart() ? " · départ lundi" : ""}`; }
 
     function getMealForSlot(week, day, slotObj) {
       const effWeek = state.profile.variety === "repeat" ? 1 : week;
@@ -1153,7 +1245,9 @@
       let meal = pool.find((m) => m.id === state.mealOverrides[oKey]);
       if (!meal) {
         const slotOffset = SLOTS.findIndex((s) => s.key === slotObj.key) * 2;
-        meal = pool[((effWeek - 1) * 3 + day + slotOffset) % pool.length];
+        // Décalage d'une semaine à l'autre, choisi pour parcourir tous les repas disponibles
+        const stride = pool.length % 3 ? 3 : (pool.length === 3 ? 1 : 5);
+        meal = pool[((effWeek - 1) * stride + day + slotOffset) % pool.length];
       }
       const plan = computeNutritionPlan(state.profile, week, day);
       return { meal, stats: fitMeal(meal, slotObj.key, plan.targetKcal * slotObj.share, plan.proteinG * slotObj.share), pool, oKey };
@@ -1894,7 +1988,8 @@
           <button type="button" class="btn btn-primary" id="home-new-cycle">Démarrer un nouveau cycle</button>
         </div>` : ""}
         <div class="card hero hero-kcal">
-          <div class="hero-label">${DAYS_FULL[state.selectedDay]} · Semaine ${state.selectedWeek}</div>
+          <div class="hero-label">${DAYS_FULL[state.selectedDay]} · ${weekLabel()}</div>
+          ${todayButton()}
           <div class="kcal-row">
             <div class="ring">
               <svg viewBox="0 0 156 156" aria-hidden="true"><circle cx="78" cy="78" r="68"/><circle cx="78" cy="78" r="68" stroke-dasharray="${ringLen.toFixed(1)}" stroke-dashoffset="${ringOffset.toFixed(1)}" ${eaten.kcal ? "" : 'style="stroke:none"'}/></svg>
@@ -1964,10 +2059,11 @@
           ${renderWeightChartSVG(weights)}
           ${renderWeightTable(weights)}
         </div>
+        ${renderInstallCard()}
         ${isBackupDue() ? `
         <div class="card">
           <h2 class="card-title">Pense à sauvegarder</h2>
-          <p class="card-subtitle" style="margin-bottom:12px;">Tes données sont uniquement sur cet appareil. Garde une copie au moins une fois par mois.</p>
+          <p class="card-subtitle" style="margin-bottom:12px;">Tes données sont uniquement sur cet appareil. Garde une copie de temps en temps.</p>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
             <button type="button" class="btn btn-secondary btn-sm" id="home-backup-now">Exporter (.json)</button>
             <button type="button" class="btn btn-secondary btn-sm" id="home-backup-later">Plus tard</button>
@@ -1980,6 +2076,7 @@
           if (confirm("Démarrer un nouveau cycle ? Les repas cochés, repas remplacés et listes de courses seront remis à zéro.")) startNewCycle();
         };
       }
+      bindInstallCard();
       if (document.getElementById("home-backup-now")) {
         document.getElementById("home-backup-now").onclick = () => { exportBackup(); renderHome(); };
         document.getElementById("home-backup-later").onclick = () => { saveJSON(STORAGE_KEYS.backupReminder, todayISO()); renderHome(); };
@@ -1991,7 +2088,7 @@
         switchTab("sport");
       };
       el.querySelectorAll("[data-home-meal]").forEach((btn) => { btn.onclick = () => toggleMeal(btn.getAttribute("data-home-meal")); });
-      bindMore(el);
+      bindMore(el); bindToday(el);
       document.getElementById("home-goto-shop").onclick = () => switchTab("shopping");
 
       document.getElementById("weight-form").onsubmit = (e) => {
@@ -2008,6 +2105,7 @@
       };
       el.querySelectorAll("[data-del-weight]").forEach((btn) => {
         btn.onclick = () => {
+          if (!confirm("Supprimer cette pesée ?")) return;
           state.weights.splice(Number(btn.getAttribute("data-del-weight")), 1);
           saveJSON(STORAGE_KEYS.weights, state.weights);
           if (state.weights.length) {
@@ -2097,6 +2195,7 @@
         <div class="card hero nutri-hero">
           <div class="hero-label">Semaine ${state.selectedWeek} sur ${totalWeeks}</div>
           <h2 class="hero-title">${DAYS_FULL[state.selectedDay]}</h2>
+          ${todayButton()}
           <div class="progress-row">
             <div class="progress-head"><span>Calories</span><span>${num(consumedKcal)} / ${num(plan.targetKcal)} kcal</span></div>
             <div class="progress-track"><div class="progress-fill" style="width:${kcalPct}%"></div></div>
@@ -2130,7 +2229,7 @@
               <ul class="meal-ings">
                 ${stats.items.map((it) => `<li><span>${escapeHtml(it.ing.name)}</span><strong>${formatQty(it.ing.unit, it.qty)}</strong></li>`).join("")}
               </ul>
-              ${stats.boosted ? `<p class="meal-tip">Un complément a été ajouté pour atteindre tes calories. Répartis-le si le repas est trop copieux.</p>` : ""}
+              ${stats.boosted ? `<p class="meal-tip">Un complément a été ajouté pour atteindre ton objectif. Répartis-le si le repas est trop copieux.</p>` : ""}
               <p class="meal-tip">${escapeHtml(meal.tip)}</p>
             </details>
             <div class="meal-actions">
@@ -2157,7 +2256,7 @@
         </details>
       `;
 
-      bindMore(el);
+      bindMore(el); bindToday(el);
       document.getElementById("nutri-week-select").onchange = (e) => { state.selectedWeek = Number(e.target.value); renderNutrition(); };
       el.querySelectorAll("[data-budget-switch]").forEach((btn) => {
         btn.onclick = () => {
@@ -2330,7 +2429,7 @@
 
                           ${setList.map((st, idx) => {
                             const prevSt = prevSets[idx] || prevSets[prevSets.length - 1] || null;
-                            const phW = prevSt && prevSt.w !== "" ? prevSt.w : "0";
+                            const phW = prevSt && prevSt.w > 0 ? prevSt.w : "–";
                             const phR = prevSt && prevSt.r !== "" ? prevSt.r : repPlaceholder;
                             return `
                               <div class="set-row ${st.done ? "done" : ""}">
@@ -2469,7 +2568,7 @@
           state.openExo = { key: state.openSessionKey, idx: [...btn.closest(".exo-list").children].indexOf(btn.closest(".exo-item")) };
           const nextDone = !log.sets[sIdx].done;
           if (nextDone) {
-            log.sets[sIdx].w = isNaN(wRaw) ? (isNaN(wFallback) ? 0 : wFallback) : Math.max(0, wRaw);
+            log.sets[sIdx].w = isNaN(wRaw) ? (isNaN(wFallback) ? "" : wFallback) : Math.max(0, wRaw);
             log.sets[sIdx].r = isNaN(rRaw) ? (isNaN(rFallback) ? 10 : rFallback) : Math.max(1, rRaw);
           }
           log.sets[sIdx].done = nextDone;
@@ -2482,8 +2581,9 @@
           renderSport();
           if (nextDone) {
             if (beatPR) celebrate();
+            const noLoad = log.sets[sIdx].w === "" && sIdx === 0;
             if (state.autoTimer && restSec) startRestTimer(restSec, `${exoName} · série ${sIdx + 1}`);
-            showToast(beatPR ? `Nouveau record sur la série ${sIdx + 1} !` : (state.autoTimer && restSec ? `✓ Série ${sIdx + 1} validée · Repos lancé` : `✓ Série ${sIdx + 1} validée`));
+            showToast(beatPR ? `Nouveau record sur la série ${sIdx + 1} !` : (state.autoTimer && restSec ? `✓ Série ${sIdx + 1} validée · ${noLoad ? "Note ta charge si tu en utilises une" : "Repos lancé"}` : `✓ Série ${sIdx + 1} validée`));
           }
         };
       });
@@ -3116,26 +3216,20 @@
           const relItems = (item.related || []).map((rid) => LEXIQUE_TERMS.find((t) => t.id === rid)).filter(Boolean);
 
           return `
-            <article class="lex-card ${isSpot ? "spotlight" : ""}" id="lex-card-${item.id}">
-              <div class="lex-card-top">
-                <div>
-                  <div class="lex-cat-tag">
-                    <span>${escapeHtml(catObj.label)}</span>
-                    ${fuzzy ? `<span class="badge" style="padding:2px 8px;">Orthographe proche</span>` : ""}
-                    ${matchedAlias && !fuzzy ? `<span class="badge" style="padding:2px 8px;">${escapeHtml(matchedAlias)}</span>` : ""}
-                  </div>
-                  <h2 class="lex-term-title">${highlightMatch(item.term, state.lexQuery)}</h2>
-                </div>
-                <button type="button" class="lex-fav-btn ${isFav ? "active" : ""}" data-lex-fav="${item.id}" aria-label="${isFav ? "Retirer des favoris" : "Ajouter aux favoris"}" title="Favori">${isFav ? "★" : "☆"}</button>
-              </div>
+            <details class="lex-card more ${isSpot ? "spotlight" : ""}" id="lex-card-${item.id}" ${isSpot || matches.length <= 3 ? "open" : ""}>
+              <summary>
+                <span>
+                  <span class="lex-cat-tag">${escapeHtml(catObj.label)}${fuzzy ? " · orthographe proche" : ""}${matchedAlias && !fuzzy ? ` · ${escapeHtml(matchedAlias)}` : ""}${isFav ? " · favori" : ""}</span>
+                  <span class="lex-term-title" role="heading" aria-level="2">${highlightMatch(item.term, state.lexQuery)}</span>
+                </span>
+              </summary>
               <p class="lex-def">${highlightMatch(item.def, state.lexQuery)}</p>
               <div class="lex-example"><strong>Exemple :</strong> ${highlightMatch(item.example, state.lexQuery)}</div>
-              ${relItems.length ? `
-                <div class="lex-related">
-                  <span class="hint" style="margin:0;">Voir aussi</span>
-                  ${relItems.map((r) => `<button type="button" class="lex-rel-btn" data-lex-jump="${r.id}">${escapeHtml(r.term.split(" (")[0])}</button>`).join("")}
-                </div>` : ""}
-            </article>`;
+              <div class="lex-related">
+                <button type="button" class="lex-rel-btn lex-fav-btn ${isFav ? "active" : ""}" data-lex-fav="${item.id}">${isFav ? "★ Retirer des favoris" : "☆ Ajouter aux favoris"}</button>
+                ${relItems.length ? `<span class="hint" style="margin:0;">Voir aussi</span>${relItems.map((r) => `<button type="button" class="lex-rel-btn" data-lex-jump="${r.id}">${escapeHtml(r.term.split(" (")[0])}</button>`).join("")}` : ""}
+              </div>
+            </details>`;
         }).join("");
 
         resultsEl.querySelectorAll("[data-lex-fav]").forEach((btn) => {
@@ -3915,11 +4009,29 @@
       closeModal("demo-modal");
     }
 
+    // Bouton retour du téléphone : ferme la fenêtre ouverte, sinon revient à l'accueil, puis quitte.
+    // Chaque écran ouvert par un appui ajoute un repère dans l'historique ; les repères périmés sont sautés.
+    function markHistory(kind) {
+      const top = history.state && history.state.vf;
+      if (kind === "tab" && top) history.replaceState({ vf: "tab" }, "");
+      else if (kind !== "modal" || top !== "modal") history.pushState({ vf: kind }, "");
+    }
+    function handleBack() {
+      const modal = document.querySelector(".modal-backdrop:not(.hidden)");
+      if (modal) {
+        if (modal.id === "demo-modal") closeExerciseDemo();
+        else if (!askCloseSettings()) markHistory("modal");
+      } else if (!state.profile && obStep > 1) showObStep(obStep - 1, true);
+      else if (state.profile && state.activeTab !== "home") switchTab("home");
+      else history.back();
+    }
+
     let modalReturnFocus = null;
     function openModal(modalId, sheetId) {
       modalReturnFocus = document.activeElement;
       const modal = document.getElementById(modalId);
       modal.classList.remove("hidden");
+      markHistory("modal");
       document.body.style.overflow = "hidden";
       document.getElementById(sheetId).scrollTop = 0;
       modal.querySelector(".modal-header .icon-btn").focus();
@@ -3949,7 +4061,7 @@
       const modal = document.querySelector(".modal-backdrop:not(.hidden)");
       if (!modal) return;
       if (e.key === "Escape") {
-        if (modal.id === "demo-modal") closeExerciseDemo(); else closeSettings();
+        if (modal.id === "demo-modal") closeExerciseDemo(); else askCloseSettings();
       } else if (e.key === "Tab") {
         const items = [...modal.querySelectorAll("button, input, select, summary, a[href]")].filter((x) => x.offsetParent && !x.disabled);
         const first = items[0], last = items[items.length - 1];
@@ -3965,9 +4077,42 @@
       return [...document.querySelectorAll(`[data-${prefix}-excl]:checked`)].map((x) => x.getAttribute(`data-${prefix}-excl`));
     }
 
+    const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isInstalled = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    let installEvent = null;
+    // Demande au navigateur de ne pas effacer les données quand la place manque
+    function protectStorage() {
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    }
+    function renderInstallCard() {
+      if (isInstalled() || !(isIOS || installEvent)) return "";
+      const later = loadJSON(STORAGE_KEYS.installHint, null);
+      if (isValidISO(later) && daysBetween(later, todayISO()) < 14) return "";
+      return `
+        <div class="card" id="install-card">
+          <h2 class="card-title">Installe VitalForm</h2>
+          <p class="card-subtitle" style="margin-bottom:12px;">${isIOS
+            ? "Safari peut effacer tes données après 7 jours sans visite. Pour les protéger : touche Partager, puis « Sur l'écran d'accueil ». L'app installée démarre vide : exporte d'abord tes données, puis importe-les dans ses réglages."
+            : "Ouvre-la comme une vraie app, même sans réseau. Tes données restent en place."}</p>
+          <div class="field-row">
+            <button type="button" class="btn btn-primary btn-sm" id="install-go">${isIOS ? "Exporter" : "Installer"}</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="install-later">Plus tard</button>
+          </div>
+        </div>`;
+    }
+    function bindInstallCard() {
+      if (!document.getElementById("install-card")) return;
+      document.getElementById("install-go").onclick = () => {
+        protectStorage();
+        if (isIOS) return exportBackup();
+        installEvent.prompt(); installEvent = null; renderHome();
+      };
+      document.getElementById("install-later").onclick = () => { saveJSON(STORAGE_KEYS.installHint, todayISO()); renderHome(); };
+    }
+
     function isBackupDue() {
       const last = loadJSON(STORAGE_KEYS.backupReminder, null);
-      return isValidISO(last) && daysBetween(last, todayISO()) >= 30;
+      return isValidISO(last) && daysBetween(last, todayISO()) >= (isIOS && !isInstalled() ? 7 : 30);
     }
 
     function exportBackup() {
@@ -4093,6 +4238,7 @@
         };
       });
       p.exclusions.forEach((x) => { document.querySelector(`[data-st-excl="${x}"]`).checked = true; });
+      settingsSnapshot = readSettings();
 
       document.getElementById("settings-form").onsubmit = (e) => {
         e.preventDefault();
@@ -4169,7 +4315,15 @@
         closeSettings(); showObStep(1); showScreen("onboarding");
       };
     }
+    let settingsSnapshot = "";
+    const readSettings = () => [...document.querySelectorAll("#settings-form input, #settings-form select")].map((x) => x.type === "checkbox" ? x.checked : x.value).join("|");
     function closeSettings() { closeModal("settings-modal"); }
+    // Fermeture demandée par l'utilisateur : prévient si des modifications seraient perdues
+    function askCloseSettings() {
+      if (readSettings() !== settingsSnapshot && !confirm("Fermer sans enregistrer tes modifications ?")) return false;
+      closeSettings();
+      return true;
+    }
 
     // =========================================================================
     // ROUTAGE
@@ -4183,7 +4337,9 @@
       document.getElementById("topbar-context").textContent = `${g[state.profile.goal]} · Programme ${state.profile.duration} sem.`;
     }
     function switchTab(tabName) {
+      if (tabName !== "home" && tabName !== state.activeTab) markHistory("tab");
       state.activeTab = tabName;
+      checkNewDay();
       document.documentElement.setAttribute("data-tab", tabName);
       document.querySelectorAll(".tab-panel").forEach((el) => el.classList.toggle("hidden", el.id !== `tab-${tabName}`));
       document.querySelectorAll(".nav-btn").forEach((btn) => {
@@ -4285,6 +4441,10 @@
       document.querySelectorAll("[data-brand-name]").forEach((el) => (el.textContent = APP_CONFIG.brandName));
       applyBrandLogo();
       injectInlineManifest();
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault(); installEvent = e;
+        if (state.profile && state.activeTab === "home" && !document.activeElement.matches("input")) renderHome();
+      });
 
       document.querySelectorAll("[data-radio-group]").forEach((group) => {
         group.querySelectorAll(".choice-btn").forEach((btn) => {
@@ -4305,14 +4465,14 @@
           if (obStep > 2) showObStep(2, true);
           return showToast(blocked + " Choisis un autre objectif.");
         }
-        if (obStep < 4) return showObStep(obStep + 1, true);
+        if (obStep < 4) { markHistory("step"); return showObStep(obStep + 1, true); }
         const raw = {};
         DATA_KEYS.forEach((k) => { raw[k] = loadJSON(STORAGE_KEYS[k], undefined); });
         applyData(raw, profile);
         upsertWeight(todayISO(), profile.weight);
         goToToday();
         updateTopbarContext(); showScreen("app"); switchTab("home");
-        celebrate(); showToast("Ton programme est prêt !");
+        protectStorage(); celebrate(); showToast("Ton programme est prêt !");
       });
 
       document.getElementById("ob-back").addEventListener("click", () => showObStep(obStep - 1, true));
@@ -4320,8 +4480,8 @@
 
       document.querySelectorAll(".nav-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab"))));
       document.getElementById("open-settings-btn").addEventListener("click", openSettings);
-      document.getElementById("close-settings-btn").addEventListener("click", closeSettings);
-      document.getElementById("settings-modal").addEventListener("click", (e) => { if (e.target.id === "settings-modal") closeSettings(); });
+      document.getElementById("close-settings-btn").addEventListener("click", askCloseSettings);
+      document.getElementById("settings-modal").addEventListener("click", (e) => { if (e.target.id === "settings-modal") askCloseSettings(); });
       document.getElementById("close-demo-btn").addEventListener("click", closeExerciseDemo);
       document.getElementById("demo-modal").addEventListener("click", (e) => { if (e.target.id === "demo-modal") closeExerciseDemo(); });
 
@@ -4331,12 +4491,14 @@
       bootApp();
 
       document.addEventListener("keydown", handleModalKeys);
+      window.addEventListener("popstate", handleBack);
+      setInterval(() => { if (!document.hidden && !document.querySelector(".modal-backdrop:not(.hidden)") && checkNewDay()) renderCurrentTab(); }, 30000);
       ["click", "change", "keydown"].forEach((type) => document.addEventListener(type, keepFocus, true));
       document.addEventListener("visibilitychange", () => {
         if (document.hidden) return;
         tickRestTimer();
         // App rouverte un autre jour : revenir à la date du jour
-        if (state.profile && state.lastSeenDate && state.lastSeenDate !== todayISO()) { goToToday(); renderCurrentTab(); }
+        if (checkNewDay()) renderCurrentTab();
       });
 
       if ("serviceWorker" in navigator) {
